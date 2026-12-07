@@ -10,26 +10,29 @@
   <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" defer></script>
   <style>
     :root {
-      --bg-app: #0b1120;
-      --bg-topbar: #0f172a;
+      --bg-app: #e2e8f0;
+      --bg-topbar: #004a87;
       --bg-slide: #ffffff;
       --bg-subtle: #f1f5f9;
-      --bg-dark-slide: #0f172a;
+      --bg-dark-slide: #ffffff;
       --text-primary: #0f172a;
       --text-secondary: #475569;
-      --text-inverse: #f8fafc;
-      --text-inverse-muted: #94a3b8;
-      --accent: #ea580c;
-      --accent-hover: #c2410c;
-      --accent-soft: #fff7ed;
-      --border-light: #e2e8f0;
-      --border-dark: #1e293b;
+      --text-inverse: #ffffff;
+      --text-inverse-muted: #cbd5e1;
+      --accent: #0070c0;
+      --accent-hover: #005799;
+      --accent-soft: #eff6ff;
+      --border-light: #cbd5e1;
+      --border-dark: #005799;
+      --sol-tc: #00b050;
+      --sol-wc: #92d050;
+      --sol-os: #00b0f0;
       --status-green: #15803d;
       --status-green-bg: #dcfce7;
       --status-red: #b91c1c;
       --status-red-bg: #fee2e2;
-      --status-amber: #b45309;
-      --status-amber-bg: #fef3c7;
+      --status-amber: #92400e;
+      --status-amber-bg: #fef9c3;
       --font-sans: "Noto Sans TC", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
       --text-heading: 1.68rem;
@@ -216,8 +219,9 @@
     }
 
     .slide.slide-dark {
-      background: var(--bg-dark-slide);
-      color: var(--text-inverse);
+      background: #ffffff;
+      color: var(--text-primary);
+      border-top: 6px solid var(--accent);
     }
 
     /* Grid Overview Mode */
@@ -275,7 +279,7 @@
     }
 
     .slide-dark .slide-header {
-      border-bottom-color: var(--border-dark);
+      border-bottom-color: var(--accent);
     }
 
     .slide-header h2 {
@@ -283,11 +287,11 @@
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.25;
-      color: var(--text-primary);
+      color: var(--accent);
     }
 
     .slide-dark .slide-header h2 {
-      color: var(--text-inverse);
+      color: var(--accent);
     }
 
     .slide-lead {
@@ -298,7 +302,7 @@
     }
 
     .slide-dark .slide-lead {
-      color: var(--text-inverse-muted);
+      color: var(--text-secondary);
     }
 
     .slide-body {
@@ -322,8 +326,8 @@
     }
 
     .slide-dark .slide-footer {
-      border-top-color: var(--border-dark);
-      color: var(--text-inverse-muted);
+      border-top-color: var(--border-light);
+      color: var(--text-secondary);
     }
 
     /* Cover Slide */
@@ -337,45 +341,53 @@
     }
 
     .cover-accent-bar {
-      width: 72px;
+      width: 84px;
       height: 6px;
       background: var(--accent);
       margin-bottom: 24px;
     }
 
     .cover-title {
-      font-size: clamp(2.1rem, 3.6vw, 3.05rem);
+      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
       font-weight: 900;
       line-height: 1.18;
       letter-spacing: -0.03em;
-      color: #ffffff;
+      color: var(--accent);
       max-width: 84%;
     }
 
     .cover-subtitle {
-      font-size: 1.12rem;
-      color: #cbd5e1;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #000000;
       margin-top: 18px;
       line-height: 1.6;
-      max-width: 76%;
+      max-width: 82%;
+    }
+
+    .cover-author {
+      margin-top: 28px;
+      font-size: 1rem;
+      color: #000000;
+      line-height: 1.7;
     }
 
     .cover-meta {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      border-top: 1px solid #334155;
-      padding-top: 18px;
-      font-size: var(--text-body);
-      color: #94a3b8;
+      border-top: 1px solid var(--border-light);
+      padding-top: 16px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
     }
 
     .cover-svg-bg {
       position: absolute;
       right: -30px;
       bottom: -20px;
-      width: 48%;
-      opacity: 0.14;
+      width: 46%;
+      opacity: 0.08;
       pointer-events: none;
       z-index: 1;
     }
@@ -423,9 +435,9 @@
     }
 
     .panel-dark {
-      background: #0f172a;
+      background: #004a87;
       color: #f8fafc;
-      border-left-color: var(--accent);
+      border-left-color: #00b0f0;
     }
 
     .panel-dark p,
@@ -861,20 +873,24 @@
       <div class="deck-viewport" id="deckViewport">
 
         <!-- Slide 1: Cover -->
-        <section class="slide slide-dark active" data-notes="開場直接切入主題：本提案建立自行車研發至量產的單一真實資料來源，並針對 Siemens NX 主力環境，深入比較四大方案（原廠 Teamcenter、PTC Windchill、整套 Onshape 切換、SolidWorks PDM）的 Check-in/Out 與審批 ECR/ECO 流程。">
+        <section class="slide slide-dark active" data-notes="開場直接切入主題：本提案建立研發至量產的單一真實資料來源，實現全球同步、圖面審查流程落實與根除版本錯誤導致之品質問題，並深入比較四大方案的 Check-in/Out 與審批 ECR/ECO 流程。">
           <svg class="cover-svg-bg" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="95" cy="180" r="62" stroke="#f8fafc" stroke-width="5" />
-            <circle cx="315" cy="180" r="62" stroke="#f8fafc" stroke-width="5" />
-            <path d="M95 180 L185 180 L255 95 L155 95 Z" stroke="#ea580c" stroke-width="6" stroke-linejoin="round" />
-            <path d="M185 180 L155 72 L132 72" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" />
-            <path d="M255 95 L315 180" stroke="#ea580c" stroke-width="6" stroke-linecap="round" />
-            <path d="M255 95 L245 65 L278 65" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" />
+            <circle cx="95" cy="180" r="62" stroke="#0070c0" stroke-width="5" />
+            <circle cx="315" cy="180" r="62" stroke="#0070c0" stroke-width="5" />
+            <path d="M95 180 L185 180 L255 95 L155 95 Z" stroke="#00b0f0" stroke-width="6" stroke-linejoin="round" />
+            <path d="M185 180 L155 72 L132 72" stroke="#0070c0" stroke-width="5" stroke-linecap="round" />
+            <path d="M255 95 L315 180" stroke="#00b0f0" stroke-width="6" stroke-linecap="round" />
+            <path d="M255 95 L245 65 L278 65" stroke="#0070c0" stroke-width="5" stroke-linecap="round" />
           </svg>
           <div class="cover-layout">
             <div>
               <div class="cover-accent-bar"></div>
-              <h1 class="cover-title">自行車研發暨製造導入 PDM 系統提案報告</h1>
-              <p class="cover-subtitle">以 Siemens NX 為主力環境，全面解析原廠 Teamcenter、PTC Windchill、整套 Onshape 切換與 SolidWorks PDM 之簽入簽出與 ECR／ECO 審批流程</p>
+              <h1 class="cover-title">導入 PDM 系統提案報告</h1>
+              <p class="cover-subtitle">提升研發效率全球同步 x 圖面審查流程落實 x 根除版本錯誤 導致品質問題</p>
+              <div class="cover-author">
+                <div><strong>Name</strong></div>
+                <div>Dec. 7, 2026</div>
+              </div>
             </div>
             <div class="cover-meta">
               <div>提案單位：研發工程部</div>
@@ -1096,9 +1112,9 @@
               <thead>
                 <tr>
                   <th style="width: 14%;">比較構面</th>
-                  <th style="width: 22%;">1. Siemens Teamcenter<br/>(原廠 Rapid Start / X)</th>
-                  <th style="width: 22%;">2. PTC Windchill<br/>(WGM for NX)</th>
-                  <th style="width: 22%;">3. PTC Onshape<br/>(底層切換整套方案)</th>
+                  <th style="width: 22%; background: #00b050; border-bottom-color: #00b050;">1. Siemens Teamcenter<br/>(原廠 Rapid Start / X)</th>
+                  <th style="width: 22%; background: #92d050; border-bottom-color: #92d050; color: #0f172a;">2. PTC Windchill<br/>(WGM for NX)</th>
+                  <th style="width: 22%; background: #00b0f0; border-bottom-color: #00b0f0; color: #0f172a;">3. PTC Onshape<br/>(底層切換整套方案)</th>
                   <th style="width: 20%;">4. SolidWorks PDM</th>
                 </tr>
               </thead>
@@ -1633,26 +1649,26 @@
           </div>
           <div class="slide-body">
             <div class="grid-3">
-              <div class="panel" style="background: #1e293b; border-left-color: #ea580c; color: #f8fafc;">
+              <div class="panel panel-accent">
                 <div class="phase-time">Week 1｜盤點與組隊</div>
                 <h3>成立跨部門評估小組</h3>
-                <p style="color: #cbd5e1;">確認研發、生管、品保與 IT 成員；盤點現行 NX 授權數、非 CAD 檢視端人數、ERP 介面規格與近一年重工紀錄。</p>
+                <p>確認研發、生管、品保與 IT 成員；盤點現行 NX 授權數、非 CAD 檢視端人數、ERP 介面規格與近一年重工紀錄。</p>
               </div>
-              <div class="panel" style="background: #1e293b; border-left-color: #ea580c; color: #f8fafc;">
+              <div class="panel panel-accent">
                 <div class="phase-time">Week 2｜實機 PoC 壓力測試</div>
                 <h3>三大入圍方案情境實測</h3>
-                <p style="color: #cbd5e1;">以實際多尺寸車架組立檔與設變情境，實測 1. Teamcenter、2. Windchill（WGM for NX）與 3. 整套 Onshape 切換之協作與 ECO 效能。</p>
+                <p>以實際多尺寸車架組立檔與設變情境，實測 1. Teamcenter、2. Windchill（WGM for NX）與 3. 整套 Onshape 切換之協作與 ECO 效能。</p>
               </div>
-              <div class="panel" style="background: #1e293b; border-left-color: #ea580c; color: #f8fafc;">
+              <div class="panel panel-accent">
                 <div class="phase-time">Week 3｜財務與選型提報</div>
                 <h3>3 年 TCO 與 ROI 決策報告</h3>
-                <p style="color: #cbd5e1;">彙整實測評分表、CAD＋PDM 3 年總持有成本對比與導入時程，提報經營層核定最終導入路徑與預算。</p>
+                <p>彙整實測評分表、CAD＋PDM 3 年總持有成本對比與導入時程，提報經營層核定最終導入路徑與預算。</p>
               </div>
             </div>
-            <div style="margin-top: 8px; padding: 18px 22px; background: #ea580c; border-radius: 8px; color: #ffffff; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+            <div style="margin-top: 8px; padding: 18px 22px; background: #0070c0; border-radius: 8px; color: #ffffff; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
               <div>
                 <div style="font-size: 1.08rem; font-weight: 900;">建請核准事項</div>
-                <div style="font-size: 0.95rem; margin-top: 4px; color: #ffedd5;">授權研發部啟動為期 3 週之 PDM 專案評估小組與廠商 PoC 實測作業。</div>
+                <div style="font-size: 0.95rem; margin-top: 4px; color: #e0f2fe;">授權研發部啟動為期 3 週之 PDM 專案評估小組與廠商 PoC 實測作業。</div>
               </div>
               <div style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; white-space: nowrap;">Q &amp; A</div>
             </div>
@@ -1872,12 +1888,12 @@
           pptx.author = 'PDMLAB';
           pptx.title = '自行車研發暨製造導入 PDM 系統提案報告（四大方案深度比較版）';
 
-          const DARK = '0F172A';
-          const ACCENT = 'EA580C';
+          const DARK = '004A87';
+          const ACCENT = '0070C0';
           const DANGER = 'B91C1C';
           const DANGER_BG = 'FEF2F2';
           const LIGHT_BG = 'F1F5F9';
-          const ACCENT_BG = 'FFF7ED';
+          const ACCENT_BG = 'EFF6FF';
           const TEXT = '0F172A';
           const MUTED = '475569';
           const WHITE = 'FFFFFF';
@@ -1887,29 +1903,29 @@
             s.addText(title, {
               x: 0.6, y: 0.38, w: 12.1, h: 0.52,
               fontFace: FONT, fontSize: 21, bold: true,
-              color: isDark ? WHITE : TEXT
+              color: isDark ? ACCENT : ACCENT
             });
             s.addText(lead, {
               x: 0.6, y: 0.92, w: 12.1, h: 0.38,
               fontFace: FONT, fontSize: 11.5,
-              color: isDark ? '94A3B8' : MUTED
+              color: MUTED
             });
             s.addShape(pptx.ShapeType.line, {
               x: 0.6, y: 1.36, w: 12.1, h: 0,
-              line: { color: isDark ? '1E293B' : 'CBD5E1', width: 1.5 }
+              line: { color: isDark ? ACCENT : 'CBD5E1', width: 1.5 }
             });
           }
 
-          function addFooter(s, num, isDark = false, leftText = 'PDMLAB 自行車研發導入 PDM 系統提案') {
+          function addFooter(s, num, isDark = false, leftText = 'PDMLAB 研發導入 PDM 系統提案') {
             s.addText(leftText, {
               x: 0.6, y: 7.06, w: 9.2, h: 0.28,
               fontFace: FONT, fontSize: 9.5,
-              color: isDark ? '94A3B8' : MUTED
+              color: MUTED
             });
             s.addText(`${String(num).padStart(2, '0')} / ${totalSlides}`, {
               x: 11.2, y: 7.06, w: 1.5, h: 0.28, align: 'right',
               fontFace: FONT, fontSize: 9.5,
-              color: isDark ? '94A3B8' : MUTED
+              color: MUTED
             });
           }
 
@@ -1930,7 +1946,7 @@
               const b = bottomBoxes[0];
               const fill = b.type === 'dark' ? DARK : (b.type === 'danger' ? DANGER_BG : ACCENT_BG);
               const tColor = b.type === 'dark' ? WHITE : TEXT;
-              const dColor = b.type === 'dark' ? 'CBD5E1' : MUTED;
+              const dColor = b.type === 'dark' ? 'E0F2FE' : MUTED;
               s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.2, w: 12.1, h: 1.5, fill: { color: fill }, line: b.type === 'danger' ? { color: DANGER, width: 1 } : undefined });
               s.addText(b.title, { x: 0.85, y: 5.36, w: 11.6, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: tColor });
               s.addText(b.desc, { x: 0.85, y: 5.75, w: 11.6, h: 0.8, fontFace: FONT, fontSize: 11.5, color: dColor });
@@ -1947,20 +1963,24 @@
             s.addNotes(slides[slideIdx].dataset.notes);
           }
 
-          // Slide 1: Cover
+          // Slide 1: Cover (White Corporate Blue Frame)
           {
             const s = pptx.addSlide();
-            s.background = { color: DARK };
-            s.addShape(pptx.ShapeType.rect, { x: 0.7, y: 1.3, w: 1.1, h: 0.1, fill: { color: ACCENT } });
-            s.addText('自行車研發暨製造導入 PDM 系統提案報告', {
-              x: 0.7, y: 1.65, w: 11.5, h: 1.4, fontFace: FONT, fontSize: 36, bold: true, color: WHITE
+            s.background = { color: WHITE };
+            s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.333, h: 0.12, fill: { color: ACCENT } });
+            s.addShape(pptx.ShapeType.rect, { x: 0.7, y: 1.25, w: 1.2, h: 0.08, fill: { color: ACCENT } });
+            s.addText('導入 PDM 系統提案報告', {
+              x: 0.7, y: 1.55, w: 11.5, h: 1.1, fontFace: FONT, fontSize: 38, bold: true, color: ACCENT
             });
-            s.addText('以 Siemens NX 為主力環境，全面解析原廠 Teamcenter、PTC Windchill、整套 Onshape 切換與 SolidWorks PDM 之簽入簽出與 ECR／ECO 審批流程', {
-              x: 0.7, y: 3.25, w: 10.8, h: 1.1, fontFace: FONT, fontSize: 15.5, color: 'CBD5E1'
+            s.addText('提升研發效率全球同步 x 圖面審查流程落實 x 根除版本錯誤 導致品質問題', {
+              x: 0.7, y: 2.8, w: 11.2, h: 0.8, fontFace: FONT, fontSize: 18, bold: true, color: '000000'
             });
-            s.addShape(pptx.ShapeType.line, { x: 0.7, y: 6.1, w: 11.9, h: 0, line: { color: '334155', width: 1 } });
+            s.addText('Name\nDec. 7, 2026', {
+              x: 0.7, y: 3.9, w: 6, h: 0.9, fontFace: FONT, fontSize: 14, color: '000000'
+            });
+            s.addShape(pptx.ShapeType.line, { x: 0.7, y: 6.1, w: 11.9, h: 0, line: { color: 'CBD5E1', width: 1 } });
             s.addText('提案單位：研發工程部    |    參考依據：PTC PDM 官方架構、IC Components PDM/PLM 實務、四大廠商官方技術文件', {
-              x: 0.7, y: 6.25, w: 11.9, h: 0.4, fontFace: FONT, fontSize: 11.5, color: '94A3B8'
+              x: 0.7, y: 6.25, w: 11.9, h: 0.4, fontFace: FONT, fontSize: 11, color: MUTED
             });
             s.addNotes(slides[0].dataset.notes);
           }
@@ -2068,10 +2088,10 @@
             const rows = [
               [
                 { text: '比較構面', options: { bold: true, fill: DARK, color: WHITE } },
-                { text: '1. Siemens Teamcenter\n(原廠 Rapid Start / X)', options: { bold: true, fill: ACCENT, color: WHITE } },
-                { text: '2. PTC Windchill\n(WGM for NX)', options: { bold: true, fill: DARK, color: WHITE } },
-                { text: '3. PTC Onshape\n(底層切換整套方案)', options: { bold: true, fill: DARK, color: WHITE } },
-                { text: '4. SolidWorks PDM', options: { bold: true, fill: DARK, color: WHITE } }
+                { text: '1. Siemens Teamcenter\n(原廠 Rapid Start / X)', options: { bold: true, fill: '00B050', color: WHITE } },
+                { text: '2. PTC Windchill\n(WGM for NX)', options: { bold: true, fill: '92D050', color: TEXT } },
+                { text: '3. PTC Onshape\n(底層切換整套方案)', options: { bold: true, fill: '00B0F0', color: TEXT } },
+                { text: '4. SolidWorks PDM', options: { bold: true, fill: '0F172A', color: WHITE } }
               ],
               ['與 NX 連結', '同廠最深原生整合', '官方 WGM 深度整合', '底層 CAD 全面切換', '不支援 NX 原生外掛'],
               ['簽入簽出機制', 'NX 內 Managed Mode 直接 CICO，支援手動簽出＋關閉自動簽入。', 'Commonspace＋Workspace 雙層工作區，NX 選單內直接 Check-in/Out。', '免檔案鎖定，採雲端即時協作＋Version／Branching & Merging。', 'Windows 總管手動鎖檔；NX 無法在軟體內操作，易漏子件。'],
@@ -2290,7 +2310,8 @@
           // Slide 18: Next Steps
           {
             const s = pptx.addSlide();
-            s.background = { color: DARK };
+            s.background = { color: WHITE };
+            s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.333, h: 0.12, fill: { color: ACCENT } });
             addHeader(s, '本次會議決議事項與 3 週 PoC 行動計畫', '無須今日核准軟體採購預算，建請核准啟動 3 週實機驗證期，以真實數據支持最終投資決策', true);
             const weeks = [
               { w: 'Week 1｜盤點與組隊', t: '成立跨部門評估小組', d: '確認研發、生管、品保與 IT 成員；盤點現行 NX 授權數、檢視端人數、ERP 介面規格與近一年重工紀錄。' },
@@ -2299,14 +2320,14 @@
             ];
             weeks.forEach((wk, i) => {
               const x = 0.6 + i * 4.15;
-              s.addShape(pptx.ShapeType.rect, { x, y: 1.7, w: 3.85, h: 3.15, fill: { color: '1E293B' }, line: { color: ACCENT, width: 1 } });
-              s.addText(wk.w, { x: x + 0.22, y: 1.9, w: 3.4, h: 0.35, fontFace: FONT, fontSize: 11, bold: true, color: 'FB923C' });
-              s.addText(wk.t, { x: x + 0.22, y: 2.33, w: 3.4, h: 0.45, fontFace: FONT, fontSize: 14, bold: true, color: WHITE });
-              s.addText(wk.d, { x: x + 0.22, y: 2.86, w: 3.4, h: 1.8, fontFace: FONT, fontSize: 11.2, color: 'CBD5E1' });
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.7, w: 3.85, h: 3.15, fill: { color: ACCENT_BG }, line: { color: ACCENT, width: 1 } });
+              s.addText(wk.w, { x: x + 0.22, y: 1.9, w: 3.4, h: 0.35, fontFace: FONT, fontSize: 11, bold: true, color: ACCENT });
+              s.addText(wk.t, { x: x + 0.22, y: 2.33, w: 3.4, h: 0.45, fontFace: FONT, fontSize: 14, bold: true, color: TEXT });
+              s.addText(wk.d, { x: x + 0.22, y: 2.86, w: 3.4, h: 1.8, fontFace: FONT, fontSize: 11.2, color: MUTED });
             });
             s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.2, w: 12.15, h: 1.3, fill: { color: ACCENT } });
             s.addText('建請核准事項', { x: 0.85, y: 5.38, w: 9, h: 0.38, fontFace: FONT, fontSize: 15, bold: true, color: WHITE });
-            s.addText('授權研發部啟動為期 3 週之 PDM 專案評估小組與廠商 PoC 實測作業。', { x: 0.85, y: 5.82, w: 9.5, h: 0.45, fontFace: FONT, fontSize: 12.5, color: 'FFEDD5' });
+            s.addText('授權研發部啟動為期 3 週之 PDM 專案評估小組與廠商 PoC 實測作業。', { x: 0.85, y: 5.82, w: 9.5, h: 0.45, fontFace: FONT, fontSize: 12.5, color: 'E0F2FE' });
             s.addText('Q & A', { x: 10.6, y: 5.5, w: 1.9, h: 0.7, align: 'right', fontFace: FONT, fontSize: 20, bold: true, color: WHITE });
             addFooter(s, 18, true);
             s.addNotes(slides[17].dataset.notes);
