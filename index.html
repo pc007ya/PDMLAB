@@ -32,9 +32,9 @@
       --status-amber-bg: #fef3c7;
       --font-sans: "Noto Sans TC", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
-      --text-heading: 1.75rem;
-      --text-body: 0.95rem;
-      --text-sm: 0.85rem;
+      --text-heading: 1.68rem;
+      --text-body: 0.94rem;
+      --text-sm: 0.84rem;
     }
 
     * {
@@ -205,7 +205,7 @@
       border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      padding: 42px 52px 34px;
+      padding: 38px 50px 30px;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
@@ -235,7 +235,7 @@
     body.overview-mode .slide {
       display: flex;
       cursor: pointer;
-      padding: 24px 28px 20px;
+      padding: 22px 26px 18px;
       font-size: 0.72rem;
       border: 2px solid transparent;
       transition: border-color 180ms ease-out, transform 180ms ease-out;
@@ -251,7 +251,7 @@
     }
 
     body.overview-mode .slide-header h2 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
     }
 
     body.overview-mode .slide-body {
@@ -266,8 +266,8 @@
     /* Slide Internal Layout */
     .slide-header {
       border-bottom: 2px solid var(--border-light);
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -293,7 +293,7 @@
     .slide-lead {
       font-size: var(--text-body);
       color: var(--text-secondary);
-      margin-top: 6px;
+      margin-top: 5px;
       line-height: 1.45;
     }
 
@@ -306,13 +306,13 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       min-height: 0;
     }
 
     .slide-footer {
-      margin-top: 16px;
-      padding-top: 10px;
+      margin-top: 14px;
+      padding-top: 9px;
       border-top: 1px solid var(--border-light);
       display: flex;
       justify-content: space-between;
@@ -344,20 +344,20 @@
     }
 
     .cover-title {
-      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-size: clamp(2.1rem, 3.6vw, 3.05rem);
       font-weight: 900;
       line-height: 1.18;
       letter-spacing: -0.03em;
       color: #ffffff;
-      max-width: 82%;
+      max-width: 84%;
     }
 
     .cover-subtitle {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: #cbd5e1;
       margin-top: 18px;
       line-height: 1.6;
-      max-width: 74%;
+      max-width: 76%;
     }
 
     .cover-meta {
@@ -380,32 +380,32 @@
       z-index: 1;
     }
 
-    /* Typography & Layout Primitives */
+    /* Layout Primitives */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 20px;
       align-items: stretch;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
       align-items: stretch;
     }
 
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 14px;
       align-items: stretch;
     }
 
     .panel {
       background: var(--bg-subtle);
       border-radius: 8px;
-      padding: 20px 22px;
+      padding: 18px 20px;
       border-left: 4px solid #cbd5e1;
       display: flex;
       flex-direction: column;
@@ -415,6 +415,11 @@
     .panel-accent {
       background: var(--accent-soft);
       border-left-color: var(--accent);
+    }
+
+    .panel-danger {
+      background: #fef2f2;
+      border-left-color: var(--status-red);
     }
 
     .panel-dark {
@@ -429,7 +434,7 @@
     }
 
     .panel h3 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: inherit;
       line-height: 1.35;
@@ -438,7 +443,7 @@
     .panel p,
     .panel li {
       font-size: var(--text-body);
-      line-height: 1.55;
+      line-height: 1.5;
       color: var(--text-secondary);
     }
 
@@ -446,7 +451,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .clean-list li {
@@ -458,16 +463,20 @@
       content: "";
       position: absolute;
       left: 0;
-      top: 9px;
+      top: 8px;
       width: 6px;
       height: 6px;
       border-radius: 1px;
       background: var(--accent);
     }
 
+    .panel-danger .clean-list li::before {
+      background: var(--status-red);
+    }
+
     .metric-value {
       font-family: var(--font-display);
-      font-size: 2.6rem;
+      font-size: 2.5rem;
       font-weight: 700;
       line-height: 1.05;
       color: var(--accent);
@@ -475,7 +484,7 @@
     }
 
     .metric-label {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -489,7 +498,7 @@
 
     table.data-table th {
       text-align: left;
-      padding: 10px 12px;
+      padding: 9px 11px;
       background: #0f172a;
       color: #ffffff;
       font-weight: 700;
@@ -497,11 +506,11 @@
     }
 
     table.data-table td {
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-bottom: 1px solid var(--border-light);
       color: var(--text-primary);
       vertical-align: top;
-      line-height: 1.45;
+      line-height: 1.42;
     }
 
     table.data-table tbody tr:nth-child(even) {
@@ -531,11 +540,18 @@
       color: var(--status-amber);
     }
 
-    /* Stage-Gate Flow */
+    /* Workflow Steps (4 or 5 columns) */
     .flow-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
+      gap: 11px;
+      align-items: stretch;
+    }
+
+    .flow-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
       align-items: stretch;
     }
 
@@ -543,10 +559,10 @@
       background: var(--bg-subtle);
       border-top: 4px solid #0f172a;
       border-radius: 6px;
-      padding: 14px 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .flow-step.step-accent {
@@ -554,8 +570,13 @@
       background: var(--accent-soft);
     }
 
+    .flow-step.step-danger {
+      border-top-color: var(--status-red);
+      background: #fef2f2;
+    }
+
     .flow-step-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -566,9 +587,13 @@
       color: var(--accent);
     }
 
+    .flow-step.step-danger .flow-step-meta {
+      color: var(--status-red);
+    }
+
     .flow-step p {
       font-size: var(--text-sm);
-      line-height: 1.45;
+      line-height: 1.44;
       color: var(--text-secondary);
     }
 
@@ -582,11 +607,11 @@
     .phase-card {
       background: var(--bg-subtle);
       border-radius: 8px;
-      padding: 18px;
+      padding: 16px;
       border-top: 4px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .phase-card.phase-highlight {
@@ -601,14 +626,14 @@
     }
 
     .phase-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .phase-card p {
       font-size: var(--text-sm);
-      line-height: 1.5;
+      line-height: 1.48;
       color: var(--text-secondary);
     }
 
@@ -664,7 +689,7 @@
     .progress-fill {
       height: 100%;
       background: var(--accent);
-      width: 9%;
+      width: 5.5%;
       transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -741,7 +766,7 @@
         min-height: 520px;
         padding: 24px 20px;
       }
-      .grid-2, .grid-3, .grid-4, .flow-row, .phase-grid {
+      .grid-2, .grid-3, .grid-4, .flow-row, .flow-row-4, .phase-grid {
         grid-template-columns: 1fr;
       }
       body.overview-mode .deck-viewport {
@@ -794,7 +819,7 @@
         border: none !important;
         page-break-after: always !important;
         break-after: page !important;
-        padding: 44px 56px 36px !important;
+        padding: 40px 52px 32px !important;
       }
 
       .slide:last-child {
@@ -817,7 +842,7 @@
         <span class="brand-dot" aria-hidden="true"></span>
         PDMLAB
       </div>
-      <div class="slide-counter" id="slideCounter">第 1 頁 / 共 11 頁</div>
+      <div class="slide-counter" id="slideCounter">第 1 頁 / 共 18 頁</div>
     </div>
 
     <div class="controls-group">
@@ -836,7 +861,7 @@
       <div class="deck-viewport" id="deckViewport">
 
         <!-- Slide 1: Cover -->
-        <section class="slide slide-dark active" data-notes="開場直接切入主題：本提案不是單純採購 IT 工具，而是要建立自行車研發至量產的單一真實資料來源，消除多尺寸車架與量產設變的版本風險，並針對現行 Siemens NX 與整套 Onshape 切換方案提出客觀決策框架。">
+        <section class="slide slide-dark active" data-notes="開場直接切入主題：本提案建立自行車研發至量產的單一真實資料來源，並針對 Siemens NX 主力環境，深入比較四大方案（原廠 Teamcenter、PTC Windchill、整套 Onshape 切換、SolidWorks PDM）的 Check-in/Out 與審批 ECR/ECO 流程。">
           <svg class="cover-svg-bg" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="95" cy="180" r="62" stroke="#f8fafc" stroke-width="5" />
             <circle cx="315" cy="180" r="62" stroke="#f8fafc" stroke-width="5" />
@@ -849,17 +874,17 @@
             <div>
               <div class="cover-accent-bar"></div>
               <h1 class="cover-title">自行車研發暨製造導入 PDM 系統提案報告</h1>
-              <p class="cover-subtitle">以單一真實資料來源打通設計、開模打樣與量產 ECN 控管，同步評估保留 Siemens NX 外掛 PDM 與底層全面切換整套 Onshape 解決方案</p>
+              <p class="cover-subtitle">以 Siemens NX 為主力環境，全面解析原廠 Teamcenter、PTC Windchill、整套 Onshape 切換與 SolidWorks PDM 之簽入簽出與 ECR／ECO 審批流程</p>
             </div>
             <div class="cover-meta">
               <div>提案單位：研發工程部</div>
-              <div>參考依據：PTC PDM 官方架構、IC Components PDM/PLM 選型實務</div>
+              <div>參考依據：PTC PDM 官方架構、IC Components PDM/PLM 實務、四大廠商官方技術文件</div>
             </div>
           </div>
         </section>
 
         <!-- Slide 2: Executive Summary -->
-        <section class="slide" data-notes="先講結論與本次會議需要的決議：根據 PTC 統計，沒有 PDM 的工程團隊平均花 25% 工時在找圖與對版本。今天不需要立刻核准軟體採購，只需核准啟動 3 週實測評估（PoC），以真實車架檔案驗證路徑 A 與路徑 B。">
+        <section class="slide" data-notes="先講結論與本次會議需要的決議：根據 PTC 統計，沒有 PDM 的工程團隊平均花 25% 工時在找圖與對版本。今天只需核准啟動 3 週實測評估（PoC），以真實車架檔案驗證保留 NX 外掛 PDM 與底層切換整套 Onshape 兩條路徑。">
           <div class="slide-header">
             <div>
               <h2>執行摘要：釋放研發產能並根除版本錯誤</h2>
@@ -881,7 +906,7 @@
               <div class="panel">
                 <div class="metric-value">3 週</div>
                 <div class="metric-label">低風險實測驗證期</div>
-                <p>以公司真實多尺寸車架組立檔與設變情境執行 PoC，先驗證 NX 整合效能與 Onshape 整套切換可行性再定預算。</p>
+                <p>以公司真實多尺寸車架組立檔與設變情境執行 PoC，同步實測簽入簽出效率、ECR／ECO 流程與 3 年 TCO。</p>
               </div>
             </div>
             <div class="panel panel-dark">
@@ -891,7 +916,7 @@
           </div>
           <div class="slide-footer">
             <span>自行車研發導入 PDM 系統提案</span>
-            <span>02 / 11</span>
+            <span>02 / 18</span>
           </div>
         </section>
 
@@ -943,12 +968,12 @@
           </div>
           <div class="slide-footer">
             <span>自行車研發導入 PDM 系統提案</span>
-            <span>03 / 11</span>
+            <span>03 / 18</span>
           </div>
         </section>
 
         <!-- Slide 4: PDM vs PLM vs ERP -->
-        <section class="slide" data-notes="管理層常問 PDM 跟現有 ERP 或大型 PLM 有何差別。這裡清楚界定邊界：ERP 管料號庫存與工單，PDM 管圖面版本與工程 BOM；參考 IC Components 的實務建議，先上 PDM 快速見效，避免一次導入過重的完整 PLM。">
+        <section class="slide" data-notes="清楚界定系統邊界：ERP 管料號庫存與工單，PDM 管圖面版本與工程 BOM；參考 IC Components 的實務建議，先上 PDM 快速見效，避免一次導入過重的完整 PLM。">
           <div class="slide-header">
             <div>
               <h2>系統邊界定位：先導入 PDM，再銜接 ERP 與 PLM</h2>
@@ -1001,12 +1026,12 @@
           </div>
           <div class="slide-footer">
             <span>資料來源：PTC 官方文件與 IC Components PDM/PLM 比較分析</span>
-            <span>04 / 11</span>
+            <span>04 / 18</span>
           </div>
         </section>
 
         <!-- Slide 5: Bicycle Stage-Gate PDM Workflow -->
-        <section class="slide" data-notes="這頁呈現自行車從概念設計到量產設變的五階段控管藍圖。核心改變在於建立明確的生命週期狀態，設計凍結後自動產生輕量 3D 與 PDF 供非研發人員檢視，並將 EBOM 拋轉至 ERP，量產後所有修改強制走線上 ECN。">
+        <section class="slide" data-notes="呈現自行車從概念設計到量產設變的五階段控管藍圖。核心改變在於建立明確的生命週期狀態，設計凍結後自動產生輕量 3D 與 PDF 供非研發人員檢視，並將 EBOM 拋轉至 ERP，量產後所有修改強制走線上 ECN。">
           <div class="slide-header">
             <div>
               <h2>自行車設計、製造與量產全流程 PDM 導入藍圖</h2>
@@ -1018,12 +1043,12 @@
               <div class="flow-step">
                 <div class="flow-step-meta">階段 1｜WIP</div>
                 <div class="flow-step-title">企劃與概念 ID</div>
-                <p>建立專案資料夾與分類編碼；車架幾何表（Reach / Stack）與 ID 曲面入庫控管。</p>
+                <p>建立專案分類與編碼；車架幾何表（Reach / Stack）與 ID 曲面入庫控管。</p>
               </div>
               <div class="flow-step step-accent">
-                <div class="flow-step-meta">階段 2｜WIP → Review</div>
+                <div class="flow-step-meta">階段 2｜Review</div>
                 <div class="flow-step-title">工程設計與族表</div>
-                <p>簽入／簽出防覆寫、多尺寸族表（XS 至 XL）、E-Bike 機電走線整合、FEA 報告關聯。</p>
+                <p>簽入／簽出防覆寫、多尺寸族表（XS 至 XL）、E-Bike 機電走線整合、FEA 關聯。</p>
               </div>
               <div class="flow-step">
                 <div class="flow-step-meta">階段 3｜受控打樣</div>
@@ -1054,144 +1079,469 @@
           </div>
           <div class="slide-footer">
             <span>自行車研發導入 PDM 系統提案</span>
-            <span>05 / 11</span>
+            <span>05 / 18</span>
           </div>
         </section>
 
-        <!-- Slide 6: NX Compatibility Matrix -->
-        <section class="slide" data-notes="這頁直接回答主管最關心的技術問題：我們主力 CAD 是 Siemens NX，市面上常見的 Windchill、SolidWorks PDM 與 Onshape 到底誰能連結 NX？結論很明確：SolidWorks PDM 沒有 NX 原生外掛，直接排除；保留 NX 應評估 Windchill 搭配 WGM for NX，並以 Siemens 原廠 Teamcenter 作為對照；Onshape 則是底層 CAD 全面切換方案。">
+        <!-- Slide 6: 4-Solution Comparison Matrix (Reordered: 1. Teamcenter, 2. Windchill, 3. Onshape, 4. SolidWorks PDM) -->
+        <section class="slide" data-notes="第 6 頁依序比較四大候選方案：1. 原廠 Siemens Teamcenter、2. PTC Windchill、3. PTC Onshape 整套雲端切換方案、4. SolidWorks PDM。接下來第 7 到第 14 頁，將為每個方案各用 2 頁深入拆解 Check-in/Out 與審批 ECR/ECO 流程。">
           <div class="slide-header">
             <div>
-              <h2>主力 CAD（Siemens NX）相容性檢核與選型比較</h2>
-              <p class="slide-lead">PDM 必須深度理解 CAD 組立結構與零件族；若無原生整合，系統將退化為昂貴的網路硬碟</p>
+              <h2>四大 PDM 方案總比較（依 Siemens NX 適配度排序）</h2>
+              <p class="slide-lead">排序：1. 原廠 Siemens Teamcenter → 2. PTC Windchill → 3. PTC Onshape 整套切換 → 4. SolidWorks PDM</p>
             </div>
           </div>
           <div class="slide-body">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th style="width: 15%;">評估構面</th>
-                  <th style="width: 22%;">PTC Windchill<br/>(WGM for NX)</th>
-                  <th style="width: 20%;">SolidWorks PDM</th>
-                  <th style="width: 22%;">PTC Onshape<br/>(整套雲端方案)</th>
-                  <th style="width: 21%;">Siemens Teamcenter<br/>(Rapid Start / X)</th>
+                  <th style="width: 14%;">比較構面</th>
+                  <th style="width: 22%;">1. Siemens Teamcenter<br/>(原廠 Rapid Start / X)</th>
+                  <th style="width: 22%;">2. PTC Windchill<br/>(WGM for NX)</th>
+                  <th style="width: 22%;">3. PTC Onshape<br/>(底層切換整套方案)</th>
+                  <th style="width: 20%;">4. SolidWorks PDM</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>原生連結 NX</strong></td>
-                  <td><span class="status-cell status-yes">支援原生深度整合</span></td>
-                  <td><span class="status-cell status-no">不支援 NX 外掛</span></td>
-                  <td><span class="status-cell status-alt">底層 CAD 切換方案</span></td>
+                  <td><strong>與 NX 連結</strong></td>
                   <td><span class="status-cell status-yes">同廠最深原生整合</span></td>
+                  <td><span class="status-cell status-yes">官方 WGM 深度整合</span></td>
+                  <td><span class="status-cell status-alt">底層 CAD 全面切換</span></td>
+                  <td><span class="status-cell status-no">不支援 NX 原生外掛</span></td>
                 </tr>
                 <tr>
-                  <td><strong>整合機制</strong></td>
-                  <td>官方 WGM 直接嵌入 NX 介面執行簽入簽出與屬性同步。</td>
-                  <td>僅存一般檔或靠 3D Interconnect 被動引用，無法管 NX 結構。</td>
-                  <td>直接匯入轉檔 NX .prt；以雲端 CAD+PDM 取代桌面 NX。</td>
-                  <td>原廠深度支援 NX 特徵、WAVE 關聯與 CAM／CAE。</td>
+                  <td><strong>簽入簽出機制</strong></td>
+                  <td>NX 內 Managed Mode 直接 CICO，支援手動簽出＋關閉自動簽入。</td>
+                  <td>Commonspace ＋ Workspace 雙層工作區，NX 選單內直接 Check-in/Out。</td>
+                  <td>免檔案鎖定，採雲端即時協作＋Version／Branching &amp; Merging。</td>
+                  <td>Windows 檔案總管手動鎖檔；NX 無法在軟體內操作，易漏子件。</td>
+                </tr>
+                <tr>
+                  <td><strong>ECR／ECO 審批</strong></td>
+                  <td>完整 PR → ECR → ECN，支援 NX 內掛載 Active ECN 自動歸檔。</td>
+                  <td>CMII 標準 PR → CR → CN，變更任務自動派工簽核並轉 EBOM。</td>
+                  <td>內建發行管理（Release）；進階 ECO 串接原生 Arena PLM。</td>
+                  <td>檔案狀態轉換驅動簽核；無法自動寫回 NX 圖面版次與產出 BOM。</td>
                 </tr>
                 <tr>
                   <td><strong>多尺寸族表</strong></td>
-                  <td>支援 NX 零件族（Family of Parts）結構管理。</td>
-                  <td>無法原生解析 NX 零件族與屬性對應。</td>
-                  <td>內建雲端組態表（Configurations）管理多尺寸。</td>
-                  <td>完整原生支援 NX 零件族與配置管理。</td>
+                  <td>完整支援 NX 零件族、WAVE 關聯與 CAM／CAE。</td>
+                  <td>支援 NX 零件族與多 CAD（NX + SW + Creo）混管。</td>
+                  <td>內建雲端 Configurations（組態表）管理多尺寸。</td>
+                  <td>無法原生解析純 NX 零件族與組立參考樹。</td>
                 </tr>
                 <tr>
-                  <td><strong>選型建議</strong></td>
-                  <td><strong>路徑 A 首選之一</strong>（保留 NX 且具多 CAD／PLM 擴充力）</td>
-                  <td><strong>建議排除</strong>（與主力 NX 脫節，無法發揮 PDM 效益）</td>
-                  <td><strong>路徑 B 策略方案</strong>（底層工程軟體全面切換評估）</td>
-                  <td><strong>路徑 A 對照組</strong>（與 Windchill 並列比較成本與效能）</td>
+                  <td><strong>選型定位</strong></td>
+                  <td><strong>路徑 A 標竿首選</strong></td>
+                  <td><strong>路徑 A 多 CAD 首選</strong></td>
+                  <td><strong>路徑 B 雲端轉型方案</strong></td>
+                  <td><strong>不建議（建議排除）</strong></td>
                 </tr>
               </tbody>
             </table>
           </div>
           <div class="slide-footer">
-            <span>技術查核依據：PTC Windchill WGM for NX、SOLIDWORKS 多 CAD 支援矩陣與 Onshape 官方架構</span>
-            <span>06 / 11</span>
+            <span>接續第 7 至 14 頁：四大方案各 2 頁深度解析 Check-in / Out 與審批 ECR / ECO 流程</span>
+            <span>06 / 18</span>
           </div>
         </section>
 
-        <!-- Slide 7: Onshape Full Platform Switch -->
-        <section class="slide" data-notes="特別獨立一頁深入說明 Onshape 方案的正確定位：它不是買來外掛在 NX 上的，而是把底層工程軟體從 NX 切換為 Onshape，一次取得雲端原生 CAD、內建無鎖檔 PDM、發行管理與延伸 Arena PLM 的整套解決方案。這對 IT 負擔與跨廠協作是巨大躍升，但也必須誠實評估轉訓與歷史舊檔切換成本。">
+        <!-- Slide 7: Option 1 (Teamcenter) - Page 1: Check-in / Check-out -->
+        <section class="slide" data-notes="方案 1 原廠 Teamcenter 的第一頁，說明 Check-in / Check-out 機制。最大優勢是 NX 與 Teamcenter 同屬 Siemens 原廠，工程師在 NX 內以 Managed Mode 直接開啟模型，支援手動簽出並於關閉檔案時自動簽入，完整保留 WAVE 幾何關聯與 NX 零件族。">
           <div class="slide-header">
             <div>
-              <h2>Onshape 方案定位：底層工程軟體全面切換＋整套解決方案</h2>
-              <p class="slide-lead">以雲端原生 CAD＋內建 PDM 一體化架構取代傳統「桌面 NX＋地端 PDM 伺服器」雙系統維護模式</p>
+              <h2>方案 1｜Siemens Teamcenter（原廠）：NX 簽入／簽出流程</h2>
+              <p class="slide-lead">NX Managed Mode 原生整合 Active Workspace，完整鎖定 Item Revision 與資料集，零外掛相容風險</p>
             </div>
           </div>
           <div class="slide-body">
+            <div class="flow-row-4">
+              <div class="flow-step">
+                <div class="flow-step-meta">Step 1｜檢索開啟</div>
+                <div class="flow-step-title">NX 內嵌 Active Workspace</div>
+                <p>工程師無須切換視窗，直接於 NX 側邊欄搜尋車架料號或分類，依 Revision Rule 載入最新工作版或發行版。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">Step 2｜Check Out 鎖定</div>
+                <div class="flow-step-title">彈性 CICO 鎖定策略</div>
+                <p>支援「手動簽出（Manual Check-Out）」或「編輯自動簽出」，鎖定 UGMASTER / UGPART Dataset，他人僅能唯讀。</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-meta">Step 3｜設計與儲存</div>
+                <div class="flow-step-title">即時保存至資料庫</div>
+                <p>僅已簽出物件允許寫回 Teamcenter；完整維護車架多尺寸 Part Family 與跨零件 WAVE 幾何連結不中斷。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">Step 4｜Check In 釋放</div>
+                <div class="flow-step-title">關閉自動簽入＋產 JT</div>
+                <p>可設定關閉檔案時自動 Check-In 釋放鎖定，背景自動生成輕量 JT 3D 檢視檔供採購、模具廠與品保即時瀏覽。</p>
+              </div>
+            </div>
             <div class="grid-2">
               <div class="panel panel-accent">
-                <h3>整套 Onshape 解決方案核心優勢</h3>
-                <ul class="clean-list">
-                  <li><strong>CAD 與 PDM 原生一體</strong>：無須額外建置 PDM 伺服器、資料庫與外掛，開啟瀏覽器即可設計並自動記錄每一筆版本歷程。</li>
-                  <li><strong>免鎖檔即時協作與分支合併</strong>：採用類似 Git 的 Branching & Merging 機制，多位工程師可同時對同一車款進行不同幾何實驗再合併。</li>
-                  <li><strong>極致 IP 防護與外部協作</strong>：模具廠、塗裝廠與品牌客戶透過權限連結於瀏覽器即時檢視批註，完全無須外寄 3D 實體檔。</li>
-                  <li><strong>大幅降低 IT 與硬體門檻</strong>：免高階圖形工作站、免 VPN 與軟體手動升級，並可無縫串接 PTC Arena PLM 擴充供應鏈與品質管理。</li>
-                </ul>
+                <h3>對自行車 NX 團隊的核心優勢</h3>
+                <p>針對大型成車組立支援局部載入（Partial Loading）與精準載入規則，避免高階碳纖曲面與避震連桿 WAVE 關聯在簽入後斷裂。</p>
               </div>
               <div class="panel">
-                <h3>底層工程軟體切換之關鍵評估重點</h3>
-                <ul class="clean-list">
-                  <li><strong>高階曲面與車架建模驗證</strong>：須以實際碳纖空力車架曲面、複雜管件順接與模具拔模情境，驗證 Onshape 是否滿足研發精度需求。</li>
-                  <li><strong>歷史 NX 資產轉換策略</strong>：舊車款 NX .prt 可直接匯入 Onshape 參考或局部直接編輯（Direct Editing），但原生參數特徵樹無法完整保留，建議採「新車款全面 Onshape、舊車款按需遷移」。</li>
-                  <li><strong>工程師轉訓與過渡期排程</strong>：須規劃 4 至 8 週工程師建模習慣轉換與訓練，短期內需維持少量 NX 授權支援既有量產車款維護。</li>
-                  <li><strong>企業網路與資安政策核准</strong>：確認管理層與歐美品牌客戶對純雲端 SaaS 存放設計資料之資安認證（如 SOC 2 / ISO 27001）接受度。</li>
-                </ul>
+                <h3>導入注意事項</h3>
+                <p>Teamcenter 完整企業版架構較重；建議中小型至中型自行車廠優先評估預先配置好的 <strong>Teamcenter Rapid Start</strong> 或雲端 <strong>Teamcenter X</strong> 以縮短導入期。</p>
               </div>
             </div>
           </div>
           <div class="slide-footer">
-            <span>自行車研發導入 PDM 系統提案</span>
-            <span>07 / 11</span>
+            <span>方案 1｜Siemens Teamcenter（1 / 2：Check-in / Out 流程）</span>
+            <span>07 / 18</span>
           </div>
         </section>
 
-        <!-- Slide 8: Two Strategic Paths -->
-        <section class="slide" data-notes="將前兩頁收斂為高階主管一眼就能決策的兩條明確路徑：路徑 A 穩健保留 NX 投資並補齊 PDM 治理；路徑 B 進行底層工程軟體革新，擁抱整套 Onshape 雲端方案。兩條路皆可納入 3 週 PoC 實測比較 3 年總持有成本。">
+        <!-- Slide 8: Option 1 (Teamcenter) - Page 2: Approval & ECR / ECO / ECN -->
+        <section class="slide" data-notes="方案 1 原廠 Teamcenter 的第二頁，說明審批與 ECR/ECN 變更流程。最大亮點是 Active ECN in NX 功能：工程師在 NX 內設定目前正在處理的 ECN 單號，存檔時系統自動將修改的零件分類放進 Teamcenter 變更資料夾，大幅減少人工填單漏件。">
+          <div class="slide-header">
+            <div>
+              <h2>方案 1｜Siemens Teamcenter（原廠）：審批與 ECR／ECN 流程</h2>
+              <p class="slide-lead">標準閉環變更治理（PR → ECR → ECN），獨家支援 NX 內掛載作用中 ECN 自動歸檔修改物件</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="flow-row-4">
+              <div class="flow-step">
+                <div class="flow-step-meta">1. PR / ECR 提出</div>
+                <div class="flow-step-title">問題回報與影響分析</div>
+                <p>測試失敗（如 ISO 4210 疲勞裂紋）或量產異常時建立 ECR，透過 Where-Used 自動反查受影響之車架尺寸與成車 BOM。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">2. CCB 審核立單</div>
+                <div class="flow-step-title">變更委員會簽核轉 ECN</div>
+                <p>研發、生管、採購與品保線上評估修模成本與庫存呆料，核准後自動轉換為正式 ECN 並派發工程任務。</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-meta">3. Active ECN in NX</div>
+                <div class="flow-step-title">NX 內自動追蹤修改件</div>
+                <p>工程師於 NX 指定作用中 ECN，存檔時系統自動將舊版歸入 Affected Items、新版歸入 Solution Items 變更資料夾。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">4. 發行與拋轉 ERP</div>
+                <div class="flow-step-title">自動升版鎖定與通知</div>
+                <p>最終電子簽核完成後自動升版（Rev A → B）、壓印發行狀態與浮水印，並可封包 ECN 與 BOM 同步至 ERP。</p>
+              </div>
+            </div>
+            <div class="panel panel-dark">
+              <h3>Teamcenter 審批與變更流程總評</h3>
+              <p>法規追溯與變更嚴謹度居業界最高標竿（汽車／航太級），極度適合高客製化與嚴格安規稽核的自行車大廠；惟前期需投入較多顧問時間定義變更表單與簽核節點。</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>方案 1｜Siemens Teamcenter（2 / 2：審批與 ECR / ECN 流程）</span>
+            <span>08 / 18</span>
+          </div>
+        </section>
+
+        <!-- Slide 9: Option 2 (Windchill) - Page 1: Check-in / Check-out -->
+        <section class="slide" data-notes="方案 2 PTC Windchill 的第一頁，說明 Check-in / Check-out 與 Workspace 工作區機制。Windchill 透過官方 WGM for NX 直接把功能嵌進 NX 選單，而且獨有的 Workspace 緩衝區讓工程師可以安心在個人工作區反覆試改，確認沒問題才 Check-in 發布給團隊。">
+          <div class="slide-header">
+            <div>
+              <h2>方案 2｜PTC Windchill（WGM for NX）：NX 簽入／簽出流程</h2>
+              <p class="slide-lead">透過官方 Windchill Workgroup Manager 嵌入 NX，以 Commonspace＋Workspace 雙層機制兼顧彈性與安全</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="flow-row-4">
+              <div class="flow-step">
+                <div class="flow-step-meta">Step 1｜加入工作區</div>
+                <div class="flow-step-title">Add to Workspace</div>
+                <p>從共用區（Commonspace）將 NX 車架組立與子零件下載至個人緩衝工作區（Workspace），不干擾團隊主線。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">Step 2｜Check Out 鎖定</div>
+                <div class="flow-step-title">NX 內嵌選單一鍵簽出</div>
+                <p>在 NX 介面點選 PTC Windchill → Check Out，即刻鎖定共用區檔案防止覆寫，並雙向同步 NX 屬性欄位。</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-meta">Step 3｜本機反覆迭代</div>
+                <div class="flow-step-title">工作區暫存與試算</div>
+                <p>工程師於 Workspace 內多次存檔與驗證干涉或 FEA，未 Check-in 前其他同事不會看到半成品草稿。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">Step 4｜Check In 升小版</div>
+                <div class="flow-step-title">入庫升版＋Creo View</div>
+                <p>設計完成後執行 Check In，自動推進小版次（如 A.1 → A.2）、解除鎖定，並自動產出輕量 Creo View 3D 檢視檔。</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="panel panel-accent">
+                <h3>對自行車多 CAD 供應鏈的關鍵優勢</h3>
+                <p>除了原生支援 NX 與 NX 零件族外，若前叉、避震器或 E-Bike 馬達供應商提供 Creo、SolidWorks 或 CATIA 檔案，Windchill 能在同一平台統一控管。</p>
+              </div>
+              <div class="panel">
+                <h3>導入注意事項</h3>
+                <p>NX 版本升級時須同步核對 WGM 支援矩陣；工程師須養成「先 Add to Workspace 再從 NX 開啟」的標準操作習慣。</p>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>方案 2｜PTC Windchill（1 / 2：Check-in / Out 流程）</span>
+            <span>09 / 18</span>
+          </div>
+        </section>
+
+        <!-- Slide 10: Option 2 (Windchill) - Page 2: Approval & ECR / ECO (CN) -->
+        <section class="slide" data-notes="方案 2 PTC Windchill 的第二頁，說明審批與 CMII 標準變更流程（PR → CR → CN）。Windchill 的強項在於將 CAD 圖檔與料號物件（WTPart）關聯，核准 Change Notice 時自動同步更新 EBOM 並推送至 ERP。">
+          <div class="slide-header">
+            <div>
+              <h2>方案 2｜PTC Windchill（WGM for NX）：審批與 ECR／ECO 流程</h2>
+              <p class="slide-lead">內建業界標準 CMII 變更架構（PR → CR → CN），以任務派工驅動跨部門審批並自動同步 EBOM</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="flow-row-4">
+              <div class="flow-step">
+                <div class="flow-step-meta">1. Problem Report</div>
+                <div class="flow-step-title">收集品質與試模問題</div>
+                <p>產線、品保或打樣組車人員透過網頁提交問題報告，直接附掛 Creo View 3D 標註截圖說明干涉或缺陷位置。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">2. Change Request (ECR)</div>
+                <div class="flow-step-title">跨部門影響與成本審查</div>
+                <p>建立 CR 評估變更範圍、模具費用與交期衝擊，由變更審查委員會（CRB）線上電子簽核決定是否執行。</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-meta">3. Change Notice (CN / ECO)</div>
+                <div class="flow-step-title">派發 Change Task 執行</div>
+                <p>核准後自動產生 CN 並分派任務給工程師：簽出 NX 模型修改、填寫變更紀錄、簽入後系統自動推送審核。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">4. 自動發行與同步 ERP</div>
+                <div class="flow-step-title">升大版＋WTPart EBOM</div>
+                <p>審核通過自動升大版（Rev A → B）、狀態轉 Released、壓印受控浮水印，並將 WTPart 結構化 EBOM 拋轉 ERP。</p>
+              </div>
+            </div>
+            <div class="panel panel-dark">
+              <h3>Windchill 審批與變更流程總評</h3>
+              <p>流程標準化程度極高，既可先從 PDM 基礎發行審批（Promotion Request）輕量起步，後續無縫開啟完整 CMII 變更管理與企業級 PLM（Windchill+ 雲端版亦可選）。</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>方案 2｜PTC Windchill（2 / 2：審批與 ECR / ECO 流程）</span>
+            <span>10 / 18</span>
+          </div>
+        </section>
+
+        <!-- Slide 11: Option 3 (Onshape) - Page 1: Branching & Merging (Replacing Check-in / Out) -->
+        <section class="slide" data-notes="方案 3 PTC Onshape 屬於底層工程軟體全面切換搭配整套解決方案。它的第一頁重點是「徹底消滅 Check-in / Check-out 鎖檔」，改用類似軟體工程 Git 的 Version、Branching 與 Merging，讓多位工程師同時設計同一車款，零檔案衝突。">
+          <div class="slide-header">
+            <div>
+              <h2>方案 3｜PTC Onshape（整套切換）：免鎖檔協作與分支合併</h2>
+              <p class="slide-lead">底層 CAD 由 NX 全面切換至雲端資料庫架構，以「即時協作＋分支合併」取代傳統 Check-in / Check-out 鎖檔</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="flow-row-4">
+              <div class="flow-step">
+                <div class="flow-step-meta">Step 1｜免簽出即時編輯</div>
+                <div class="flow-step-title">瀏覽器多人同步設計</div>
+                <p>沒有檔案概念、無須 Check-out 等待他人解鎖；多位工程師可同時編輯車架前三角與後避震連桿，每筆動作自動寫入雲端。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">Step 2｜建立 Version 基線</div>
+                <div class="flow-step-title">一鍵鎖定唯讀快照</div>
+                <p>在關鍵里程碑（如 T1 試模前）建立不可更改的 Version 快照，隨時可一鍵回溯或還原歷史任一秒的設計狀態。</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-meta">Step 3｜開啟 Branch 分支</div>
+                <div class="flow-step-title">平行實驗不污染主線</div>
+                <p>從基線開出獨立分支（例如測試 3mm 管壁加厚或新頭管角度），安全進行多方案比較，完全不影響量產主線 Main。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">Step 4｜視覺化 Compare 與 Merge</div>
+                <div class="flow-step-title">綠增紅刪比對後合併</div>
+                <p>透過內建 3D Compare 清楚標示幾何增減差異，確認無誤後一鍵 Merge 併回主線，完整留存演進樹狀紀錄。</p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="panel panel-accent">
+                <h3>底層全面切換帶來的最大紅利</h3>
+                <p>徹底免除 PDM 伺服器、外掛相容性、VPN 與高階工作站；外部模具廠與品牌商直接用瀏覽器權限檢視批註，零檔案外洩風險。</p>
+              </div>
+              <div class="panel">
+                <h3>底層切換之必檢項目</h3>
+                <p>歷史 NX .prt 僅能匯入轉檔參考（不保留原生特徵樹）；導入前須實測碳纖複雜自由曲面造型能力，並規劃 4 至 8 週工程師轉訓。</p>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>方案 3｜PTC Onshape 整套解決方案（1 / 2：免鎖檔協作與分支合併）</span>
+            <span>11 / 18</span>
+          </div>
+        </section>
+
+        <!-- Slide 12: Option 3 (Onshape) - Page 2: Release Management & Arena PLM ECO -->
+        <section class="slide" data-notes="方案 3 PTC Onshape 的第二頁，說明其內建的 Release Management 發行審批，以及進階跨部門 ECR/ECO 如何透過原生 Onshape-Arena Connection 串接雲端 Arena PLM，打造全雲端的 CAD+PDM+PLM 一體化流程。">
+          <div class="slide-header">
+            <div>
+              <h2>方案 3｜PTC Onshape（整套切換）：發行審批與 Arena ECO 流程</h2>
+              <p class="slide-lead">內建輕量級 Release Management 管控升版與圖面鎖定，進階 ECR／ECO 原生直連雲端 Arena PLM</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="flow-row-4">
+              <div class="flow-step">
+                <div class="flow-step-meta">1. Release Candidate</div>
+                <div class="flow-step-title">一鍵打包發行候選清單</div>
+                <p>工程師於瀏覽器選取車架、組態表與 2D 工程圖建立發行候選，系統自動檢查子件版本一致性與料號規則。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">2. 線上審核與批註</div>
+                <div class="flow-step-title">Approvers 跨裝置簽核</div>
+                <p>主管、品保或生管透過電腦或平板直接檢視 3D 差異與變更說明，線上執行核准（Approve）或退回（Reject）。</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-meta">3. 自動升版與鎖定</div>
+                <div class="flow-step-title">正式發行（Released）</div>
+                <p>核准後自動升版（Rev A → B）、鎖定唯讀狀態、自動更新 2D 圖版次表，並可依規則自動匯出 STEP／PDF。</p>
+              </div>
+              <div class="flow-step step-accent">
+                <div class="flow-step-meta">4. Onshape-Arena ECO</div>
+                <div class="flow-step-title">全雲端 PLM 閉環變更</div>
+                <p>搭配 PTC 原生 Arena PLM 連線，發行候選直接觸發 Arena ECO 變更單，串聯供應商報價、品質異常與製造 BOM。</p>
+              </div>
+            </div>
+            <div class="panel panel-dark">
+              <h3>Onshape 整套方案審批流程總評</h3>
+              <p>從設計到發行全程雲端零斷點、導入速度最快；單獨使用 Onshape Enterprise 已足敷研發發行控管，若需完整跨部門 ECR／ECO 與供應商管理，可平滑加購 Arena PLM。</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>方案 3｜PTC Onshape 整套解決方案（2 / 2：審批與 ECO 流程）</span>
+            <span>12 / 18</span>
+          </div>
+        </section>
+
+        <!-- Slide 13: Option 4 (SolidWorks PDM) - Page 1: Check-in / Check-out & NX Limitations -->
+        <section class="slide" data-notes="方案 4 SolidWorks PDM 的第一頁，客觀說明它的 Check-in / Check-out 在 SolidWorks 生態很好用，但放在我們主力 CAD 是 Siemens NX 的環境下，會遇到沒有原生外掛、必須回 Windows 檔案總管手動鎖檔與無法解析 NX 組立結構的致命痛點。">
+          <div class="slide-header">
+            <div>
+              <h2>方案 4｜SolidWorks PDM：簽入／簽出流程與 NX 環境限制</h2>
+              <p class="slide-lead">以 Windows 檔案總管為核心介面，對 SolidWorks 高度友善，但缺乏 Siemens NX 原生外掛整合</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="flow-row-4">
+              <div class="flow-step">
+                <div class="flow-step-meta">Step 1｜檔案總管瀏覽</div>
+                <div class="flow-step-title">Local Vault View 檢索</div>
+                <p>透過 Windows 檔案總管登入檔案庫（Vault），以資料夾與資料卡（Data Card）檢索檔案並取得最新版本。</p>
+              </div>
+              <div class="flow-step step-danger">
+                <div class="flow-step-meta">Step 2｜手動 Check Out</div>
+                <div class="flow-step-title">無法在 NX 介面內簽出</div>
+                <p>因無 NX 原生 Add-in，工程師無法在 NX 內簽出，必須切回 Windows 總管手動右鍵鎖定 .prt 檔，極易漏簽子零件。</p>
+              </div>
+              <div class="flow-step step-danger">
+                <div class="flow-step-meta">Step 3｜NX 本機編輯</div>
+                <div class="flow-step-title">組立結構與族表無法解析</div>
+                <p>SolidWorks PDM 無法原生讀取純 NX 組立參考樹與零件族，僅視為孤立檔案，修改零件易導致參考關係追蹤斷裂。</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-meta">Step 4｜手動 Check In</div>
+                <div class="flow-step-title">切回總管簽入升小版</div>
+                <p>NX 存檔關閉後，須再手動回 Windows 總管執行 Check In 解除鎖定並記錄版本，作業繁瑣易引發團隊排斥。</p>
+              </div>
+            </div>
+            <div class="panel panel-danger">
+              <h3>NX 主力團隊技術結論：不建議採用</h3>
+              <p>SolidWorks PDM 僅透過 3D Interconnect 支援「SolidWorks 組立件被動引用 NX 檔」；若公司 100% 或主力以 NX 設計，導入 SolidWorks PDM 將退化為進階版網路硬碟，失去 CAD-PDM 深度整合價值。</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>方案 4｜SolidWorks PDM（1 / 2：Check-in / Out 流程與 NX 限制）</span>
+            <span>13 / 18</span>
+          </div>
+        </section>
+
+        <!-- Slide 14: Option 4 (SolidWorks PDM) - Page 2: Workflow Approval & ECR / ECO -->
+        <section class="slide" data-notes="方案 4 SolidWorks PDM 的第二頁，說明它的狀態工作流程與 ECR/ECO 做法，並指出在 NX 環境下的實務落差：雖然可以為一般檔案跑狀態簽核，但無法自動把版次寫回 NX 2D 圖面、無法自動產出 NX 結構化 EBOM，導致工程師仍須大量人工補作業。">
+          <div class="slide-header">
+            <div>
+              <h2>方案 4｜SolidWorks PDM：審批與 ECR／ECO 流程（含 NX 限制）</h2>
+              <p class="slide-lead">透過圖形化狀態轉換（Transition）與表單範本驅動簽核，惟對非 SolidWorks 檔案自動化能力大幅受限</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="flow-row-4">
+              <div class="flow-step">
+                <div class="flow-step-meta">1. 建立 ECR／ECO 表單</div>
+                <div class="flow-step-title">以檔案範本建立變更單</div>
+                <p>於 Professional 版透過 Word／Excel／XML 範本建立 ECO 檔案，人工將受影響檔案手動附加關聯至變更單。</p>
+              </div>
+              <div class="flow-step">
+                <div class="flow-step-meta">2. 提交狀態轉換</div>
+                <div class="flow-step-title">Change State 推進審批</div>
+                <p>右鍵執行狀態轉換（Editing → Pending Approval），系統依預設流程發送通知給審核群組，支援並行簽核。</p>
+              </div>
+              <div class="flow-step step-danger">
+                <div class="flow-step-meta">3. 核准升版（NX 斷點）</div>
+                <div class="flow-step-title">無法自動寫回 NX 圖面</div>
+                <p>核准後雖可遞增檔案庫版次，但無法像 SolidWorks 圖檔般自動將 Rev 寫入 NX 2D 圖標題欄，亦無法自動轉 PDF 浮水印。</p>
+              </div>
+              <div class="flow-step step-danger">
+                <div class="flow-step-meta">4. 下游拋轉（NX 斷點）</div>
+                <div class="flow-step-title">無法自動擷取 NX EBOM</div>
+                <p>因無法解析純 NX 組立結構，審批完成後無法自動產生結構化 EBOM 拋轉 ERP，仍須研發人工整理 Excel 料表。</p>
+              </div>
+            </div>
+            <div class="panel panel-danger">
+              <h3>SolidWorks PDM 審批與變更流程總評</h3>
+              <p>該系統對 <strong>SolidWorks 主力團隊</strong> 是極高性價比之選；但在 <strong>Siemens NX 主力環境</strong> 中，從簽入簽出到 ECO 自動升版與 BOM 產出皆存在明顯斷點，建議直接排除於本次 PoC 名單之外。</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>方案 4｜SolidWorks PDM（2 / 2：審批與 ECR / ECO 流程）</span>
+            <span>14 / 18</span>
+          </div>
+        </section>
+
+        <!-- Slide 15: Two Strategic Paths -->
+        <section class="slide" data-notes="看完四大方案的 Check-in/Out 與 ECR/ECO 流程後，收斂為高階主管一眼就能決策的兩條明確路徑：路徑 A 穩健保留 NX 投資，評選原廠 Teamcenter 或 PTC Windchill；路徑 B 進行底層工程軟體全面切換，導入整套 Onshape 雲端方案。">
           <div class="slide-header">
             <div>
               <h2>兩大戰略路徑決策對照（路徑 A vs. 路徑 B）</h2>
-              <p class="slide-lead">依據公司未來 3 至 5 年的研發工具策略與跨廠協作需求，選擇最適合的轉型路徑</p>
+              <p class="slide-lead">排除不支援 NX 的 SolidWorks PDM 後，決策聚焦於「保留 NX 外掛 PDM」與「底層全面切換整套 Onshape」</p>
             </div>
           </div>
           <div class="slide-body">
             <div class="grid-2">
               <div class="panel">
-                <h3>路徑 A：保留 Siemens NX 資產＋導入外掛 PDM</h3>
-                <p><strong>代表方案：</strong>PTC Windchill（WGM for NX）或 Siemens Teamcenter（Rapid Start / X）</p>
+                <h3>路徑 A：保留 Siemens NX 資產＋導入原生外掛 PDM</h3>
+                <p><strong>評選方案：</strong>1. Siemens Teamcenter（Rapid Start / X）與 2. PTC Windchill（WGM for NX）</p>
                 <ul class="clean-list">
-                  <li><strong>核心優點</strong>：零 CAD 轉訓風險、完整延續既有 NX 歷史特徵與模具／CAM 流程、工程師接受度最高。</li>
-                  <li><strong>適用條件</strong>：現有 NX 團隊資歷深厚、高度依賴 NX 高階曲面與既有參數庫、且暫不打算更動底層繪圖軟體。</li>
-                  <li><strong>成本結構</strong>：維持現有 NX 年費／維護費，疊加 PDM 軟體授權、導入顧問費與伺服器／雲端維運成本。</li>
+                  <li><strong>核心優點</strong>：零 CAD 轉訓風險、完整延續既有 NX 歷史特徵、WAVE 關聯與模具／CAM 流程，工程師接受度最高。</li>
+                  <li><strong>兩者差異</strong>：Teamcenter 對純 NX 與 Active ECN 整合最深；Windchill 則在多 CAD 混管與 Workspace 彈性上具優勢。</li>
+                  <li><strong>成本結構</strong>：維持現有 NX 年費，疊加 PDM 授權、顧問導入費與維運成本。</li>
                 </ul>
               </div>
               <div class="panel panel-accent">
-                <h3>路徑 B：底層工程軟體切換＋整套 Onshape 解決方案</h3>
-                <p><strong>代表方案：</strong>PTC Onshape Enterprise（雲端 CAD＋內建 PDM＋發行管理，可擴充 Arena PLM）</p>
+                <h3>路徑 B：底層工程軟體全面切換＋整套 Onshape 解決方案</h3>
+                <p><strong>評選方案：</strong>3. PTC Onshape Enterprise（雲端 CAD＋內建 PDM＋發行管理，可擴充 Arena PLM）</p>
                 <ul class="clean-list">
-                  <li><strong>核心優點</strong>：一次解決 CAD 與 PDM 雙重授權與維運負擔，免伺服器建置，跨廠區與協力廠即時瀏覽器協作最快落地。</li>
-                  <li><strong>適用條件</strong>：有意降低長期高昂 CAD 授權與工作站成本、積極推動跨廠雲端敏捷開發、願意投入短期轉訓與新車款切換。</li>
-                  <li><strong>成本結構</strong>：單一 SaaS 訂閱涵蓋 CAD＋PDM，逐步縮減 NX 續約授權與地端 IT 硬體支出，3 年總持有成本（TCO）具競爭力。</li>
+                  <li><strong>核心優點</strong>：一次解決 CAD 與 PDM 雙重授權與維運負擔，免鎖檔分支合併、零伺服器建置、跨廠與模具廠瀏覽器即時協作最快落地。</li>
+                  <li><strong>切換考量</strong>：須實測碳纖複雜自由曲面精度、規劃 4 至 8 週工程師轉訓，並採「新車款全面 Onshape、舊車款按需匯入」過渡策略。</li>
+                  <li><strong>成本結構</strong>：單一 SaaS 訂閱涵蓋 CAD＋PDM，逐步縮減 NX 續約與工作站支出，3 年總持有成本（TCO）具競爭力。</li>
                 </ul>
               </div>
             </div>
             <div class="panel panel-dark">
               <h3>給管理層的務實建議</h3>
-              <p>無須憑空臆測，建議於 3 週 PoC 中同時安排路徑 A（Windchill / Teamcenter）與路徑 B（整套 Onshape）進行實機評測與 3 年 TCO 試算，以客觀數據拍板。</p>
+              <p>建議於 3 週 PoC 中同時安排路徑 A（Teamcenter 與 Windchill）與路徑 B（整套 Onshape 切換方案）進行實機壓力測試與 3 年 TCO 試算，以客觀數據拍板。</p>
             </div>
           </div>
           <div class="slide-footer">
             <span>自行車研發導入 PDM 系統提案</span>
-            <span>08 / 11</span>
+            <span>15 / 18</span>
           </div>
         </section>
 
-        <!-- Slide 9: 5-Month Implementation Roadmap -->
+        <!-- Slide 16: 5-Month Implementation Roadmap -->
         <section class="slide" data-notes="無論最終選擇路徑 A 或路徑 B，成功的關鍵都不是一次把所有舊檔倒進去，而是照著這四個階段推進：第一個月先理清編碼與 ECN 規則，第二到三個月選一款主力車試點，第四個月正式上線並凍結舊 NAS 寫入，第五個月接通 ERP。">
           <div class="slide-header">
             <div>
@@ -1209,7 +1559,7 @@
               <div class="phase-card phase-highlight">
                 <div class="phase-time">第 2 至 3 個月｜Phase 1</div>
                 <div class="phase-title">環境建置與主力車試點</div>
-                <p>路徑 A 完成 NX 外掛與流程設定；路徑 B 完成 Onshape 企業環境與轉訓。選定 1 款進行中車型執行端到端試點。</p>
+                <p>路徑 A 完成 NX 整合與變更流程設定；路徑 B 完成 Onshape 企業環境與轉訓。選定 1 款進行中車型執行端到端試點。</p>
               </div>
               <div class="phase-card">
                 <div class="phase-time">第 4 個月｜Phase 2</div>
@@ -1229,12 +1579,12 @@
           </div>
           <div class="slide-footer">
             <span>自行車研發導入 PDM 系統提案</span>
-            <span>09 / 11</span>
+            <span>16 / 18</span>
           </div>
         </section>
 
-        <!-- Slide 10: Expected ROI, KPIs & Risk Mitigation -->
-        <section class="slide" data-notes="高階主管最重視投資報酬與失敗風險。左邊列出導入前後可量化的四大 KPI 與 ROI 估算公式；右邊直接整合 IC Components 提到的常見導入陷阱，說明我們如何透過制度與階段策略避開這些地雷。">
+        <!-- Slide 17: Expected ROI, KPIs & Risk Mitigation -->
+        <section class="slide" data-notes="左邊列出導入前後可量化的四大 KPI 與 ROI 估算公式；右邊整合 IC Components 提到的常見導入陷阱，說明我們如何透過制度與階段策略避開這些地雷。">
           <div class="slide-header">
             <div>
               <h2>預期效益、量化 KPI 與導入防雷對策</h2>
@@ -1269,12 +1619,12 @@
           </div>
           <div class="slide-footer">
             <span>參考來源：PTC 25% 產業基準與 IC Components 導入常見錯誤分析</span>
-            <span>10 / 11</span>
+            <span>17 / 18</span>
           </div>
         </section>
 
-        <!-- Slide 11: Decisions & Next Steps -->
-        <section class="slide slide-dark" data-notes="最後一頁聚焦於今天會議要拍板的具體行動：不需立即撥款採購，只需核准啟動 3 週跨部門實測評估期，三週後我們將帶著真實車架實測錄影、評分表與 3 年 TCO 報告回來請管理層做最終定案。">
+        <!-- Slide 18: Decisions & Next Steps -->
+        <section class="slide slide-dark" data-notes="最後一頁聚焦於今天會議要拍板的具體行動：不需立即撥款採購，只需核准啟動 3 週跨部門實測評估期，三週後我們將帶著真實車架 Check-in/Out 與 ECR/ECO 實測評分表及 3 年 TCO 報告回來請管理層做最終定案。">
           <div class="slide-header">
             <div>
               <h2>本次會議決議事項與 3 週 PoC 行動計畫</h2>
@@ -1289,9 +1639,9 @@
                 <p style="color: #cbd5e1;">確認研發、生管、品保與 IT 成員；盤點現行 NX 授權數、非 CAD 檢視端人數、ERP 介面規格與近一年重工紀錄。</p>
               </div>
               <div class="panel" style="background: #1e293b; border-left-color: #ea580c; color: #f8fafc;">
-                <div class="phase-time">Week 2｜雙路徑實機 PoC</div>
-                <h3>真實車架情境壓力測試</h3>
-                <p style="color: #cbd5e1;">以公司實際多尺寸車架組立檔與設變單，同步實測路徑 A（Windchill WGM / Teamcenter）與路徑 B（整套 Onshape 切換方案）。</p>
+                <div class="phase-time">Week 2｜實機 PoC 壓力測試</div>
+                <h3>三大入圍方案情境實測</h3>
+                <p style="color: #cbd5e1;">以實際多尺寸車架組立檔與設變情境，實測 1. Teamcenter、2. Windchill（WGM for NX）與 3. 整套 Onshape 切換之協作與 ECO 效能。</p>
               </div>
               <div class="panel" style="background: #1e293b; border-left-color: #ea580c; color: #f8fafc;">
                 <div class="phase-time">Week 3｜財務與選型提報</div>
@@ -1309,7 +1659,7 @@
           </div>
           <div class="slide-footer">
             <span>PDMLAB 自行車研發數位化提案</span>
-            <span>11 / 11</span>
+            <span>18 / 18</span>
           </div>
         </section>
 
@@ -1453,21 +1803,23 @@
         }, 250);
       });
 
-      /* One-click Editable PPTX Export via PptxGenJS */
+      /* One-click Editable 18-Slide PPTX Export via PptxGenJS */
       btnExportPptx.addEventListener('click', async () => {
         if (typeof window.PptxGenJS === 'undefined') {
           showToast('PPTX 匯出元件尚未載入完成，請確認網路連線後重試');
           return;
         }
         try {
-          showToast('正在產生可編輯 PPTX 簡報檔案...');
+          showToast('正在產生 18 頁可編輯 PPTX 簡報檔案...');
           const pptx = new window.PptxGenJS();
           pptx.layout = 'LAYOUT_WIDE';
           pptx.author = 'PDMLAB';
-          pptx.title = '自行車研發暨製造導入 PDM 系統提案報告';
+          pptx.title = '自行車研發暨製造導入 PDM 系統提案報告（四大方案深度比較版）';
 
           const DARK = '0F172A';
           const ACCENT = 'EA580C';
+          const DANGER = 'B91C1C';
+          const DANGER_BG = 'FEF2F2';
           const LIGHT_BG = 'F1F5F9';
           const ACCENT_BG = 'FFF7ED';
           const TEXT = '0F172A';
@@ -1477,32 +1829,66 @@
 
           function addHeader(s, title, lead, isDark = false) {
             s.addText(title, {
-              x: 0.6, y: 0.4, w: 12.1, h: 0.55,
-              fontFace: FONT, fontSize: 22, bold: true,
+              x: 0.6, y: 0.38, w: 12.1, h: 0.52,
+              fontFace: FONT, fontSize: 21, bold: true,
               color: isDark ? WHITE : TEXT
             });
             s.addText(lead, {
-              x: 0.6, y: 0.95, w: 12.1, h: 0.4,
-              fontFace: FONT, fontSize: 12,
+              x: 0.6, y: 0.92, w: 12.1, h: 0.38,
+              fontFace: FONT, fontSize: 11.5,
               color: isDark ? '94A3B8' : MUTED
             });
             s.addShape(pptx.ShapeType.line, {
-              x: 0.6, y: 1.4, w: 12.1, h: 0,
+              x: 0.6, y: 1.36, w: 12.1, h: 0,
               line: { color: isDark ? '1E293B' : 'CBD5E1', width: 1.5 }
             });
           }
 
-          function addFooter(s, num, isDark = false) {
-            s.addText('PDMLAB 自行車研發導入 PDM 系統提案', {
-              x: 0.6, y: 7.05, w: 8, h: 0.3,
+          function addFooter(s, num, isDark = false, leftText = 'PDMLAB 自行車研發導入 PDM 系統提案') {
+            s.addText(leftText, {
+              x: 0.6, y: 7.06, w: 9.2, h: 0.28,
               fontFace: FONT, fontSize: 9.5,
               color: isDark ? '94A3B8' : MUTED
             });
-            s.addText(`${String(num).padStart(2, '0')} / 11`, {
-              x: 11.2, y: 7.05, w: 1.5, h: 0.3, align: 'right',
+            s.addText(`${String(num).padStart(2, '0')} / ${totalSlides}`, {
+              x: 11.2, y: 7.06, w: 1.5, h: 0.28, align: 'right',
               fontFace: FONT, fontSize: 9.5,
               color: isDark ? '94A3B8' : MUTED
             });
+          }
+
+          function addFourStepSlide(slideIdx, title, lead, steps, bottomBoxes, footerLabel) {
+            const s = pptx.addSlide();
+            addHeader(s, title, lead);
+            steps.forEach((st, i) => {
+              const x = 0.6 + i * 3.08;
+              const fill = st.type === 'accent' ? ACCENT_BG : (st.type === 'danger' ? DANGER_BG : LIGHT_BG);
+              const lineColor = st.type === 'accent' ? ACCENT : (st.type === 'danger' ? DANGER : '94A3B8');
+              const metaColor = st.type === 'danger' ? DANGER : ACCENT;
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.62, w: 2.86, h: 3.3, fill: { color: fill }, line: { color: lineColor, width: 1 } });
+              s.addText(st.meta, { x: x + 0.15, y: 1.76, w: 2.56, h: 0.32, fontFace: FONT, fontSize: 10, bold: true, color: metaColor });
+              s.addText(st.title, { x: x + 0.15, y: 2.12, w: 2.56, h: 0.42, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+              s.addText(st.desc, { x: x + 0.15, y: 2.6, w: 2.56, h: 2.15, fontFace: FONT, fontSize: 10.5, color: MUTED });
+            });
+            if (bottomBoxes.length === 1) {
+              const b = bottomBoxes[0];
+              const fill = b.type === 'dark' ? DARK : (b.type === 'danger' ? DANGER_BG : ACCENT_BG);
+              const tColor = b.type === 'dark' ? WHITE : TEXT;
+              const dColor = b.type === 'dark' ? 'CBD5E1' : MUTED;
+              s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.2, w: 12.1, h: 1.5, fill: { color: fill }, line: b.type === 'danger' ? { color: DANGER, width: 1 } : undefined });
+              s.addText(b.title, { x: 0.85, y: 5.36, w: 11.6, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: tColor });
+              s.addText(b.desc, { x: 0.85, y: 5.75, w: 11.6, h: 0.8, fontFace: FONT, fontSize: 11.5, color: dColor });
+            } else if (bottomBoxes.length === 2) {
+              bottomBoxes.forEach((b, i) => {
+                const x = i === 0 ? 0.6 : 6.8;
+                const fill = b.type === 'accent' ? ACCENT_BG : LIGHT_BG;
+                s.addShape(pptx.ShapeType.rect, { x, y: 5.2, w: 5.9, h: 1.5, fill: { color: fill }, line: b.type === 'accent' ? { color: ACCENT, width: 1 } : undefined });
+                s.addText(b.title, { x: x + 0.22, y: 5.35, w: 5.45, h: 0.35, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+                s.addText(b.desc, { x: x + 0.22, y: 5.72, w: 5.45, h: 0.85, fontFace: FONT, fontSize: 10.8, color: MUTED });
+              });
+            }
+            addFooter(s, slideIdx + 1, false, footerLabel);
+            s.addNotes(slides[slideIdx].dataset.notes);
           }
 
           // Slide 1: Cover
@@ -1511,17 +1897,14 @@
             s.background = { color: DARK };
             s.addShape(pptx.ShapeType.rect, { x: 0.7, y: 1.3, w: 1.1, h: 0.1, fill: { color: ACCENT } });
             s.addText('自行車研發暨製造導入 PDM 系統提案報告', {
-              x: 0.7, y: 1.65, w: 11.5, h: 1.4,
-              fontFace: FONT, fontSize: 36, bold: true, color: WHITE
+              x: 0.7, y: 1.65, w: 11.5, h: 1.4, fontFace: FONT, fontSize: 36, bold: true, color: WHITE
             });
-            s.addText('以單一真實資料來源打通設計、開模打樣與量產 ECN 控管，同步評估保留 Siemens NX 外掛 PDM 與底層全面切換整套 Onshape 解決方案', {
-              x: 0.7, y: 3.25, w: 10.6, h: 1.1,
-              fontFace: FONT, fontSize: 16, color: 'CBD5E1'
+            s.addText('以 Siemens NX 為主力環境，全面解析原廠 Teamcenter、PTC Windchill、整套 Onshape 切換與 SolidWorks PDM 之簽入簽出與 ECR／ECO 審批流程', {
+              x: 0.7, y: 3.25, w: 10.8, h: 1.1, fontFace: FONT, fontSize: 15.5, color: 'CBD5E1'
             });
             s.addShape(pptx.ShapeType.line, { x: 0.7, y: 6.1, w: 11.9, h: 0, line: { color: '334155', width: 1 } });
-            s.addText('提案單位：研發工程部    |    參考依據：PTC PDM 官方架構、IC Components PDM/PLM 選型實務', {
-              x: 0.7, y: 6.25, w: 11.9, h: 0.4,
-              fontFace: FONT, fontSize: 12, color: '94A3B8'
+            s.addText('提案單位：研發工程部    |    參考依據：PTC PDM 官方架構、IC Components PDM/PLM 實務、四大廠商官方技術文件', {
+              x: 0.7, y: 6.25, w: 11.9, h: 0.4, fontFace: FONT, fontSize: 11.5, color: '94A3B8'
             });
             s.addNotes(slides[0].dataset.notes);
           }
@@ -1533,25 +1916,25 @@
             const cards = [
               { val: '25%', title: '非設計工時損耗基準', desc: '依 PTC 官方產業資料，缺乏穩健 PDM 系統時，工程師平均須多花 25% 時間處理找圖、核對版本與檔案發放作業。', accent: true },
               { val: '0 次', title: '舊版圖面誤用目標', desc: '建立單一發行來源與自動浮水印機制，防堵模具廠、採購與產線沿用過期圖面導致修模重工與呆料報廢。', accent: false },
-              { val: '3 週', title: '低風險實測驗證期', desc: '以公司真實多尺寸車架組立檔與設變情境執行 PoC，先驗證 NX 整合效能與 Onshape 整套切換可行性再定預算。', accent: false }
+              { val: '3 週', title: '低風險實測驗證期', desc: '以公司真實多尺寸車架組立檔與設變情境執行 PoC，同步實測簽入簽出效率、ECR／ECO 流程與 3 年 TCO。', accent: false }
             ];
             cards.forEach((c, i) => {
               const x = 0.6 + i * 4.15;
-              s.addShape(pptx.ShapeType.rect, { x, y: 1.75, w: 3.85, h: 3.2, fill: { color: c.accent ? ACCENT_BG : LIGHT_BG }, line: { color: c.accent ? ACCENT : 'CBD5E1', width: 1 } });
-              s.addText(c.val, { x: x + 0.25, y: 1.95, w: 3.35, h: 0.8, fontFace: FONT, fontSize: 34, bold: true, color: ACCENT });
-              s.addText(c.title, { x: x + 0.25, y: 2.75, w: 3.35, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: TEXT });
-              s.addText(c.desc, { x: x + 0.25, y: 3.2, w: 3.35, h: 1.55, fontFace: FONT, fontSize: 11.5, color: MUTED });
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.7, w: 3.85, h: 3.2, fill: { color: c.accent ? ACCENT_BG : LIGHT_BG }, line: { color: c.accent ? ACCENT : 'CBD5E1', width: 1 } });
+              s.addText(c.val, { x: x + 0.25, y: 1.9, w: 3.35, h: 0.8, fontFace: FONT, fontSize: 34, bold: true, color: ACCENT });
+              s.addText(c.title, { x: x + 0.25, y: 2.7, w: 3.35, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: TEXT });
+              s.addText(c.desc, { x: x + 0.25, y: 3.15, w: 3.35, h: 1.55, fontFace: FONT, fontSize: 11.5, color: MUTED });
             });
-            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.25, w: 12.15, h: 1.35, fill: { color: DARK } });
-            s.addText('核心提案策略', { x: 0.85, y: 5.42, w: 11.6, h: 0.35, fontFace: FONT, fontSize: 13.5, bold: true, color: WHITE });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.2, w: 12.15, h: 1.35, fill: { color: DARK } });
+            s.addText('核心提案策略', { x: 0.85, y: 5.38, w: 11.6, h: 0.35, fontFace: FONT, fontSize: 13.5, bold: true, color: WHITE });
             s.addText('先以 PDM 穩固研發工程資料、版本控管與 ECN 流程，後續平順銜接 ERP 料號與 BOM，並保留擴展至企業級 PLM 的彈性。', {
-              x: 0.85, y: 5.8, w: 11.6, h: 0.6, fontFace: FONT, fontSize: 12, color: 'CBD5E1'
+              x: 0.85, y: 5.75, w: 11.6, h: 0.6, fontFace: FONT, fontSize: 12, color: 'CBD5E1'
             });
             addFooter(s, 2);
             s.addNotes(slides[1].dataset.notes);
           }
 
-          // Slide 3: Pain Points Table
+          // Slide 3: Pain Points
           {
             const s = pptx.addSlide();
             addHeader(s, '自行車研發至量產的五大資料管理痛點', '多尺寸車架並行開發與 E-Bike 機電整合，使傳統 NAS 資料夾、Excel 與 Email 傳圖模式已達管理極限');
@@ -1567,12 +1950,7 @@
               ['機密 IP 外洩風險', '碳纖疊層表（Layup）、車架 3D 曲面與避震幾何透過 Email 或雲端連結外寄協力廠。', '缺乏下載紀錄、存取期限與列印浮水印，核心設計資產面臨外流風險。'],
               ['安規稽核追溯困難', '因應 ISO 4210、EN 15194、UL 2849 認證或客訴召回，須人工翻信比對圖版與設變單。', '稽核準備冗長，難以精準界定受影響批次，放大品質與商譽風險。']
             ];
-            s.addTable(rows, {
-              x: 0.6, y: 1.65, w: 12.1, colW: [2.3, 5.2, 4.6],
-              fontFace: FONT, fontSize: 11, color: TEXT,
-              border: { type: 'solid', color: 'CBD5E1', pt: 0.75 },
-              margin: [6, 8, 6, 8], valign: 'middle'
-            });
+            s.addTable(rows, { x: 0.6, y: 1.6, w: 12.1, colW: [2.3, 5.2, 4.6], fontFace: FONT, fontSize: 11, color: TEXT, border: { type: 'solid', color: 'CBD5E1', pt: 0.75 }, margin: [6, 8, 6, 8], valign: 'middle' });
             addFooter(s, 3);
             s.addNotes(slides[2].dataset.notes);
           }
@@ -1594,12 +1972,7 @@
               ['導入週期', '低至中（數週至數月落地）', '高（數月至一年以上，變革幅度大）', '多數製造廠已建置既有系統'],
               ['本案建議', '第一階段核心導入標的', '視未來多廠區與規模需求擴充', '透過標準介面同步 EBOM 與料號']
             ];
-            s.addTable(rows, {
-              x: 0.6, y: 1.65, w: 12.1, colW: [1.9, 3.4, 3.4, 3.4],
-              fontFace: FONT, fontSize: 11, color: TEXT,
-              border: { type: 'solid', color: 'CBD5E1', pt: 0.75 },
-              margin: [6, 8, 6, 8], valign: 'middle'
-            });
+            s.addTable(rows, { x: 0.6, y: 1.6, w: 12.1, colW: [1.9, 3.4, 3.4, 3.4], fontFace: FONT, fontSize: 11, color: TEXT, border: { type: 'solid', color: 'CBD5E1', pt: 0.75 }, margin: [6, 8, 6, 8], valign: 'middle' });
             addFooter(s, 4);
             s.addNotes(slides[3].dataset.notes);
           }
@@ -1617,185 +1990,274 @@
             ];
             steps.forEach((st, i) => {
               const x = 0.6 + i * 2.46;
-              s.addShape(pptx.ShapeType.rect, { x, y: 1.7, w: 2.28, h: 3.15, fill: { color: st.hi ? ACCENT_BG : LIGHT_BG }, line: { color: st.hi ? ACCENT : '94A3B8', width: 1 } });
-              s.addText(st.meta, { x: x + 0.14, y: 1.85, w: 2.0, h: 0.3, fontFace: FONT, fontSize: 10, bold: true, color: ACCENT });
-              s.addText(st.title, { x: x + 0.14, y: 2.2, w: 2.0, h: 0.4, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
-              s.addText(st.desc, { x: x + 0.14, y: 2.65, w: 2.0, h: 2.0, fontFace: FONT, fontSize: 10.5, color: MUTED });
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.65, w: 2.28, h: 3.15, fill: { color: st.hi ? ACCENT_BG : LIGHT_BG }, line: { color: st.hi ? ACCENT : '94A3B8', width: 1 } });
+              s.addText(st.meta, { x: x + 0.14, y: 1.8, w: 2.0, h: 0.3, fontFace: FONT, fontSize: 10, bold: true, color: ACCENT });
+              s.addText(st.title, { x: x + 0.14, y: 2.15, w: 2.0, h: 0.4, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+              s.addText(st.desc, { x: x + 0.14, y: 2.6, w: 2.0, h: 2.0, fontFace: FONT, fontSize: 10.5, color: MUTED });
             });
-            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.15, w: 5.9, h: 1.5, fill: { color: LIGHT_BG } });
-            s.addText('外包協力廠協作與 IP 保護', { x: 0.8, y: 5.3, w: 5.5, h: 0.35, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
-            s.addText('對模具廠、碳纖代工廠與塗裝廠採角色權限控管，輸出圖面自動壓印版本、發行狀態、下載者與日期浮水印。', { x: 0.8, y: 5.7, w: 5.5, h: 0.8, fontFace: FONT, fontSize: 11, color: MUTED });
-
-            s.addShape(pptx.ShapeType.rect, { x: 6.8, y: 5.15, w: 5.9, h: 1.5, fill: { color: LIGHT_BG } });
-            s.addText('非研發部門自助查詢', { x: 7.0, y: 5.3, w: 5.5, h: 0.35, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
-            s.addText('採購、業務、品保與產線幹部免安裝昂貴 CAD，透過瀏覽器即可檢視最新核准之輕量 3D 模型、2D 圖與 BOM。', { x: 7.0, y: 5.7, w: 5.5, h: 0.8, fontFace: FONT, fontSize: 11, color: MUTED });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.1, w: 5.9, h: 1.5, fill: { color: LIGHT_BG } });
+            s.addText('外包協力廠協作與 IP 保護', { x: 0.8, y: 5.26, w: 5.5, h: 0.35, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+            s.addText('對模具廠、碳纖代工廠與塗裝廠採角色權限控管，輸出圖面自動壓印版本、發行狀態、下載者與日期浮水印。', { x: 0.8, y: 5.65, w: 5.5, h: 0.8, fontFace: FONT, fontSize: 11, color: MUTED });
+            s.addShape(pptx.ShapeType.rect, { x: 6.8, y: 5.1, w: 5.9, h: 1.5, fill: { color: LIGHT_BG } });
+            s.addText('非研發部門自助查詢', { x: 7.0, y: 5.26, w: 5.5, h: 0.35, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+            s.addText('採購、業務、品保與產線幹部免安裝昂貴 CAD，透過瀏覽器即可檢視最新核准之輕量 3D 模型、2D 圖與 BOM。', { x: 7.0, y: 5.65, w: 5.5, h: 0.8, fontFace: FONT, fontSize: 11, color: MUTED });
             addFooter(s, 5);
             s.addNotes(slides[4].dataset.notes);
           }
 
-          // Slide 6: NX Compatibility Matrix
+          // Slide 6: 4-Solution Matrix (1. Teamcenter, 2. Windchill, 3. Onshape, 4. SolidWorks PDM)
           {
             const s = pptx.addSlide();
-            addHeader(s, '主力 CAD（Siemens NX）相容性檢核與選型比較', 'PDM 必須深度理解 CAD 組立結構與零件族；若無原生整合，系統將退化為昂貴的網路硬碟');
+            addHeader(s, '四大 PDM 方案總比較（依 Siemens NX 適配度排序）', '排序：1. 原廠 Siemens Teamcenter → 2. PTC Windchill → 3. PTC Onshape 整套切換 → 4. SolidWorks PDM');
             const rows = [
               [
-                { text: '評估構面', options: { bold: true, fill: DARK, color: WHITE } },
-                { text: 'PTC Windchill (WGM for NX)', options: { bold: true, fill: DARK, color: WHITE } },
-                { text: 'SolidWorks PDM', options: { bold: true, fill: DARK, color: WHITE } },
-                { text: 'PTC Onshape (整套雲端方案)', options: { bold: true, fill: ACCENT, color: WHITE } },
-                { text: 'Siemens Teamcenter (Rapid Start / X)', options: { bold: true, fill: DARK, color: WHITE } }
+                { text: '比較構面', options: { bold: true, fill: DARK, color: WHITE } },
+                { text: '1. Siemens Teamcenter\n(原廠 Rapid Start / X)', options: { bold: true, fill: ACCENT, color: WHITE } },
+                { text: '2. PTC Windchill\n(WGM for NX)', options: { bold: true, fill: DARK, color: WHITE } },
+                { text: '3. PTC Onshape\n(底層切換整套方案)', options: { bold: true, fill: DARK, color: WHITE } },
+                { text: '4. SolidWorks PDM', options: { bold: true, fill: DARK, color: WHITE } }
               ],
-              ['原生連結 NX', '支援原生深度整合', '不支援 NX 外掛', '底層 CAD 切換方案', '同廠最深原生整合'],
-              ['整合機制', '官方 WGM 直接嵌入 NX 介面執行簽入簽出與屬性同步。', '僅存一般檔或靠 3D Interconnect 被動引用，無法管 NX 結構。', '直接匯入轉檔 NX .prt；以雲端 CAD+PDM 取代桌面 NX。', '原廠深度支援 NX 特徵、WAVE 關聯與 CAM／CAE。'],
-              ['多尺寸族表', '支援 NX 零件族（Family of Parts）結構管理。', '無法原生解析 NX 零件族與屬性對應。', '內建雲端組態表（Configurations）管理多尺寸。', '完整原生支援 NX 零件族與配置管理。'],
-              ['選型建議', '路徑 A 首選之一（保留 NX 且具多 CAD／PLM 擴充力）', '建議排除（與主力 NX 脫節，無法發揮 PDM 效益）', '路徑 B 策略方案（底層工程軟體全面切換評估）', '路徑 A 對照組（與 Windchill 並列比較成本與效能）']
+              ['與 NX 連結', '同廠最深原生整合', '官方 WGM 深度整合', '底層 CAD 全面切換', '不支援 NX 原生外掛'],
+              ['簽入簽出機制', 'NX 內 Managed Mode 直接 CICO，支援手動簽出＋關閉自動簽入。', 'Commonspace＋Workspace 雙層工作區，NX 選單內直接 Check-in/Out。', '免檔案鎖定，採雲端即時協作＋Version／Branching & Merging。', 'Windows 總管手動鎖檔；NX 無法在軟體內操作，易漏子件。'],
+              ['ECR／ECO 審批', '完整 PR → ECR → ECN，支援 NX 內掛載 Active ECN 自動歸檔。', 'CMII 標準 PR → CR → CN，變更任務自動派工簽核並轉 EBOM。', '內建發行管理（Release）；進階 ECO 串接原生 Arena PLM。', '檔案狀態轉換驅動簽核；無法自動寫回 NX 圖面版次與產出 BOM。'],
+              ['多尺寸族表', '完整支援 NX 零件族、WAVE 關聯與 CAM／CAE。', '支援 NX 零件族與多 CAD（NX + SW + Creo）混管。', '內建雲端 Configurations（組態表）管理多尺寸。', '無法原生解析純 NX 零件族與組立參考樹。'],
+              ['選型定位', '路徑 A 標竿首選', '路徑 A 多 CAD 首選', '路徑 B 雲端轉型方案', '不建議（建議排除）']
             ];
-            s.addTable(rows, {
-              x: 0.6, y: 1.65, w: 12.1, colW: [1.7, 2.6, 2.4, 2.7, 2.7],
-              fontFace: FONT, fontSize: 10.5, color: TEXT,
-              border: { type: 'solid', color: 'CBD5E1', pt: 0.75 },
-              margin: [6, 7, 6, 7], valign: 'middle'
-            });
+            s.addTable(rows, { x: 0.6, y: 1.58, w: 12.1, colW: [1.5, 2.7, 2.7, 2.7, 2.5], fontFace: FONT, fontSize: 10, color: TEXT, border: { type: 'solid', color: 'CBD5E1', pt: 0.75 }, margin: [5, 6, 5, 6], valign: 'middle' });
             addFooter(s, 6);
             s.addNotes(slides[5].dataset.notes);
           }
 
-          // Slide 7: Onshape Full Switch
+          // Slide 7: Option 1 Teamcenter - Check-in/Out
+          addFourStepSlide(6,
+            '方案 1｜Siemens Teamcenter（原廠）：NX 簽入／簽出流程',
+            'NX Managed Mode 原生整合 Active Workspace，完整鎖定 Item Revision 與資料集，零外掛相容風險',
+            [
+              { meta: 'Step 1｜檢索開啟', title: 'NX 內嵌 Active Workspace', desc: '直接於 NX 側邊欄搜尋車架料號或分類，依 Revision Rule 載入最新工作版或發行版。', type: 'normal' },
+              { meta: 'Step 2｜Check Out 鎖定', title: '彈性 CICO 鎖定策略', desc: '支援「手動簽出」或「編輯自動簽出」，鎖定 UGMASTER / UGPART Dataset，他人唯讀。', type: 'accent' },
+              { meta: 'Step 3｜設計與儲存', title: '即時保存至資料庫', desc: '僅已簽出物件允許寫回 Teamcenter；完整維護 Part Family 與跨零件 WAVE 幾何連結。', type: 'normal' },
+              { meta: 'Step 4｜Check In 釋放', title: '關閉自動簽入＋產 JT', desc: '可設關閉檔案自動 Check-In 釋放鎖定，背景生成輕量 JT 3D 檢視檔供下游即時瀏覽。', type: 'accent' }
+            ],
+            [
+              { title: '對自行車 NX 團隊的核心優勢', desc: '支援大型成車組立局部載入（Partial Loading），避免碳纖曲面與避震連桿 WAVE 關聯斷裂。', type: 'accent' },
+              { title: '導入注意事項', desc: '完整企業版架構較重；建議優先評估預配置之 Teamcenter Rapid Start 或雲端 Teamcenter X 縮短導入期。', type: 'normal' }
+            ],
+            '方案 1｜Siemens Teamcenter（1 / 2：Check-in / Out 流程）'
+          );
+
+          // Slide 8: Option 1 Teamcenter - Approval & ECR/ECN
+          addFourStepSlide(7,
+            '方案 1｜Siemens Teamcenter（原廠）：審批與 ECR／ECN 流程',
+            '標準閉環變更治理（PR → ECR → ECN），獨家支援 NX 內掛載作用中 ECN 自動歸檔修改物件',
+            [
+              { meta: '1. PR / ECR 提出', title: '問題回報與影響分析', desc: '測試失敗或量產異常建立 ECR，透過 Where-Used 自動反查受影響之車架尺寸與成車 BOM。', type: 'normal' },
+              { meta: '2. CCB 審核立單', title: '變更委員會簽核轉 ECN', desc: '研發、生管、採購與品保線上評估修模成本與呆料，核准後轉換為正式 ECN 並派工。', type: 'accent' },
+              { meta: '3. Active ECN in NX', title: 'NX 內自動追蹤修改件', desc: '於 NX 指定作用中 ECN，存檔時系統自動將舊版歸入 Affected Items、新版歸入 Solution Items。', type: 'normal' },
+              { meta: '4. 發行與拋轉 ERP', title: '自動升版鎖定與通知', desc: '電子簽核完成後自動升版（Rev A → B）、壓印浮水印，並封包 ECN 與 BOM 同步至 ERP。', type: 'accent' }
+            ],
+            [
+              { title: 'Teamcenter 審批與變更流程總評', desc: '法規追溯與變更嚴謹度居業界最高標竿（汽車／航太級），適合高客製化與嚴格安規稽核的自行車廠；惟前期需投入較多顧問時間定義表單與節點。', type: 'dark' }
+            ],
+            '方案 1｜Siemens Teamcenter（2 / 2：審批與 ECR / ECN 流程）'
+          );
+
+          // Slide 9: Option 2 Windchill - Check-in/Out
+          addFourStepSlide(8,
+            '方案 2｜PTC Windchill（WGM for NX）：NX 簽入／簽出流程',
+            '透過官方 Windchill Workgroup Manager 嵌入 NX，以 Commonspace＋Workspace 雙層機制兼顧彈性與安全',
+            [
+              { meta: 'Step 1｜加入工作區', title: 'Add to Workspace', desc: '從共用區將 NX 車架組立與子件下載至個人緩衝工作區（Workspace），不干擾團隊主線。', type: 'normal' },
+              { meta: 'Step 2｜Check Out 鎖定', title: 'NX 內嵌選單一鍵簽出', desc: '於 NX 點選 PTC Windchill → Check Out 鎖定共用區檔案防止覆寫，並雙向同步屬性。', type: 'accent' },
+              { meta: 'Step 3｜本機反覆迭代', title: '工作區暫存與試算', desc: '於 Workspace 內多次存檔與驗證干涉或 FEA，未 Check-in 前同事不會看到半成品草稿。', type: 'normal' },
+              { meta: 'Step 4｜Check In 升小版', title: '入庫升版＋Creo View', desc: '完成後執行 Check In 推進小版次（A.1 → A.2）、解鎖，並自動產出 Creo View 輕量 3D 檢視檔。', type: 'accent' }
+            ],
+            [
+              { title: '對自行車多 CAD 供應鏈的關鍵優勢', desc: '除原生支援 NX 與 NX 零件族外，協力廠提供的 Creo、SolidWorks 或 CATIA 檔案亦能於同一平台統一控管。', type: 'accent' },
+              { title: '導入注意事項', desc: 'NX 版本升級須同步核對 WGM 支援矩陣；工程師須養成「先 Add to Workspace 再從 NX 開啟」習慣。', type: 'normal' }
+            ],
+            '方案 2｜PTC Windchill（1 / 2：Check-in / Out 流程）'
+          );
+
+          // Slide 10: Option 2 Windchill - Approval & ECR/ECO
+          addFourStepSlide(9,
+            '方案 2｜PTC Windchill（WGM for NX）：審批與 ECR／ECO 流程',
+            '內建業界標準 CMII 變更架構（PR → CR → CN），以任務派工驅動跨部門審批並自動同步 EBOM',
+            [
+              { meta: '1. Problem Report', title: '收集品質與試模問題', desc: '產線、品保或組車人員透過網頁提交問題報告，附掛 Creo View 3D 標註截圖說明缺陷位置。', type: 'normal' },
+              { meta: '2. Change Request (ECR)', title: '跨部門影響與成本審查', desc: '建立 CR 評估變更範圍、模具費用與交期衝擊，由 CRB 線上電子簽核決定是否執行。', type: 'accent' },
+              { meta: '3. Change Notice (CN)', title: '派發 Change Task 執行', desc: '核准後自動產生 CN 並分派任務給工程師：簽出 NX 修改、填寫紀錄、簽入後自動推送審核。', type: 'normal' },
+              { meta: '4. 自動發行與同步 ERP', title: '升大版＋WTPart EBOM', desc: '通過後自動升大版（Rev A → B）、轉 Released、壓印浮水印，並將 WTPart 結構化 EBOM 拋轉 ERP。', type: 'accent' }
+            ],
+            [
+              { title: 'Windchill 審批與變更流程總評', desc: '流程標準化程度極高，既可先從 PDM 基礎發行審批輕量起步，後續無縫開啟完整 CMII 變更管理與企業級 PLM（亦可選雲端 Windchill+）。', type: 'dark' }
+            ],
+            '方案 2｜PTC Windchill（2 / 2：審批與 ECR / ECO 流程）'
+          );
+
+          // Slide 11: Option 3 Onshape - Branching & Merging
+          addFourStepSlide(10,
+            '方案 3｜PTC Onshape（整套切換）：免鎖檔協作與分支合併',
+            '底層 CAD 由 NX 全面切換至雲端資料庫架構，以「即時協作＋分支合併」取代傳統 Check-in / Check-out 鎖檔',
+            [
+              { meta: 'Step 1｜免簽出即時編輯', title: '瀏覽器多人同步設計', desc: '無檔案概念、免 Check-out 等待解鎖；多位工程師同時編輯車架前三角與連桿，動作自動寫入雲端。', type: 'normal' },
+              { meta: 'Step 2｜建立 Version 基線', title: '一鍵鎖定唯讀快照', desc: '於關鍵里程碑（如 T1 試模前）建立不可更改的 Version 快照，隨時可一鍵回溯歷史任一秒設計。', type: 'accent' },
+              { meta: 'Step 3｜開啟 Branch 分支', title: '平行實驗不污染主線', desc: '從基線開出獨立分支測試管壁加厚或頭管角度，安全進行多方案比較，不影響量產主線 Main。', type: 'normal' },
+              { meta: 'Step 4｜Compare 與 Merge', title: '綠增紅刪比對後合併', desc: '透過 3D Compare 標示幾何增減差異，確認後一鍵 Merge 併回主線，完整留存演進樹狀紀錄。', type: 'accent' }
+            ],
+            [
+              { title: '底層全面切換帶來的最大紅利', desc: '徹底免除 PDM 伺服器、外掛相容性、VPN 與高階工作站；外部模具廠直接用瀏覽器權限檢視批註，零檔案外洩風險。', type: 'accent' },
+              { title: '底層切換之必檢項目', desc: '歷史 NX .prt 匯入不保留原生特徵樹；導入前須實測碳纖複雜自由曲面精度，並規劃 4 至 8 週工程師轉訓。', type: 'normal' }
+            ],
+            '方案 3｜PTC Onshape 整套解決方案（1 / 2：免鎖檔協作與分支合併）'
+          );
+
+          // Slide 12: Option 3 Onshape - Release & Arena ECO
+          addFourStepSlide(11,
+            '方案 3｜PTC Onshape（整套切換）：發行審批與 Arena ECO 流程',
+            '內建輕量級 Release Management 管控升版與圖面鎖定，進階 ECR／ECO 原生直連雲端 Arena PLM',
+            [
+              { meta: '1. Release Candidate', title: '一鍵打包發行候選清單', desc: '於瀏覽器選取車架、組態表與 2D 工程圖建立發行候選，系統自動檢查子件版本一致性與料號規則。', type: 'normal' },
+              { meta: '2. 線上審核與批註', title: 'Approvers 跨裝置簽核', desc: '主管、品保或生管透過電腦或平板直接檢視 3D 差異與變更說明，線上執行 Approve 或 Reject。', type: 'accent' },
+              { meta: '3. 自動升版與鎖定', title: '正式發行（Released）', desc: '核准後自動升版（Rev A → B）、鎖定唯讀、自動更新 2D 圖版次表，並自動匯出 STEP／PDF。', type: 'normal' },
+              { meta: '4. Onshape-Arena ECO', title: '全雲端 PLM 閉環變更', desc: '搭配 PTC 原生 Arena PLM 連線，發行候選直接觸發 Arena ECO 變更單，串聯供應商與製造 BOM。', type: 'accent' }
+            ],
+            [
+              { title: 'Onshape 整套方案審批流程總評', desc: '從設計到發行全程雲端零斷點、導入速度最快；單獨使用 Onshape Enterprise 已足敷研發發行控管，進階跨部門 ECO 可平滑加購 Arena PLM。', type: 'dark' }
+            ],
+            '方案 3｜PTC Onshape 整套解決方案（2 / 2：審批與 ECO 流程）'
+          );
+
+          // Slide 13: Option 4 SolidWorks PDM - Check-in/Out & NX Limits
+          addFourStepSlide(12,
+            '方案 4｜SolidWorks PDM：簽入／簽出流程與 NX 環境限制',
+            '以 Windows 檔案總管為核心介面，對 SolidWorks 高度友善，但缺乏 Siemens NX 原生外掛整合',
+            [
+              { meta: 'Step 1｜檔案總管瀏覽', title: 'Local Vault View 檢索', desc: '透過 Windows 檔案總管登入檔案庫（Vault），以資料夾與資料卡檢索檔案並取得最新版本。', type: 'normal' },
+              { meta: 'Step 2｜手動 Check Out', title: '無法在 NX 介面內簽出', desc: '因無 NX 原生 Add-in，必須切回 Windows 總管手動右鍵鎖定 .prt 檔，極易漏簽子零件。', type: 'danger' },
+              { meta: 'Step 3｜NX 本機編輯', title: '組立結構與族表無法解析', desc: '無法原生讀取純 NX 組立參考樹與零件族，僅視為孤立檔案，修改零件易導致參考追蹤斷裂。', type: 'danger' },
+              { meta: 'Step 4｜手動 Check In', title: '切回總管簽入升小版', desc: 'NX 存檔關閉後，須手動回 Windows 總管執行 Check In 解除鎖定，作業繁瑣易引發排斥。', type: 'normal' }
+            ],
+            [
+              { title: 'NX 主力團隊技術結論：不建議採用', desc: 'SolidWorks PDM 僅支援透過 3D Interconnect 由 SolidWorks 組立被動引用 NX 檔；若公司主力為 NX，導入將退化為進階版網路硬碟，失去 CAD-PDM 整合價值。', type: 'danger' }
+            ],
+            '方案 4｜SolidWorks PDM（1 / 2：Check-in / Out 流程與 NX 限制）'
+          );
+
+          // Slide 14: Option 4 SolidWorks PDM - Approval & ECR/ECO
+          addFourStepSlide(13,
+            '方案 4｜SolidWorks PDM：審批與 ECR／ECO 流程（含 NX 限制）',
+            '透過圖形化狀態轉換（Transition）與表單範本驅動簽核，惟對非 SolidWorks 檔案自動化能力大幅受限',
+            [
+              { meta: '1. 建立 ECR／ECO 表單', title: '以檔案範本建立變更單', desc: '於 Professional 版透過 Word／Excel／XML 建立 ECO 檔案，人工將受影響檔案手動附加關聯。', type: 'normal' },
+              { meta: '2. 提交狀態轉換', title: 'Change State 推進審批', desc: '右鍵執行狀態轉換（Editing → Pending Approval），依預設流程發送通知，支援並行簽核。', type: 'normal' },
+              { meta: '3. 核准升版（NX 斷點）', title: '無法自動寫回 NX 圖面', desc: '雖可遞增檔案庫版次，但無法自動將 Rev 寫入 NX 2D 圖標題欄，亦無法自動轉 PDF 浮水印。', type: 'danger' },
+              { meta: '4. 下游拋轉（NX 斷點）', title: '無法自動擷取 NX EBOM', desc: '因無法解析純 NX 組立結構，審批後無法自動產生結構化 EBOM 拋轉 ERP，仍須人工整理 Excel。', type: 'danger' }
+            ],
+            [
+              { title: 'SolidWorks PDM 審批與變更流程總評', desc: '對 SolidWorks 主力團隊具高性價比；但在 Siemens NX 主力環境中，從簽入簽出到 ECO 自動升版與 BOM 產出皆存在斷點，建議直接排除於本次 PoC 名單之外。', type: 'danger' }
+            ],
+            '方案 4｜SolidWorks PDM（2 / 2：審批與 ECR / ECO 流程）'
+          );
+
+          // Slide 15: Two Strategic Paths
           {
             const s = pptx.addSlide();
-            addHeader(s, 'Onshape 方案定位：底層工程軟體全面切換＋整套解決方案', '以雲端原生 CAD＋內建 PDM 一體化架構取代傳統「桌面 NX＋地端 PDM 伺服器」雙系統維護模式');
-            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 1.65, w: 5.9, h: 5.05, fill: { color: ACCENT_BG }, line: { color: ACCENT, width: 1 } });
-            s.addText('整套 Onshape 解決方案核心優勢', { x: 0.85, y: 1.85, w: 5.4, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: TEXT });
-            s.addText([
-              { text: 'CAD 與 PDM 原生一體：', options: { bold: true } },
-              { text: '免架 PDM 伺服器與外掛，瀏覽器開啟即設計並自動留存版本歷程。\n\n' },
-              { text: '免鎖檔協作與分支合併：', options: { bold: true } },
-              { text: '類似 Git 的 Branching & Merging，支援多工程師平行幾何實驗。\n\n' },
-              { text: '極致 IP 防護與外部協作：', options: { bold: true } },
-              { text: '模具廠與客戶透過權限連結於瀏覽器檢視批註，完全免外寄 3D 實體檔。\n\n' },
-              { text: '降低 IT 與硬體門檻：', options: { bold: true } },
-              { text: '免高階工作站與 VPN，並可無縫延伸至 PTC Arena PLM。' }
-            ], { x: 0.85, y: 2.35, w: 5.4, h: 4.15, fontFace: FONT, fontSize: 11.5, color: TEXT });
-
-            s.addShape(pptx.ShapeType.rect, { x: 6.8, y: 1.65, w: 5.9, h: 5.05, fill: { color: LIGHT_BG }, line: { color: 'CBD5E1', width: 1 } });
-            s.addText('底層工程軟體切換之關鍵評估重點', { x: 7.05, y: 1.85, w: 5.4, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: TEXT });
-            s.addText([
-              { text: '高階曲面與車架建模驗證：', options: { bold: true } },
-              { text: '須以碳纖空力車架曲面、管件順接與拔模實測建模精度。\n\n' },
-              { text: '歷史 NX 資產轉換策略：', options: { bold: true } },
-              { text: '舊檔 .prt 可匯入參考或直接編輯，但原生特徵樹不保留；建議新車款全面 Onshape。\n\n' },
-              { text: '工程師轉訓與過渡排程：', options: { bold: true } },
-              { text: '規劃 4 至 8 週建模轉訓，過渡期保留少量 NX 維護舊量產車。\n\n' },
-              { text: '雲端資安政策核准：', options: { bold: true } },
-              { text: '確認經營層與歐美品牌客戶對 SaaS 雲端儲存之合規接受度。' }
-            ], { x: 7.05, y: 2.35, w: 5.4, h: 4.15, fontFace: FONT, fontSize: 11.5, color: TEXT });
-            addFooter(s, 7);
-            s.addNotes(slides[6].dataset.notes);
+            addHeader(s, '兩大戰略路徑決策對照（路徑 A vs. 路徑 B）', '排除不支援 NX 的 SolidWorks PDM 後，決策聚焦於「保留 NX 外掛 PDM」與「底層全面切換整套 Onshape」');
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 1.62, w: 5.9, h: 3.65, fill: { color: LIGHT_BG } });
+            s.addText('路徑 A：保留 Siemens NX 資產＋導入原生外掛 PDM', { x: 0.85, y: 1.78, w: 5.4, h: 0.4, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
+            s.addText('評選方案：1. Siemens Teamcenter（Rapid Start / X）與 2. PTC Windchill（WGM for NX）\n\n• 零 CAD 轉訓風險，完整延續既有 NX 歷史特徵、WAVE 關聯與模具流程。\n• Teamcenter 對純 NX 與 Active ECN 整合最深；Windchill 擅長多 CAD 混管。\n• 維持 NX 年費，疊加 PDM 授權、顧問導入費與維運成本。', {
+              x: 0.85, y: 2.25, w: 5.4, h: 2.9, fontFace: FONT, fontSize: 11.2, color: MUTED
+            });
+            s.addShape(pptx.ShapeType.rect, { x: 6.8, y: 1.62, w: 5.9, h: 3.65, fill: { color: ACCENT_BG }, line: { color: ACCENT, width: 1 } });
+            s.addText('路徑 B：底層工程軟體全面切換＋整套 Onshape 解決方案', { x: 7.05, y: 1.78, w: 5.4, h: 0.4, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
+            s.addText('評選方案：3. PTC Onshape Enterprise（雲端 CAD＋內建 PDM＋發行管理，可擴充 Arena PLM）\n\n• 一次解決 CAD 與 PDM 雙重授權與維運，免鎖檔分支合併、瀏覽器即時協作。\n• 須實測碳纖複雜自由曲面精度，規劃 4 至 8 週轉訓與新舊車款過渡策略。\n• 單一 SaaS 訂閱涵蓋 CAD＋PDM，逐步縮減 NX 續約與工作站支出，3 年 TCO 具優勢。', {
+              x: 7.05, y: 2.25, w: 5.4, h: 2.9, fontFace: FONT, fontSize: 11.2, color: TEXT
+            });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.52, w: 12.1, h: 1.15, fill: { color: DARK } });
+            s.addText('給管理層的務實建議', { x: 0.85, y: 5.65, w: 11.6, h: 0.32, fontFace: FONT, fontSize: 13, bold: true, color: WHITE });
+            s.addText('於 3 週 PoC 中同時安排路徑 A（Teamcenter 與 Windchill）與路徑 B（整套 Onshape 切換方案）進行實機壓力測試與 3 年 TCO 試算，以客觀數據拍板。', {
+              x: 0.85, y: 5.98, w: 11.6, h: 0.55, fontFace: FONT, fontSize: 11.5, color: 'CBD5E1'
+            });
+            addFooter(s, 15);
+            s.addNotes(slides[14].dataset.notes);
           }
 
-          // Slide 8: Two Strategic Paths
-          {
-            const s = pptx.addSlide();
-            addHeader(s, '兩大戰略路徑決策對照（路徑 A vs. 路徑 B）', '依據公司未來 3 至 5 年的研發工具策略與跨廠協作需求，選擇最適合的轉型路徑');
-            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 1.65, w: 5.9, h: 3.65, fill: { color: LIGHT_BG } });
-            s.addText('路徑 A：保留 Siemens NX 資產＋導入外掛 PDM', { x: 0.85, y: 1.82, w: 5.4, h: 0.4, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
-            s.addText('代表方案：PTC Windchill（WGM for NX）或 Siemens Teamcenter（Rapid Start / X）\n\n• 零 CAD 轉訓風險，完整延續既有 NX 歷史特徵與模具流程。\n• 適合高度依賴 NX 高階曲面與參數庫的資深團隊。\n• 維持 NX 授權費，疊加 PDM 授權、導入顧問與維運成本。', {
-              x: 0.85, y: 2.3, w: 5.4, h: 2.85, fontFace: FONT, fontSize: 11.5, color: MUTED
-            });
-
-            s.addShape(pptx.ShapeType.rect, { x: 6.8, y: 1.65, w: 5.9, h: 3.65, fill: { color: ACCENT_BG }, line: { color: ACCENT, width: 1 } });
-            s.addText('路徑 B：底層工程軟體切換＋整套 Onshape 解決方案', { x: 7.05, y: 1.82, w: 5.4, h: 0.4, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
-            s.addText('代表方案：PTC Onshape Enterprise（雲端 CAD＋內建 PDM＋發行管理）\n\n• 一次解決 CAD 與 PDM 雙重維運，跨廠瀏覽器協作最快落地。\n• 適合積極降低長期授權／工作站成本、推動雲端敏捷開發之團隊。\n• 單一 SaaS 訂閱涵蓋 CAD＋PDM，逐步縮減 NX 續約支出，3 年 TCO 具優勢。', {
-              x: 7.05, y: 2.3, w: 5.4, h: 2.85, fontFace: FONT, fontSize: 11.5, color: TEXT
-            });
-
-            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.55, w: 12.1, h: 1.15, fill: { color: DARK } });
-            s.addText('給管理層的務實建議', { x: 0.85, y: 5.68, w: 11.6, h: 0.32, fontFace: FONT, fontSize: 13, bold: true, color: WHITE });
-            s.addText('於 3 週 PoC 中同時安排路徑 A（Windchill / Teamcenter）與路徑 B（整套 Onshape）進行實機評測與 3 年 TCO 試算，以客觀數據拍板。', {
-              x: 0.85, y: 6.02, w: 11.6, h: 0.55, fontFace: FONT, fontSize: 11.5, color: 'CBD5E1'
-            });
-            addFooter(s, 8);
-            s.addNotes(slides[7].dataset.notes);
-          }
-
-          // Slide 9: 5-Month Roadmap
+          // Slide 16: 5-Month Roadmap
           {
             const s = pptx.addSlide();
             addHeader(s, '分階段導入時程：5 個月穩健落地路線圖', '採取「先理流程、單一車款試點、再全面切換」的敏捷節奏，確保系統真正被工程師與產線使用');
             const phases = [
               { time: '第 1 個月｜Phase 0', title: '流程梳理與編碼標準化', desc: '統一料號與圖號編碼、定義版本與 ECN 審批權責、制定舊檔按需遷移規則。', hi: false },
-              { time: '第 2 至 3 個月｜Phase 1', title: '環境建置與主力車試點', desc: '路徑 A 完成 NX 外掛配置；路徑 B 完成 Onshape 企業環境與轉訓。選定 1 款主力車試點。', hi: true },
+              { time: '第 2 至 3 個月｜Phase 1', title: '環境建置與主力車試點', desc: '路徑 A 完成 NX 整合配置；路徑 B 完成 Onshape 企業環境與轉訓。選定 1 款主力車試點。', hi: true },
               { time: '第 4 個月｜Phase 2', title: '全員培訓與正式切換', desc: '依試點回饋微調表單；完成研發與採購／品保分角色訓練；正式上線並凍結舊 NAS 寫入。', hi: false },
               { time: '第 5 個月起｜Phase 3', title: 'ERP 串接與重用優化', desc: '打通 EBOM 至 ERP 料號與 BOM 同步介面；建立標準件庫提升重用率；首季 KPI 覆盤。', hi: false }
             ];
             phases.forEach((p, i) => {
               const x = 0.6 + i * 3.08;
-              s.addShape(pptx.ShapeType.rect, { x, y: 1.75, w: 2.86, h: 3.15, fill: { color: p.hi ? ACCENT_BG : LIGHT_BG }, line: { color: p.hi ? ACCENT : '94A3B8', width: 1 } });
-              s.addText(p.time, { x: x + 0.18, y: 1.92, w: 2.5, h: 0.35, fontFace: FONT, fontSize: 10.5, bold: true, color: ACCENT });
-              s.addText(p.title, { x: x + 0.18, y: 2.32, w: 2.5, h: 0.45, fontFace: FONT, fontSize: 13, bold: true, color: TEXT });
-              s.addText(p.desc, { x: x + 0.18, y: 2.85, w: 2.5, h: 1.85, fontFace: FONT, fontSize: 11, color: MUTED });
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.7, w: 2.86, h: 3.15, fill: { color: p.hi ? ACCENT_BG : LIGHT_BG }, line: { color: p.hi ? ACCENT : '94A3B8', width: 1 } });
+              s.addText(p.time, { x: x + 0.18, y: 1.88, w: 2.5, h: 0.35, fontFace: FONT, fontSize: 10.5, bold: true, color: ACCENT });
+              s.addText(p.title, { x: x + 0.18, y: 2.28, w: 2.5, h: 0.45, fontFace: FONT, fontSize: 13, bold: true, color: TEXT });
+              s.addText(p.desc, { x: x + 0.18, y: 2.8, w: 2.5, h: 1.85, fontFace: FONT, fontSize: 11, color: MUTED });
             });
-            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.2, w: 12.1, h: 1.4, fill: { color: LIGHT_BG } });
-            s.addText('組織分工建議', { x: 0.85, y: 5.38, w: 11.6, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: TEXT });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.15, w: 12.1, h: 1.4, fill: { color: LIGHT_BG } });
+            s.addText('組織分工建議', { x: 0.85, y: 5.33, w: 11.6, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: TEXT });
             s.addText('由研發主管擔任專案負責人（Sponsor），結合資深機構工程師（流程與零件族規劃）、文管／生管代表（編碼與 ERP 對接）、品保代表（安規與 ECN 稽核）及 IT 人員共同組成導入小組。', {
-              x: 0.85, y: 5.78, w: 11.6, h: 0.68, fontFace: FONT, fontSize: 11.5, color: MUTED
+              x: 0.85, y: 5.72, w: 11.6, h: 0.68, fontFace: FONT, fontSize: 11.5, color: MUTED
             });
-            addFooter(s, 9);
-            s.addNotes(slides[8].dataset.notes);
+            addFooter(s, 16);
+            s.addNotes(slides[15].dataset.notes);
           }
 
-          // Slide 10: ROI & Risk Mitigation
+          // Slide 17: ROI & Risk Mitigation
           {
             const s = pptx.addSlide();
             addHeader(s, '預期效益、量化 KPI 與導入防雷對策', '導入前先記錄 1 個月現行基線數據，上線後第 3 與第 6 個月以量化指標檢驗投資回報');
-            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 1.65, w: 5.9, h: 3.65, fill: { color: ACCENT_BG }, line: { color: ACCENT, width: 1 } });
-            s.addText('四大核心量化 KPI', { x: 0.85, y: 1.82, w: 5.4, h: 0.38, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 1.62, w: 5.9, h: 3.65, fill: { color: ACCENT_BG }, line: { color: ACCENT, width: 1 } });
+            s.addText('四大核心量化 KPI', { x: 0.85, y: 1.78, w: 5.4, h: 0.38, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
             s.addText('• 研發產能釋放：對標 PTC 25% 基準，目標釋放 10% 至 15% 研發人力。\n• 品質與修模成本：誤用舊版圖面／BOM 導致之修模與呆料事件歸零。\n• ECN 設變週期：電子化簽核取代紙本跑單，大幅縮短設變生效天數。\n• 稽核追溯效率：ISO 4210／EN 15194 歷程調閱由數小時縮短至數分鐘。', {
-              x: 0.85, y: 2.28, w: 5.4, h: 2.85, fontFace: FONT, fontSize: 11.5, color: TEXT
+              x: 0.85, y: 2.24, w: 5.4, h: 2.85, fontFace: FONT, fontSize: 11.5, color: TEXT
             });
-
-            s.addShape(pptx.ShapeType.rect, { x: 6.8, y: 1.65, w: 5.9, h: 3.65, fill: { color: LIGHT_BG } });
-            s.addText('四大導入防雷鐵律', { x: 7.05, y: 1.82, w: 5.4, h: 0.38, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
+            s.addShape(pptx.ShapeType.rect, { x: 6.8, y: 1.62, w: 5.9, h: 3.65, fill: { color: LIGHT_BG } });
+            s.addText('四大導入防雷鐵律', { x: 7.05, y: 1.78, w: 5.4, h: 0.38, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
             s.addText('• 拒絕自動化損壞的流程：Phase 0 先理順編碼與權責再上系統。\n• 拒絕垃圾進垃圾出：採「新案新系統、舊案按需清理遷移」。\n• 確保下游跨部門參與：採購、生管與品保自選型即共同參與。\n• 管理制度強力護航：明訂非系統發行圖面，採購與製造一律不受理。', {
-              x: 7.05, y: 2.28, w: 5.4, h: 2.85, fontFace: FONT, fontSize: 11.5, color: MUTED
+              x: 7.05, y: 2.24, w: 5.4, h: 2.85, fontFace: FONT, fontSize: 11.5, color: MUTED
             });
-
-            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.55, w: 12.1, h: 1.15, fill: { color: DARK } });
-            s.addText('投資回報試算公式（供財務填入實際數據）', { x: 0.85, y: 5.68, w: 11.6, h: 0.32, fontFace: FONT, fontSize: 13, bold: true, color: WHITE });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.52, w: 12.1, h: 1.15, fill: { color: DARK } });
+            s.addText('投資回報試算公式（供財務填入實際數據）', { x: 0.85, y: 5.65, w: 11.6, h: 0.32, fontFace: FONT, fontSize: 13, bold: true, color: WHITE });
             s.addText('年度效益 ＝（研發人數 × 年薪成本 × 釋放工時 10%～15%）＋（年均避免之圖面錯誤修模費與呆料重工損失）', {
-              x: 0.85, y: 6.02, w: 11.6, h: 0.5, fontFace: FONT, fontSize: 11.5, color: 'CBD5E1'
+              x: 0.85, y: 5.98, w: 11.6, h: 0.5, fontFace: FONT, fontSize: 11.5, color: 'CBD5E1'
             });
-            addFooter(s, 10);
-            s.addNotes(slides[9].dataset.notes);
+            addFooter(s, 17);
+            s.addNotes(slides[16].dataset.notes);
           }
 
-          // Slide 11: Next Steps
+          // Slide 18: Next Steps
           {
             const s = pptx.addSlide();
             s.background = { color: DARK };
             addHeader(s, '本次會議決議事項與 3 週 PoC 行動計畫', '無須今日核准軟體採購預算，建請核准啟動 3 週實機驗證期，以真實數據支持最終投資決策', true);
             const weeks = [
               { w: 'Week 1｜盤點與組隊', t: '成立跨部門評估小組', d: '確認研發、生管、品保與 IT 成員；盤點現行 NX 授權數、檢視端人數、ERP 介面規格與近一年重工紀錄。' },
-              { w: 'Week 2｜雙路徑實機 PoC', t: '真實車架情境壓力測試', d: '以實際多尺寸車架組立檔與設變單，同步實測路徑 A（Windchill WGM / Teamcenter）與路徑 B（整套 Onshape 切換方案）。' },
+              { w: 'Week 2｜實機 PoC 壓力測試', t: '三大入圍方案情境實測', d: '以實際多尺寸車架組立檔與設變情境，實測 1. Teamcenter、2. Windchill（WGM for NX）與 3. 整套 Onshape 切換之協作與 ECO 效能。' },
               { w: 'Week 3｜財務與選型提報', t: '3 年 TCO 與 ROI 決策報告', d: '彙整實測評分表、CAD＋PDM 3 年總持有成本對比與導入時程，提報經營層核定最終導入路徑與預算。' }
             ];
             weeks.forEach((wk, i) => {
               const x = 0.6 + i * 4.15;
-              s.addShape(pptx.ShapeType.rect, { x, y: 1.75, w: 3.85, h: 3.15, fill: { color: '1E293B' }, line: { color: ACCENT, width: 1 } });
-              s.addText(wk.w, { x: x + 0.22, y: 1.95, w: 3.4, h: 0.35, fontFace: FONT, fontSize: 11, bold: true, color: 'FB923C' });
-              s.addText(wk.t, { x: x + 0.22, y: 2.38, w: 3.4, h: 0.45, fontFace: FONT, fontSize: 14, bold: true, color: WHITE });
-              s.addText(wk.d, { x: x + 0.22, y: 2.92, w: 3.4, h: 1.8, fontFace: FONT, fontSize: 11.5, color: 'CBD5E1' });
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.7, w: 3.85, h: 3.15, fill: { color: '1E293B' }, line: { color: ACCENT, width: 1 } });
+              s.addText(wk.w, { x: x + 0.22, y: 1.9, w: 3.4, h: 0.35, fontFace: FONT, fontSize: 11, bold: true, color: 'FB923C' });
+              s.addText(wk.t, { x: x + 0.22, y: 2.33, w: 3.4, h: 0.45, fontFace: FONT, fontSize: 14, bold: true, color: WHITE });
+              s.addText(wk.d, { x: x + 0.22, y: 2.86, w: 3.4, h: 1.8, fontFace: FONT, fontSize: 11.2, color: 'CBD5E1' });
             });
-            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.25, w: 12.15, h: 1.3, fill: { color: ACCENT } });
-            s.addText('建請核准事項', { x: 0.85, y: 5.42, w: 9, h: 0.38, fontFace: FONT, fontSize: 15, bold: true, color: WHITE });
-            s.addText('授權研發部啟動為期 3 週之 PDM 專案評估小組與廠商 PoC 實測作業。', { x: 0.85, y: 5.86, w: 9.5, h: 0.45, fontFace: FONT, fontSize: 12.5, color: 'FFEDD5' });
-            s.addText('Q & A', { x: 10.6, y: 5.55, w: 1.9, h: 0.7, align: 'right', fontFace: FONT, fontSize: 20, bold: true, color: WHITE });
-            addFooter(s, 11, true);
-            s.addNotes(slides[10].dataset.notes);
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.2, w: 12.15, h: 1.3, fill: { color: ACCENT } });
+            s.addText('建請核准事項', { x: 0.85, y: 5.38, w: 9, h: 0.38, fontFace: FONT, fontSize: 15, bold: true, color: WHITE });
+            s.addText('授權研發部啟動為期 3 週之 PDM 專案評估小組與廠商 PoC 實測作業。', { x: 0.85, y: 5.82, w: 9.5, h: 0.45, fontFace: FONT, fontSize: 12.5, color: 'FFEDD5' });
+            s.addText('Q & A', { x: 10.6, y: 5.5, w: 1.9, h: 0.7, align: 'right', fontFace: FONT, fontSize: 20, bold: true, color: WHITE });
+            addFooter(s, 18, true);
+            s.addNotes(slides[17].dataset.notes);
           }
 
-          await pptx.writeFile({ fileName: '自行車研發導入PDM系統提案_NX與Onshape評估.pptx' });
-          showToast('已成功下載可編輯 PPTX 簡報（可直接匯入 PowerPoint 或 Google Slides）');
+          await pptx.writeFile({ fileName: '自行車研發導入PDM系統提案_四大方案深度比較.pptx' });
+          showToast('已成功下載 18 頁可編輯 PPTX 簡報（可直接匯入 PowerPoint 或 Google Slides）');
         } catch (err) {
           console.error(err);
           showToast('匯出 PPTX 時發生錯誤，請改用「匯出 PDF」或重新整理後再試');
