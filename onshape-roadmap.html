@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onshape 雲端原生研發技術路線報告 | PDMLAB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js" defer></script>
+  <style>
+    :root {
+      --bg-app: #e2e8f0;
+      --bg-topbar: #004a87;
+      --bg-slide: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-inverse: #ffffff;
+      --text-inverse-muted: #cbd5e1;
+      --accent: #0070c0;
+      --accent-hover: #005799;
+      --accent-soft: #eff6ff;
+      --border-light: #cbd5e1;
+      --border-dark: #005799;
+      --sol-green: #00b050;
+      --sol-lime: #92d050;
+      --sol-cyan: #00b0f0;
+      --status-green: #15803d;
+      --status-green-bg: #dcfce7;
+      --status-amber: #92400e;
+      --status-amber-bg: #fef9c3;
+      --font-sans: "Noto Sans TC", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
+      --text-heading: 1.62rem;
+      --text-body: 0.92rem;
+      --text-sm: 0.82rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 58px;
+      padding: 0 24px;
+      background: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text-inverse);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--sol-cyan);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .slide-counter {
+      font-size: var(--text-sm);
+      color: var(--text-inverse-muted);
+      white-space: nowrap;
+    }
+
+    .nav-link {
+      font-size: var(--text-sm);
+      color: #e0f2fe;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      white-space: nowrap;
+      transition: background-color 160ms ease-out;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.35);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .segmented-control button {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      padding: 6px 12px;
+      font-size: var(--text-sm);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .segmented-control button.active {
+      background: #ffffff;
+      color: var(--bg-topbar);
+      font-weight: 700;
+    }
+
+    .action-btn {
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .action-btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--sol-cyan);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover { background: #38bdf8; }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Workspace */
+    .workspace {
+      min-height: calc(100vh - 58px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 72px;
+    }
+
+    .stage-wrapper {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .deck-viewport { width: 100%; position: relative; }
+
+    .slide {
+      display: none;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-slide);
+      color: var(--text-primary);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+      padding: 36px 48px 28px;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      border-top: 5px solid var(--accent);
+    }
+
+    .slide.active { display: flex; }
+
+    /* Overview Mode */
+    body.overview-mode .workspace { justify-content: flex-start; padding-top: 28px; }
+    body.overview-mode .deck-viewport {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 24px;
+    }
+    body.overview-mode .slide {
+      display: flex;
+      cursor: pointer;
+      padding: 20px 24px 16px;
+      font-size: 0.72rem;
+      border: 2px solid transparent;
+      border-top: 5px solid var(--accent);
+      transition: border-color 180ms ease-out, transform 180ms ease-out;
+    }
+    body.overview-mode .slide:hover,
+    body.overview-mode .slide.active {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    body.overview-mode .slide-header h2 { font-size: 1.08rem; }
+    body.overview-mode .slide-body { overflow: hidden; }
+    body.overview-mode .notes-panel,
+    body.overview-mode .bottom-bar { display: none; }
+
+    /* Slide Header & Footer */
+    .slide-header {
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .slide-header h2 {
+      font-size: var(--text-heading);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      color: var(--accent);
+    }
+
+    .slide-lead {
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.42;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Cover Layout */
+    .cover-layout {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .cover-accent-bar {
+      width: 84px;
+      height: 6px;
+      background: var(--accent);
+      margin-bottom: 22px;
+    }
+
+    .cover-title {
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      max-width: 86%;
+    }
+
+    .cover-subtitle {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #000000;
+      margin-top: 16px;
+      line-height: 1.58;
+      max-width: 84%;
+    }
+
+    .cover-author {
+      margin-top: 24px;
+      font-size: 0.98rem;
+      color: #000000;
+      line-height: 1.7;
+    }
+
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Grids & Panels */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: stretch; }
+    .split-media { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: center; }
+    .split-media-rev { display: grid; grid-template-columns: 1fr 1.05fr; gap: 22px; align-items: center; }
+
+    .media-frame {
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      background: #f8fafc;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border-light);
+      line-height: 1.4;
+    }
+
+    .panel {
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      padding: 15px 18px;
+      border-left: 4px solid #94a3b8;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .panel-accent { background: var(--accent-soft); border-left-color: var(--accent); }
+    .panel-green { background: #f0fdf4; border-left-color: var(--sol-green); }
+    .panel-cyan { background: #ecfeff; border-left-color: var(--sol-cyan); }
+    .panel-dark { background: #004a87; color: #ffffff; border-left-color: var(--sol-cyan); }
+    .panel-dark p, .panel-dark li { color: #e0f2fe; }
+
+    .panel h3 { font-size: 1rem; font-weight: 700; color: inherit; line-height: 1.32; }
+    .panel p, .panel li { font-size: var(--text-body); line-height: 1.48; color: var(--text-secondary); }
+
+    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .clean-list li { position: relative; padding-left: 15px; }
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--accent);
+    }
+
+    .panel-green .clean-list li::before { background: var(--sol-green); }
+    .panel-cyan .clean-list li::before { background: var(--sol-cyan); }
+    .panel-dark .clean-list li::before { background: var(--sol-cyan); }
+
+    .step-card {
+      background: var(--bg-subtle);
+      border-top: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-card.is-green { border-top-color: var(--sol-green); background: #f0fdf4; }
+    .step-card.is-cyan { border-top-color: var(--sol-cyan); background: #ecfeff; }
+    .step-meta { font-size: var(--text-sm); font-weight: 700; color: var(--accent); }
+    .step-card.is-green .step-meta { color: var(--sol-green); }
+    .step-card.is-cyan .step-meta { color: #0284c7; }
+    .step-title { font-size: 0.96rem; font-weight: 700; color: var(--text-primary); }
+    .step-card p { font-size: var(--text-sm); line-height: 1.45; color: var(--text-secondary); }
+
+    /* Tables */
+    table.data-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+    table.data-table th {
+      text-align: left;
+      padding: 9px 11px;
+      background: #004a87;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    table.data-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-primary);
+      vertical-align: top;
+      line-height: 1.42;
+    }
+    table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+
+    /* Notes & Bottom Bar */
+    .notes-panel {
+      display: none;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 14px 20px;
+      color: #e2e8f0;
+      font-size: var(--text-body);
+      line-height: 1.6;
+    }
+    .notes-panel.visible { display: block; }
+    .notes-label { font-size: var(--text-sm); font-weight: 700; color: #38bdf8; margin-bottom: 4px; }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 54px;
+      background: rgba(0, 74, 135, 0.96);
+      border-top: 1px solid var(--border-dark);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 40;
+      color: #ffffff;
+    }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--sol-cyan);
+      width: 8.3%;
+      transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-buttons { display: flex; align-items: center; gap: 8px; }
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: var(--text-sm);
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .nav-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .shortcut-hint { font-size: var(--text-sm); color: #cbd5e1; white-space: nowrap; }
+
+    .toast {
+      position: fixed;
+      top: 72px; right: 24px;
+      background: #004a87;
+      color: #ffffff;
+      border: 1px solid var(--sol-cyan);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: var(--text-sm);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 200ms ease-out, transform 200ms ease-out;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .shortcut-hint { display: none; }
+      .slide { aspect-ratio: auto; min-height: 520px; padding: 22px 18px; }
+      .grid-2, .grid-3, .grid-4, .split-media, .split-media-rev { grid-template-columns: 1fr; }
+      body.overview-mode .deck-viewport { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important; padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .topbar, .bottom-bar, .notes-panel, .toast { display: none !important; }
+      .workspace { padding: 0 !important; margin: 0 !important; display: block !important; }
+      .stage-wrapper, .deck-viewport { max-width: none !important; width: 100% !important; display: block !important; }
+      .slide {
+        display: flex !important;
+        width: 13.333in !important; height: 7.5in !important;
+        aspect-ratio: auto !important;
+        border-radius: 0 !important; box-shadow: none !important;
+        page-break-after: always !important; break-after: page !important;
+        padding: 36px 48px 28px !important;
+      }
+      .slide:last-child { page-break-after: auto !important; break-after: auto !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <a class="brand-wordmark" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        PDMLAB｜Onshape 雲端技術路線
+      </a>
+      <div class="slide-counter" id="slideCounter">第 1 頁 / 共 12 頁</div>
+      <a class="nav-link" href="index.html">返回 PDM 方案總評簡報</a>
+    </div>
+
+    <div class="controls-group">
+      <div class="segmented-control" role="tablist" aria-label="檢視模式">
+        <button type="button" id="btnSlideMode" class="active" role="tab" aria-selected="true">簡報模式</button>
+        <button type="button" id="btnOverviewMode" role="tab" aria-selected="false">總覽模式</button>
+        <button type="button" id="btnNotesToggle" aria-pressed="false">講者備忘</button>
+      </div>
+      <button type="button" class="action-btn btn-secondary" id="btnExportPdf">匯出 PDF</button>
+      <button type="button" class="action-btn btn-primary" id="btnExportPptx">匯出 PPTX</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="stage-wrapper">
+      <div class="deck-viewport" id="deckViewport">
+
+        <!-- Slide 1: Cover -->
+        <section class="slide active" data-notes="這份獨立簡報完整整理 Onshape 的雲端原生技術路線，涵蓋三篇官方核心技術文件之繁體中文翻譯與原始架構圖：內建雲端 PDM、FeatureScript MCP（AI 文字轉程式碼建 CAD），以及與 SimScale 合作的 AI 驅動雲端模擬閉環。">
+          <div class="cover-layout">
+            <div>
+              <div class="cover-accent-bar"></div>
+              <h1 class="cover-title">Onshape 雲端原生研發技術路線報告</h1>
+              <p class="cover-subtitle">雲端原生內建 PDM x FeatureScript MCP 參數化 AI 建模 x SimScale AI 雲端模擬閉環</p>
+              <div class="cover-author">
+                <div><strong>研發工程部｜雲端技術評估專題</strong></div>
+                <div>Dec. 7, 2026</div>
+              </div>
+            </div>
+            <div class="cover-meta">
+              <div>技術路線定位：底層工程軟體雲端轉型與 AI 輔助研發藍圖</div>
+              <div>官方資料來源：Onshape Blog (What is PDM / SimScale AI) 與 FeatureScript MCP 官方技術頁</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 2: Three-Pillar Cloud Technology Roadmap -->
+        <section class="slide" data-notes="先用一頁鳥瞰整套 Onshape 雲端技術路線的三層架構：底層是無檔案資料庫與內建 PDM；中層透過 FeatureScript MCP 開放協議把 AI 接入參數化 CAD 建模；頂層整合 SimScale Engineering AI Agent，把原本要等數週的設計到分析驗證縮短為同一個雲端迴圈。">
+          <div class="slide-header">
+            <div>
+              <h2>Onshape 雲端原生技術路線總覽：三大核心技術支柱</h2>
+              <p class="slide-lead">以雲端資料庫為單一底座，由下而上串聯內建 PDM、AI 程式碼建模（MCP）與 AI 雲端多物理模擬</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="step-card is-green">
+                <div class="step-meta">支柱 1｜雲端底座（Built-in PDM）</div>
+                <div class="step-title">無檔案雲端資料庫與分支合併</div>
+                <p>徹底淘汰傳統 Vault、VPN 與檔案鎖定。每一步操作即時自動寫入雲端資料庫，支援分支與合併（Branching &amp; Merging），全球研發與協力廠即時共享單一真實資料源。</p>
+              </div>
+              <div class="step-card">
+                <div class="step-meta">支柱 2｜AI 建模（FeatureScript MCP）</div>
+                <div class="step-title">Text-to-Code-to-CAD 自動化</div>
+                <p>透過開放標準 Model Context Protocol（MCP），連結 Claude、ChatGPT、Gemini 等 AI 助手撰寫、測試與發佈 Onshape 原生 FeatureScript，將自然語言轉化為可編輯的參數化特徵工具。</p>
+              </div>
+              <div class="step-card is-cyan">
+                <div class="step-meta">支柱 3｜AI 模擬（Onshape × SimScale）</div>
+                <div class="step-title">從提示詞到驗證的雲端閉環</div>
+                <p>在 Onshape 內嵌 SimScale Engineering AI Agent，自動完成 FEA／CFD／熱傳網格與邊界設定、批次最佳化掃描，並將 PDF 分析報告與最佳組態回寫至 Onshape 版本歷史。</p>
+              </div>
+            </div>
+            <div class="panel panel-dark">
+              <h3>為何「雲端原生」是導入工程 AI 的先決條件？</h3>
+              <p>傳統桌面 CAD 受限於本機檔案鎖定、異地同步延遲與離散 CAE 檔案轉檔，AI 難以介入；Onshape 將幾何、參數組態、版本歷史與開放 API 統一置於雲端資料庫，使 AI 代理能直接讀取、建構並驗證工程意圖。</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Onshape 雲端原生研發技術路線報告</span>
+            <span>02 / 12</span>
+          </div>
+        </section>
+
+        <!-- Slide 3: What is PDM (1/2) - Traditional File-Based PDM Bottlenecks -->
+        <section class="slide" data-notes="本頁完整翻譯 Onshape 官方文章 What is PDM? 的前半部並保留原文架構圖。重點在點出傳統檔案型 PDM 的結構性矛盾：為了防止檔案衝突而設計的 Check-in/Out 與跨國伺服器同步，反而製造了串行等待、VPN 卡頓與 10% 以上因當機或覆寫導致的重建浪費。">
+          <div class="slide-header">
+            <div>
+              <h2>雲端 PDM 解析（1 / 2）：傳統檔案型 PDM 的架構與五大瓶頸</h2>
+              <p class="slide-lead">譯自 Onshape 官方專文《What is PDM?》：傳統 CAD 檔案分散特性迫使企業層層疊加外部管控工具</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="split-media">
+              <div class="media-frame">
+                <img src="assets/onshape/pdm_hero.jpg" alt="傳統檔案型 CAD 與 PDM 開發時間軸與資料流圖" />
+                <div class="media-caption">原圖保留：傳統檔案型 CAD 透過中央檔案庫（Vault）串行簽入簽出，並靠 Email／USB 外發給供應商與下游部門（來源：Onshape Blog）</div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="panel">
+                  <h3>傳統進階 PDM 的三大跨國部署痛點</h3>
+                  <ul class="clean-list">
+                    <li><strong>多地伺服器複製延遲</strong>：異地檔案庫常採夜間定時同步，導致跨國工程師用到過期版本而返工。</li>
+                    <li><strong>仰賴 VPN 外部存取</strong>：協力廠與遠端團隊須走 VPN 通道，大檔開啟與簽入極度緩慢。</li>
+                    <li><strong>浮動授權池管理複雜</strong>：跨時區共用授權需專人監控合規與排錯。</li>
+                  </ul>
+                </div>
+                <div class="panel panel-accent">
+                  <h3>檔案型版控的致命盲點（只記快照，非連續歷史）</h3>
+                  <p>傳統 PDM 僅在手動 Check-in 當下保存快照。調查顯示 <strong>CAD 使用者平均花費超過 10% 工時重建因軟體當機、網路中斷或誤覆寫而遺失的工作</strong>，且繁瑣鎖檔常迫使工程師私存本機副本繞過系統。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>來源翻譯：Onshape Blog《What is PDM?》(Darren Henry)</span>
+            <span>03 / 12</span>
+          </div>
+        </section>
+
+        <!-- Slide 4: What is PDM (2/2) - Cloud-Native Built-in PDM -->
+        <section class="slide" data-notes="本頁翻譯 What is PDM? 的後半部，說明 Onshape 雲端原生內建 PDM 如何以「無檔案資料庫」翻轉上述問題，歸納原文提出的七大關鍵差異，從每步自動記錄、免 IT 伺服器到延伸團隊即時可視性。">
+          <div class="slide-header">
+            <div>
+              <h2>雲端 PDM 解析（2 / 2）：Onshape 內建 PDM 七大核心突破</h2>
+              <p class="slide-lead">將 PDM 直接建構於雲端資料庫底層，資料管理從「阻礙設計的額外關卡」轉化為「無形敏捷優勢」</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">雲端原生 PDM 核心特性</th>
+                  <th style="width: 38%;">傳統檔案型 PDM 限制</th>
+                  <th style="width: 38%; background: #00b050;">Onshape 雲端原生內建 PDM 突破</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. 記錄粒度（No More Files）</strong></td>
+                  <td>僅在手動存檔與 Check-in 時留存快照，當機即遺失中間進度。</td>
+                  <td>無檔案概念，每一筆建模與編輯動作即時自動寫入資料庫，無限還原。</td>
+                </tr>
+                <tr>
+                  <td><strong>2. 資料集中與單一來源</strong></td>
+                  <td>需建置 Vault、異地複製伺服器與 VPN，易出現版本同步時間差。</td>
+                  <td>預設集中於雲端資料庫，資料僅存一份永不重複，全球零延遲存取。</td>
+                </tr>
+                <tr>
+                  <td><strong>3. 敏捷分支與合併</strong></td>
+                  <td>簽入／簽出造成串行等待，難以同時探索多種車架結構方案。</td>
+                  <td>內建 Branching &amp; Merging，可平行開分支測試並將最佳方案合併回主線。</td>
+                </tr>
+                <tr>
+                  <td><strong>4. IT 維運與備份成本</strong></td>
+                  <td>需昂貴伺服器、專職 PDM 管理員、定期手動備份與軟體安裝升級。</td>
+                  <td>零伺服器、免安裝、雲端自動備份，將 IT 精力與預算釋放回研發本身。</td>
+                </tr>
+                <tr>
+                  <td><strong>5. 防覆寫與延伸團隊可視</strong></td>
+                  <td>本機副本易誤覆寫；製造、供應商與主管須等靜態匯出檔才能看圖。</td>
+                  <td>徹底杜絕覆寫；製造、採購、模具廠與管理層即時依權限檢視最新進度。</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="panel panel-green">
+              <h3>無懼創新（Fearless Innovation）</h3>
+              <p>由於每一秒的設計歷程皆完整版控且可隨時一鍵回溯，工程師能大膽嘗試結構輕量化與新幾何構型，完全不必擔心造成不可逆的檔案毀損。</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>來源翻譯：Onshape Blog《What is PDM?》</span>
+            <span>04 / 12</span>
+          </div>
+        </section>
+
+        <!-- Slide 5: FeatureScript MCP (1/2) - Architecture & Three Rules -->
+        <section class="slide" data-notes="進入第二大支柱：FeatureScript MCP Server。保留官方首頁大圖，清楚翻譯什麼是 Model Context Protocol（MCP）——API 是軟體對軟體的語言，MCP 則是 AI 操控應用程式的開放標準。特別強調 Onshape 的 Text-to-Code-to-CAD 三大原則，確保 AI 產出的不是死網格，而是工程師完全可控的原生參數化特徵。">
+          <div class="slide-header">
+            <div>
+              <h2>FeatureScript MCP（1 / 2）：Text-to-Code-to-CAD 架構與原則</h2>
+              <p class="slide-lead">譯自 Onshape 官方頁《FeatureScript MCP Server》：自然語言描述 → AI 寫碼除錯 → Onshape 原生參數化特徵</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="media-frame" style="max-height: 225px;">
+              <img src="assets/onshape/mcp_hero.jpg" alt="Onshape FeatureScript MCP Server 提示詞轉程式碼生成參數化 3D 模型介面" style="max-height: 185px; object-fit: cover;" />
+              <div class="media-caption">原圖保留：以自然語言提示詞透過 FeatureScript MCP 自動產出符合 ANSI/ASME 標準之參數化 3D 設備與規格參數表（來源：Onshape）</div>
+            </div>
+            <div class="grid-2">
+              <div class="panel panel-accent">
+                <h3>什麼是 FeatureScript MCP？</h3>
+                <p>MCP（Model Context Protocol）是讓 AI 與外部系統互動的開放標準。透過 FeatureScript MCP Server，工程師可自由連接 <strong>Claude、ChatGPT、Gemini</strong> 等 AI 助手，執行四步驟工作流：</p>
+                <p><strong>Describe（口語描述）→ Generate &amp; Execute（AI 寫碼進 Feature Studio）→ Test &amp; Iterate（讀回饋自動除錯）→ Deploy（發佈至團隊工具列）</strong></p>
+              </div>
+              <div class="panel">
+                <h3>為何「產程式碼」而非直接叫 AI 畫模型？三大鐵律</h3>
+                <ul class="clean-list">
+                  <li><strong>人類保持在迴圈內</strong>：工程師全程可檢視、驗證與修改 AI 產出的程式碼與幾何。</li>
+                  <li><strong>具決定性與工程意圖</strong>：透過程式碼精準參照面、邊、頂點，維持完整特徵樹與重建穩定度。</li>
+                  <li><strong>原生一等公民（First-Class Citizens）</strong>：成果直接成為 Onshape 原生特徵，全公司永久重用、效能與內建指令完全相同。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>來源翻譯：Onshape《FeatureScript MCP Server》與官方技術說明</span>
+            <span>05 / 12</span>
+          </div>
+        </section>
+
+        <!-- Slide 6: FeatureScript MCP (2/2) - Enterprise Use Cases -->
+        <section class="slide" data-notes="本頁保留官方六大應用實例圖（左上角就是滾子鍊輪齒盤生成器，與自行車傳動高度相關！），完整翻譯官方列舉的三大應用類別：系統生成器、專屬特徵與求解器、自動化標準幾何，讓主管具體看見 AI 如何幫公司打造專屬客製化 CAD 工具列。">
+          <div class="slide-header">
+            <div>
+              <h2>FeatureScript MCP（2 / 2）：三大企業級應用場景與官方實例</h2>
+              <p class="slide-lead">無須深厚程式背景，讓機械工程師也能用 AI 打造貼合公司製造規範的專屬 CAD 指令與求解器</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="split-media-rev">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="panel panel-accent">
+                  <h3>1. 建構系統生成器（System Generators）</h3>
+                  <p><strong>型錄零件自動化</strong>：依標準型錄自動產生單／雙排滾子鍊輪齒盤（含齒數、鍵槽、止付螺絲與製造公差）。<br/><strong>概念系統建模</strong>：將整套儲槽系統濃縮為單一特徵，依輸入自動建模並同步計算性能與報價檢查。</p>
+                </div>
+                <div class="panel panel-green">
+                  <h3>2. 開發專屬特徵與求解器（Features &amp; Solvers）</h3>
+                  <p><strong>特徵封裝（Featurization）</strong>：將多步驟活塞模型壓縮成乾淨單一參數特徵。<br/><strong>擴充開源特徵</strong>：複製官方 Routing Curve 程式碼，擴充自動產生直管／彎管彙整表。<br/><strong>新建曲面與求解器</strong>：開發凹凸頂點順接（Blend Corner）曲面，或直接在 Part Studio 內建靜態／模態樑分析求解器輸出應力與撓度表。</p>
+                </div>
+                <div class="panel panel-cyan">
+                  <h3>3. 自動化標準幾何（Component Geometry）</h3>
+                  <p>將企業專屬螺紋、安裝介面、數學陣列與智慧量測工具程式碼化，消除重複畫圖並確保全團隊規範一致。</p>
+                </div>
+              </div>
+              <div class="media-frame">
+                <img src="assets/onshape/mcp_feature_2.jpg" alt="FeatureScript MCP 六大應用實例包含鍊輪齒盤、曲面、儲槽、框架、散熱片與熱交換器" />
+                <div class="media-caption">原圖保留：Onshape FeatureScript MCP 實戰案例展示——包含鍊輪齒盤生成器、參數曲面、儲槽系統、結構框架、客製散熱片與熱交換器（來源：Onshape）</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>來源翻譯：Onshape《FeatureScript MCP Server》應用案例</span>
+            <span>06 / 12</span>
+          </div>
+        </section>
+
+        <!-- Slide 7: AI-Driven Simulation (1/2) - Onshape x SimScale -->
+        <section class="slide" data-notes="進入第三大支柱：Onshape 與 SimScale 合作的 AI 驅動雲端模擬專文《From Prompt to Proven》。保留原文 3D 模型與熱傳模擬閉環圖，翻譯設計與分析之間等待數週的痛點，以及兩大雲端平台無縫銜接的四項核心技術特點。">
+          <div class="slide-header">
+            <div>
+              <h2>AI 雲端模擬閉環（1 / 2）：Onshape × SimScale 打破驗證鴻溝</h2>
+              <p class="slide-lead">譯自 Onshape 專文《From Prompt to Proven》：消除等待 CAE 專家排程數週的瓶頸，在變更成本最低時即完成驗證</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="split-media">
+              <div class="media-frame">
+                <img src="assets/onshape/simscale_hero.png" alt="Onshape 3D 參數模型與 SimScale AI 雲端物理模擬閉環示意圖" />
+                <div class="media-caption">原圖保留：從提示詞建立 Onshape 參數化 3D 模型，直接進入 SimScale AI 代理執行多物理模擬與最佳化迴圈（來源：Onshape × SimScale）</div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="panel">
+                  <h3>傳統設計與分析脫節的代價</h3>
+                  <p>傳統流程受限於 CAE 專家排程、高昂分析軟體授權與 CAD 幾何前處理，驗證常需等待數週；期間設計仍持續推進，一旦發現問題時修模與變更成本已大幅飆升。</p>
+                </div>
+                <div class="panel panel-cyan">
+                  <h3>Onshape ＋ SimScale 四大雲端整合特點</h3>
+                  <ul class="clean-list">
+                    <li><strong>參數關聯性（Associativity）</strong>：Onshape 變更幾何後，SimScale 模擬設定自動延續，無須重頭設定。</li>
+                    <li><strong>單一代理跨雙工具</strong>：SimScale Engineering AI Agent 同時內嵌於 Onshape 側邊欄與 SimScale，對話紀錄即時鏡像同步。</li>
+                    <li><strong>綁定版本與分支</strong>：每筆分析精準關聯至 Onshape 已存檔 Version。</li>
+                    <li><strong>開放 API 自動化</strong>：雙平台皆開放 API，支援全自動 Headless 批次運算。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>來源翻譯：Onshape Blog《From Prompt to Proven》(Dan Kane, 2026)</span>
+            <span>07 / 12</span>
+          </div>
+        </section>
+
+        <!-- Slide 8: AI-Driven Simulation (2/2) - End-to-End Prompt-to-Proven Loop -->
+        <section class="slide" data-notes="本頁完整拆解《From Prompt to Proven》中的四階段 AI 實戰流程：從 FeatureScript MCP 暴露組態設計空間，到 SimScale AI Agent 自動建議物理場、劃分網格、先請人核准算力預算再分批最佳化，最後把勝利組態與 PDF 報告回寫進 Onshape 文件做完整版本追溯。">
+          <div class="slide-header">
+            <div>
+              <h2>AI 雲端模擬閉環（2 / 2）：從提示詞到驗證的端到端四步驟</h2>
+              <p class="slide-lead">支援 CFD、FEA、熱傳與電磁分析；AI 自動化前處理與批次最佳化，人類工程師掌握預算核准與最終決策</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="grid-4">
+              <div class="step-card">
+                <div class="step-meta">Step 1｜設計空間定義</div>
+                <div class="step-title">MCP 產出組態參數</div>
+                <p>透過 FeatureScript MCP 以自然語言建立原生參數特徵，將關鍵尺寸、數量與間隙暴露為 Configurations，成為後續最佳化設計空間。</p>
+              </div>
+              <div class="step-card is-cyan">
+                <div class="step-meta">Step 2｜AI 自動前處理</div>
+                <div class="step-title">物理場、網格與預算核准</div>
+                <p>在 Onshape 側邊欄對 SimScale AI Agent 下達目標與限制；AI 自動建議物理場、修復幾何、劃分網格與設定邊界，並在算力消費前<strong>請人核准預算</strong>。</p>
+              </div>
+              <div class="step-card is-green">
+                <div class="step-meta">Step 3｜批次迭代優化</div>
+                <div class="step-title">跨幾何與工況批次掃描</div>
+                <p>AI 分批執行模擬並依結果決定下一輪參數（可同時變動 CAD 幾何、自訂材料與工況）；工程師隨時可介入覆寫邊界條件或假設。</p>
+              </div>
+              <div class="step-card">
+                <div class="step-meta">Step 4｜結果回寫追溯</div>
+                <div class="step-title">PDF 報告綁定版本歷史</div>
+                <p>將最佳組態套回 Onshape 模型，匯入自動生成的 PDF 報告（含參數影響與假設）並建立 Version；接著開新 Branch 進行下輪多目標研究。</p>
+              </div>
+            </div>
+            <div class="panel panel-dark">
+              <h3>原文實測案例啟示（多目標熱傳優化）</h3>
+              <p>官方展示以參數化模型同時調整幾何高度與材料工況，AI 代理先執行首輪探索，再追加「溫度低於 100°C 下之最大高度」二次約束最佳化；整條設計配置 → 模擬批次 → 決策報告皆完整留存於 Onshape 與 SimScale 雙邊軌跡中。</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>來源翻譯：Onshape Blog《From Prompt to Proven》</span>
+            <span>08 / 12</span>
+          </div>
+        </section>
+
+        <!-- Slide 9: Bicycle R&D Practical Mapping -->
+        <section class="slide" data-notes="把前面三篇官方技術文件的內容，直接轉換為自行車研發工程師最關心的實戰落地場景：如何套用到車架多尺寸開發、專屬標準特徵工具化，以及車架結構／空力／電輔車散熱模擬。">
+          <div class="slide-header">
+            <div>
+              <h2>自行車研發實務對應：雲端 AI 路線如何轉化為研發戰力</h2>
+              <p class="slide-lead">將 Onshape 內建 PDM、FeatureScript MCP 與 SimScale AI 直接對接自行車設計、驗證與量產痛點</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 22%;">Onshape 技術模組</th>
+                  <th style="width: 40%;">自行車研發與製造具體應用場景</th>
+                  <th style="width: 38%;">預期研發與業務效益</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>內建雲端 PDM 與組態表</strong></td>
+                  <td>統一管理 XS 至 XL 多尺寸車架組態、E-Bike 電池倉與多塗裝配置；外部碳纖／鋁合金模具廠透過瀏覽器權限即時審圖批註。</td>
+                  <td>消除跨廠同步延遲與 VPN 卡頓，零檔案外寄降低 IP 外洩風險，終結 10%+ 重建遺失工時。</td>
+                </tr>
+                <tr>
+                  <td><strong>FeatureScript MCP<br/>(企業專屬 CAD 工具列)</strong></td>
+                  <td>以自然語言快速打造自行車專屬特徵：UDH 勾爪標準介面、五通規格、頭管內走線開孔、滾子鍊輪齒盤生成器、彎管清單表與車架剛性快速樑求解器。</td>
+                  <td>將資深工程師經驗程式碼化並全公司重用，大幅縮短年度改款（Model Year）重複建模工時。</td>
+                </tr>
+                <tr>
+                  <td><strong>SimScale Engineering<br/>AI Agent 雲端模擬</strong></td>
+                  <td>設計初期即在 Onshape 內啟動 AI 批次模擬：車架 ISO 4210 疲勞／剛性 FEA 前測、空力車架／前叉 CFD 風阻優化、E-Bike 電池與馬達散熱熱傳分析。</td>
+                  <td>將「設計到驗證」迴圈由數週壓縮至數小時，在開昂貴碳纖／液壓成型模具前提前收斂最佳幾何。</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="panel panel-accent">
+              <h3>實務導入提醒（對應底層切換評估）</h3>
+              <p>導入前仍須以實際高階空力碳纖車架之 Class-A 自由曲面與複雜補土／分模面進行 PoC 實測，確認曲面品質滿足品牌標準，並規劃新舊車款並行過渡機制。</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Onshape 雲端原生研發技術路線報告</span>
+            <span>09 / 12</span>
+          </div>
+        </section>
+
+        <!-- Slide 10: Enterprise Governance, Security & Integration -->
+        <section class="slide" data-notes="高階主管與 IT 評估雲端與 AI 路線時，最關心資安、既有的 ERP/PLM 串接與 AI 幻覺控管。這一頁一次回答這三個治理問題，展現我們不只看新技術，也兼顧企業內控。">
+          <div class="slide-header">
+            <div>
+              <h2>企業治理架構：雲端資安、AI 控管與既有系統銜接</h2>
+              <p class="slide-lead">在擁抱雲端原生與 AI 代理加速研發的同時，維持嚴格的智財保護、工程決定性與 ERP／PLM 數位主線</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="panel panel-accent">
+                <h3>雲端資安與智財保護</h3>
+                <ul class="clean-list">
+                  <li>資料集中於雲端加密資料庫，本機不留離散 CAD 實體檔，降低人員異動或筆電遺失外洩風險。</li>
+                  <li>細緻角色權限控管（檢視、批註、匯出、發行），所有存取與動作留存完整稽核軌跡。</li>
+                  <li>支援企業級合規架構（含 Onshape Government / 嚴格存取治理標準）。</li>
+                </ul>
+              </div>
+              <div class="panel panel-green">
+                <h3>AI 工程治理三大防線</h3>
+                <ul class="clean-list">
+                  <li><strong>程式碼透明可審計</strong>：MCP 產出為標準 FeatureScript 原始碼，非黑箱網格，隨時可人工檢核。</li>
+                  <li><strong>人類最終核准制</strong>：AI 輔助建構特徵與模擬設定，正式發行（Release）仍須主管電子簽核。</li>
+                  <li><strong>算力成本可控</strong>：SimScale AI Agent 於執行雲端運算前主動請求算力預算核准。</li>
+                </ul>
+              </div>
+              <div class="panel panel-cyan">
+                <h3>PLM / ERP 生態銜接</h3>
+                <ul class="clean-list">
+                  <li><strong>雲端 PLM 直連</strong>：原廠支援 Arena PLM Connection 與 Windchill PLM Connection（Beta）。</li>
+                  <li><strong>開放 REST API</strong>：可將 Onshape 結構化 BOM 與發行版本自動同步至既有 ERP 系統。</li>
+                  <li><strong>MBD（Model-Based Definition）</strong>：2026 新版支援 STEP AP242 與 3D GD&amp;T 標註，銜接下游檢測。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Onshape 雲端原生研發技術路線報告</span>
+            <span>10 / 12</span>
+          </div>
+        </section>
+
+        <!-- Slide 11: 6-Month Phased Cloud & AI Roadmap -->
+        <section class="slide" data-notes="提出務實的六個月三階段導入路線：先利用官方 Discovery Program 零成本試點雲端 CAD+PDM 與 SimScale；站穩腳步後再導入 FeatureScript MCP 將公司標準特徵工具化；最後串接 SimScale AI 最佳化與 ERP/PLM 閉環。">
+          <div class="slide-header">
+            <div>
+              <h2>分階段落地藍圖：6 個月雲端與 AI 研發演進路線</h2>
+              <p class="slide-lead">善用官方試用資源低風險驗證，循序推進「雲端 PDM 底座 → MCP 建模自動化 → AI 模擬閉環」</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="step-card is-green">
+                <div class="step-meta">Stage 1｜第 1 至 2 個月</div>
+                <div class="step-title">雲端 CAD＋內建 PDM 試點</div>
+                <p>申請 Onshape Discovery Program（官方提供合格專業人員最高 6 個月免費試用）建立種子小組；選定 1 款新車架或周邊模組，驗證組態表、分支合併、Release 審批與外部模具廠瀏覽器協作。</p>
+              </div>
+              <div class="step-card">
+                <div class="step-meta">Stage 2｜第 3 至 4 個月</div>
+                <div class="step-title">FeatureScript MCP 工具化</div>
+                <p>串接 FeatureScript MCP Server 與企業 AI 助手（Claude／Gemini／ChatGPT），挑選 3 至 5 項高重複自行車特徵（如勾爪介面、五通、走線孔、齒盤）建立公司專屬標準工具列並納管版控。</p>
+              </div>
+              <div class="step-card is-cyan">
+                <div class="step-meta">Stage 3｜第 5 至 6 個月</div>
+                <div class="step-title">SimScale AI 閉環與 ERP 串接</div>
+                <p>啟用 SimScale 整合（新用戶透過 Discovery 方案可享 3 個月專業版），針對車架剛性／空力／E-Bike 散熱建立 AI 批次前測模板；同步規劃 ERP BOM 介面與擴展至全團隊之轉訓計畫。</p>
+              </div>
+            </div>
+            <div class="panel panel-dark">
+              <h3>與現有 NX 環境的平順共存原則</h3>
+              <p>不強求一次性切換所有舊車款；建議採「全新獨立專案優先跑完整 Onshape 雲端 AI 路線、既有量產舊車款按需匯入 .prt 參考」之雙軌過渡策略，將研發風險降至最低。</p>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Onshape 雲端原生研發技術路線報告</span>
+            <span>11 / 12</span>
+          </div>
+        </section>
+
+        <!-- Slide 12: PoC Checklist & Official References -->
+        <section class="slide" data-notes="最後一頁收斂為可立即執行的 3 週技術驗證清單，並完整附上三篇 Onshape 官方原始參考連結，方便管理層與技術團隊隨時查閱原文。">
+          <div class="slide-header">
+            <div>
+              <h2>3 週雲端技術路線 PoC 驗證清單與官方參考來源</h2>
+              <p class="slide-lead">以三項具體實測任務驗證雲端 PDM、FeatureScript MCP 與 SimScale AI 的真實工程價值</p>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="panel panel-green">
+                <h3>實測任務 1｜內建 PDM</h3>
+                <p>以 1 組多尺寸車架組立執行多人同時編輯、Branching &amp; Merging 幾何比較、Release 發行審批與外部模具廠免傳檔權限檢視，並測試碳纖高階曲面精度。</p>
+              </div>
+              <div class="panel panel-accent">
+                <h3>實測任務 2｜FeatureScript MCP</h3>
+                <p>連結 AI 助手透過 MCP Server，以自然語言從零生成 1 個自行車專屬參數特徵（如標準勾爪或鍊輪齒盤），驗證生成速度、重建穩定度與團隊重用性。</p>
+              </div>
+              <div class="panel panel-cyan">
+                <h3>實測任務 3｜SimScale AI 模擬</h3>
+                <p>於 Onshape 側邊欄啟動 SimScale AI Agent，針對單一車架節點或 E-Bike 電池外殼執行參數化批次最佳化模擬，驗證報告自動回寫與版本追溯。</p>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>官方原始參考資料（本報告翻譯與圖片來源）</h3>
+              <ul class="clean-list">
+                <li><strong>What is PDM? (Onshape Blog, 2025/04)</strong>：https://www.onshape.com/en/blog/what-is-pdm</li>
+                <li><strong>From Prompt to Proven: AI-Driven Design and Simulation with Onshape &amp; SimScale (2026/11)</strong>：https://www.onshape.com/en/blog/ai-driven-design-simulation-cloud-native-cad-simscale</li>
+                <li><strong>Onshape FeatureScript MCP Server | AI Text-to-Code-to-CAD</strong>：https://www.onshape.com/en/features/featurescript-mcp</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>Onshape 雲端原生研發技術路線報告｜Q &amp; A</span>
+            <span>12 / 12</span>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Speaker Notes Panel -->
+      <aside class="notes-panel" id="notesPanel" aria-live="polite">
+        <div class="notes-label">講者口白重點</div>
+        <div id="notesText"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="nav-buttons">
+      <button type="button" class="nav-btn" id="btnPrev">上一頁</button>
+      <button type="button" class="nav-btn" id="btnNext">下一頁</button>
+    </div>
+    <div class="progress-track" id="progressTrack" title="點擊跳轉投影片">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="shortcut-hint">鍵盤操作：方向鍵換頁 / 空白鍵下一頁 / F 全螢幕</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const slideCounter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      const progressTrack = document.getElementById('progressTrack');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnSlideMode = document.getElementById('btnSlideMode');
+      const btnOverviewMode = document.getElementById('btnOverviewMode');
+      const btnNotesToggle = document.getElementById('btnNotesToggle');
+      const notesPanel = document.getElementById('notesPanel');
+      const notesText = document.getElementById('notesText');
+      const btnExportPdf = document.getElementById('btnExportPdf');
+      const btnExportPptx = document.getElementById('btnExportPptx');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toastEl.classList.remove('show'), 3400);
+      }
+
+      function updateView() {
+        slides.forEach((el, idx) => el.classList.toggle('active', idx === currentIndex));
+        slideCounter.textContent = `第 ${currentIndex + 1} 頁 / 共 ${totalSlides} 頁`;
+        progressFill.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = currentIndex === totalSlides - 1;
+        notesText.textContent = slides[currentIndex].dataset.notes || '';
+      }
+
+      function goTo(index) {
+        currentIndex = Math.max(0, Math.min(totalSlides - 1, index));
+        updateView();
+      }
+
+      btnPrev.addEventListener('click', () => goTo(currentIndex - 1));
+      btnNext.addEventListener('click', () => goTo(currentIndex + 1));
+
+      progressTrack.addEventListener('click', (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.min(totalSlides - 1, Math.floor(ratio * totalSlides)));
+      });
+
+      btnSlideMode.addEventListener('click', () => {
+        document.body.classList.remove('overview-mode');
+        btnSlideMode.classList.add('active');
+        btnSlideMode.setAttribute('aria-selected', 'true');
+        btnOverviewMode.classList.remove('active');
+        btnOverviewMode.setAttribute('aria-selected', 'false');
+      });
+
+      btnOverviewMode.addEventListener('click', () => {
+        document.body.classList.add('overview-mode');
+        btnOverviewMode.classList.add('active');
+        btnOverviewMode.setAttribute('aria-selected', 'true');
+        btnSlideMode.classList.remove('active');
+        btnSlideMode.setAttribute('aria-selected', 'false');
+      });
+
+      slides.forEach((el, idx) => {
+        el.addEventListener('click', () => {
+          if (document.body.classList.contains('overview-mode')) {
+            goTo(idx);
+            btnSlideMode.click();
+          }
+        });
+      });
+
+      btnNotesToggle.addEventListener('click', () => {
+        const isVisible = notesPanel.classList.toggle('visible');
+        btnNotesToggle.classList.toggle('active', isVisible);
+        btnNotesToggle.setAttribute('aria-pressed', String(isVisible));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault(); goTo(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault(); goTo(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          goTo(0);
+        } else if (e.key === 'End') {
+          goTo(totalSlides - 1);
+        } else if (e.key.toLowerCase() === 'f') {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        }
+      });
+
+      btnExportPdf.addEventListener('click', () => {
+        const wasOverview = document.body.classList.contains('overview-mode');
+        if (wasOverview) document.body.classList.remove('overview-mode');
+        showToast('正在開啟 16:9 橫向 PDF 列印預覽，請選擇「另存為 PDF」並勾選背景圖形');
+        setTimeout(() => {
+          window.print();
+          if (wasOverview) document.body.classList.add('overview-mode');
+        }, 250);
+      });
+
+      async function imgToDataUrl(src) {
+        try {
+          const res = await fetch(src);
+          const blob = await res.blob();
+          return await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      btnExportPptx.addEventListener('click', async () => {
+        if (typeof window.PptxGenJS === 'undefined') {
+          showToast('PPTX 匯出元件尚未載入完成，請確認網路連線後重試');
+          return;
+        }
+        try {
+          showToast('正在打包圖片並產生 12 頁 Onshape 雲端技術路線 PPTX...');
+          const pptx = new window.PptxGenJS();
+          pptx.layout = 'LAYOUT_WIDE';
+          pptx.author = 'PDMLAB';
+          pptx.title = 'Onshape 雲端原生研發技術路線報告';
+
+          const DARK = '004A87';
+          const ACCENT = '0070C0';
+          const GREEN = '00B050';
+          const CYAN = '00B0F0';
+          const LIGHT_BG = 'F1F5F9';
+          const ACCENT_BG = 'EFF6FF';
+          const GREEN_BG = 'F0FDF4';
+          const CYAN_BG = 'ECFEFF';
+          const TEXT = '0F172A';
+          const MUTED = '475569';
+          const WHITE = 'FFFFFF';
+          const FONT = 'Microsoft JhengHei';
+
+          const [imgPdm, imgMcpHero, imgMcpCases, imgSim] = await Promise.all([
+            imgToDataUrl('assets/onshape/pdm_hero.jpg'),
+            imgToDataUrl('assets/onshape/mcp_hero.jpg'),
+            imgToDataUrl('assets/onshape/mcp_feature_2.jpg'),
+            imgToDataUrl('assets/onshape/simscale_hero.png')
+          ]);
+
+          function addHeader(s, title, lead) {
+            s.background = { color: WHITE };
+            s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.333, h: 0.1, fill: { color: ACCENT } });
+            s.addText(title, { x: 0.6, y: 0.34, w: 12.1, h: 0.5, fontFace: FONT, fontSize: 20.5, bold: true, color: ACCENT });
+            s.addText(lead, { x: 0.6, y: 0.86, w: 12.1, h: 0.38, fontFace: FONT, fontSize: 11.2, color: MUTED });
+            s.addShape(pptx.ShapeType.line, { x: 0.6, y: 1.3, w: 12.1, h: 0, line: { color: 'CBD5E1', width: 1.5 } });
+          }
+
+          function addFooter(s, num, leftText = 'Onshape 雲端原生研發技術路線報告') {
+            s.addText(leftText, { x: 0.6, y: 7.06, w: 9.5, h: 0.28, fontFace: FONT, fontSize: 9.5, color: MUTED });
+            s.addText(`${String(num).padStart(2, '0')} / ${totalSlides}`, { x: 11.2, y: 7.06, w: 1.5, h: 0.28, align: 'right', fontFace: FONT, fontSize: 9.5, color: MUTED });
+          }
+
+          // Slide 1: Cover
+          {
+            const s = pptx.addSlide();
+            s.background = { color: WHITE };
+            s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.333, h: 0.12, fill: { color: ACCENT } });
+            s.addShape(pptx.ShapeType.rect, { x: 0.7, y: 1.25, w: 1.2, h: 0.08, fill: { color: ACCENT } });
+            s.addText('Onshape 雲端原生研發技術路線報告', { x: 0.7, y: 1.55, w: 11.8, h: 1.1, fontFace: FONT, fontSize: 36, bold: true, color: ACCENT });
+            s.addText('雲端原生內建 PDM x FeatureScript MCP 參數化 AI 建模 x SimScale AI 雲端模擬閉環', { x: 0.7, y: 2.8, w: 11.5, h: 0.8, fontFace: FONT, fontSize: 17.5, bold: true, color: '000000' });
+            s.addText('研發工程部｜雲端技術評估專題\nDec. 7, 2026', { x: 0.7, y: 3.9, w: 8, h: 0.9, fontFace: FONT, fontSize: 13.5, color: '000000' });
+            s.addShape(pptx.ShapeType.line, { x: 0.7, y: 6.1, w: 11.9, h: 0, line: { color: 'CBD5E1', width: 1 } });
+            s.addText('官方資料來源：Onshape Blog (What is PDM / SimScale AI) 與 FeatureScript MCP 官方技術頁', { x: 0.7, y: 6.25, w: 11.9, h: 0.4, fontFace: FONT, fontSize: 11, color: MUTED });
+            s.addNotes(slides[0].dataset.notes);
+          }
+
+          // Slide 2: 3 Pillars
+          {
+            const s = pptx.addSlide();
+            addHeader(s, 'Onshape 雲端原生技術路線總覽：三大核心技術支柱', '以雲端資料庫為單一底座，由下而上串聯內建 PDM、AI 程式碼建模（MCP）與 AI 雲端多物理模擬');
+            const pillars = [
+              { meta: '支柱 1｜雲端底座（Built-in PDM）', t: '無檔案雲端資料庫與分支合併', d: '徹底淘汰傳統 Vault、VPN 與檔案鎖定。每一步操作即時自動寫入雲端資料庫，支援分支與合併（Branching & Merging），全球研發與協力廠即時共享單一真實資料源。', bg: GREEN_BG, bd: GREEN, mc: GREEN },
+              { meta: '支柱 2｜AI 建模（FeatureScript MCP）', t: 'Text-to-Code-to-CAD 自動化', d: '透過開放標準 Model Context Protocol（MCP），連結 Claude、ChatGPT、Gemini 等 AI 助手撰寫、測試與發佈 Onshape 原生 FeatureScript，將自然語言轉化為可編輯的參數化特徵工具。', bg: ACCENT_BG, bd: ACCENT, mc: ACCENT },
+              { meta: '支柱 3｜AI 模擬（Onshape × SimScale）', t: '從提示詞到驗證的雲端閉環', d: '在 Onshape 內嵌 SimScale Engineering AI Agent，自動完成 FEA／CFD／熱傳網格與邊界設定、批次最佳化掃描，並將 PDF 分析報告與最佳組態回寫至 Onshape 版本歷史。', bg: CYAN_BG, bd: CYAN, mc: '0284C7' }
+            ];
+            pillars.forEach((p, i) => {
+              const x = 0.6 + i * 4.15;
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.6, w: 3.85, h: 3.35, fill: { color: p.bg }, line: { color: p.bd, width: 1.2 } });
+              s.addText(p.meta, { x: x + 0.2, y: 1.78, w: 3.45, h: 0.35, fontFace: FONT, fontSize: 10.5, bold: true, color: p.mc });
+              s.addText(p.t, { x: x + 0.2, y: 2.18, w: 3.45, h: 0.45, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
+              s.addText(p.d, { x: x + 0.2, y: 2.7, w: 3.45, h: 2.05, fontFace: FONT, fontSize: 11, color: MUTED });
+            });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.25, w: 12.15, h: 1.4, fill: { color: DARK } });
+            s.addText('為何「雲端原生」是導入工程 AI 的先決條件？', { x: 0.85, y: 5.42, w: 11.6, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: WHITE });
+            s.addText('傳統桌面 CAD 受限於本機檔案鎖定、異地同步延遲與離散 CAE 檔案轉檔，AI 難以介入；Onshape 將幾何、參數組態、版本歷史與開放 API 統一置於雲端資料庫，使 AI 代理能直接讀取、建構並驗證工程意圖。', { x: 0.85, y: 5.8, w: 11.6, h: 0.72, fontFace: FONT, fontSize: 11.2, color: 'E0F2FE' });
+            addFooter(s, 2);
+            s.addNotes(slides[1].dataset.notes);
+          }
+
+          // Slide 3: What is PDM (1/2) + pdm_hero.jpg
+          {
+            const s = pptx.addSlide();
+            addHeader(s, '雲端 PDM 解析（1 / 2）：傳統檔案型 PDM 的架構與五大瓶頸', '譯自 Onshape 官方專文《What is PDM?》：傳統 CAD 檔案分散特性迫使企業層層疊加外部管控工具');
+            if (imgPdm) s.addImage({ data: imgPdm, x: 0.6, y: 1.65, w: 6.1, h: 3.52 });
+            s.addText('原圖保留：傳統檔案型 CAD 透過中央檔案庫（Vault）串行簽入簽出，並靠 Email／USB 外發（來源：Onshape Blog）', { x: 0.6, y: 5.25, w: 6.1, h: 0.6, fontFace: FONT, fontSize: 9.5, color: MUTED });
+            s.addShape(pptx.ShapeType.rect, { x: 6.95, y: 1.65, w: 5.75, h: 2.55, fill: { color: LIGHT_BG } });
+            s.addText('傳統進階 PDM 的三大跨國部署痛點', { x: 7.15, y: 1.8, w: 5.35, h: 0.35, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+            s.addText('• 多地伺服器複製延遲：夜間同步導致跨廠用到過期版本而返工。\n• 仰賴 VPN 外部存取：協力廠與遠端團隊開啟與簽入大檔極慢。\n• 浮動授權池管理複雜：跨時區共用授權需專人監控合規與排錯。', { x: 7.15, y: 2.2, w: 5.35, h: 1.85, fontFace: FONT, fontSize: 11, color: MUTED });
+            s.addShape(pptx.ShapeType.rect, { x: 6.95, y: 4.4, w: 5.75, h: 2.2, fill: { color: ACCENT_BG }, line: { color: ACCENT, width: 1 } });
+            s.addText('檔案型版控的致命盲點（只記快照，非連續歷史）', { x: 7.15, y: 4.55, w: 5.35, h: 0.35, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+            s.addText('傳統 PDM 僅在手動 Check-in 當下保存快照。調查顯示 CAD 使用者平均花費超過 10% 工時重建因當機、網路中斷或誤覆寫遺失的工作，且鎖檔常迫使工程師私存本機副本繞過系統。', { x: 7.15, y: 4.95, w: 5.35, h: 1.5, fontFace: FONT, fontSize: 11, color: MUTED });
+            addFooter(s, 3, '來源翻譯：Onshape Blog《What is PDM?》(Darren Henry)');
+            s.addNotes(slides[2].dataset.notes);
+          }
+
+          // Slide 4: What is PDM (2/2)
+          {
+            const s = pptx.addSlide();
+            addHeader(s, '雲端 PDM 解析（2 / 2）：Onshape 內建 PDM 七大核心突破', '將 PDM 直接建構於雲端資料庫底層，資料管理從「阻礙設計的額外關卡」轉化為「無形敏捷優勢」');
+            const rows = [
+              [
+                { text: '雲端原生 PDM 核心特性', options: { bold: true, fill: DARK, color: WHITE } },
+                { text: '傳統檔案型 PDM 限制', options: { bold: true, fill: DARK, color: WHITE } },
+                { text: 'Onshape 雲端原生內建 PDM 突破', options: { bold: true, fill: GREEN, color: WHITE } }
+              ],
+              ['1. 記錄粒度（No More Files）', '僅在手動存檔與 Check-in 時留存快照，當機即遺失中間進度。', '無檔案概念，每一筆建模與編輯動作即時自動寫入資料庫，無限還原。'],
+              ['2. 資料集中與單一來源', '需建置 Vault、異地複製伺服器與 VPN，易出現版本同步時間差。', '預設集中於雲端資料庫，資料僅存一份永不重複，全球零延遲存取。'],
+              ['3. 敏捷分支與合併', '簽入／簽出造成串行等待，難以同時探索多種車架結構方案。', '內建 Branching & Merging，可平行開分支測試並將最佳方案合併回主線。'],
+              ['4. IT 維運與備份成本', '需昂貴伺服器、專職管理員、手動備份與軟體安裝升級。', '零伺服器、免安裝、雲端自動備份，將 IT 精力與預算釋放回研發。'],
+              ['5. 防覆寫與延伸團隊可視', '本機副本易誤覆寫；製造與供應商須等靜態匯出檔才能看圖。', '徹底杜絕覆寫；製造、採購、模具廠與管理層即時依權限檢視最新進度。']
+            ];
+            s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [2.7, 4.7, 4.7], fontFace: FONT, fontSize: 10.5, color: TEXT, border: { type: 'solid', color: 'CBD5E1', pt: 0.75 }, margin: [5, 7, 5, 7], valign: 'middle' });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.65, w: 12.1, h: 1.1, fill: { color: GREEN_BG }, line: { color: GREEN, width: 1 } });
+            s.addText('無懼創新（Fearless Innovation）', { x: 0.85, y: 5.78, w: 11.6, h: 0.32, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+            s.addText('每一秒設計歷程皆完整版控且可隨時一鍵回溯，工程師能大膽嘗試結構輕量化與新幾何構型，不必擔心造成不可逆的檔案毀損。', { x: 0.85, y: 6.12, w: 11.6, h: 0.5, fontFace: FONT, fontSize: 11, color: MUTED });
+            addFooter(s, 4, '來源翻譯：Onshape Blog《What is PDM?》');
+            s.addNotes(slides[3].dataset.notes);
+          }
+
+          // Slide 5: FeatureScript MCP (1/2) + mcp_hero.jpg
+          {
+            const s = pptx.addSlide();
+            addHeader(s, 'FeatureScript MCP（1 / 2）：Text-to-Code-to-CAD 架構與原則', '譯自 Onshape 官方頁《FeatureScript MCP Server》：自然語言描述 → AI 寫碼除錯 → Onshape 原生參數化特徵');
+            if (imgMcpHero) s.addImage({ data: imgMcpHero, x: 0.6, y: 1.52, w: 12.1, h: 2.35 });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 4.1, w: 5.9, h: 2.65, fill: { color: ACCENT_BG }, line: { color: ACCENT, width: 1 } });
+            s.addText('什麼是 FeatureScript MCP？', { x: 0.82, y: 4.25, w: 5.45, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: TEXT });
+            s.addText('MCP（Model Context Protocol）是讓 AI 與外部系統互動的開放標準。可自由連接 Claude、ChatGPT、Gemini 等 AI 助手執行四步驟：\n\nDescribe（口語描述）→ Generate & Execute（寫碼進 Feature Studio）→ Test & Iterate（讀回饋自動除錯）→ Deploy（發佈至團隊工具列）。', { x: 0.82, y: 4.65, w: 5.45, h: 1.95, fontFace: FONT, fontSize: 11, color: MUTED });
+            s.addShape(pptx.ShapeType.rect, { x: 6.8, y: 4.1, w: 5.9, h: 2.65, fill: { color: LIGHT_BG } });
+            s.addText('為何「產程式碼」而非直接叫 AI 畫模型？三大鐵律', { x: 7.02, y: 4.25, w: 5.45, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: TEXT });
+            s.addText('• 人類保持在迴圈內：工程師全程可檢視、驗證與修改程式碼與幾何。\n• 具決定性與工程意圖：透過程式碼精準參照面、邊、頂點，維持完整特徵樹。\n• 原生一等公民：成果直接成為 Onshape 原生特徵，全公司永久重用且效能一致。', { x: 7.02, y: 4.65, w: 5.45, h: 1.95, fontFace: FONT, fontSize: 11, color: MUTED });
+            addFooter(s, 5, '來源翻譯：Onshape《FeatureScript MCP Server》與官方技術說明');
+            s.addNotes(slides[4].dataset.notes);
+          }
+
+          // Slide 6: FeatureScript MCP (2/2) + mcp_feature_2.jpg
+          {
+            const s = pptx.addSlide();
+            addHeader(s, 'FeatureScript MCP（2 / 2）：三大企業級應用場景與官方實例', '無須深厚程式背景，讓機械工程師也能用 AI 打造貼合公司製造規範的專屬 CAD 指令與求解器');
+            const boxes = [
+              { t: '1. 建構系統生成器（System Generators）', d: '自動產生標準型錄零件（如單／雙排滾子鍊輪齒盤、齒數、鍵槽與公差），或將整套概念系統濃縮為單一特徵並內建性能與報價檢核。', bg: ACCENT_BG, bd: ACCENT },
+              { t: '2. 開發專屬特徵與求解器（Features & Solvers）', d: '將多步驟模型封裝為單一特徵；擴充開源 Routing Curve 自動產出彎管表；新建頂點順接曲面（Blend Corner）；於 Part Studio 內建靜態／模態樑分析求解器。', bg: GREEN_BG, bd: GREEN },
+              { t: '3. 自動化標準幾何（Component Geometry）', d: '將企業專屬螺紋、安裝介面、數學陣列與智慧量測工具程式碼化，消除重複畫圖並確保全團隊規範一致。', bg: CYAN_BG, bd: CYAN }
+            ];
+            boxes.forEach((b, i) => {
+              const y = 1.55 + i * 1.78;
+              s.addShape(pptx.ShapeType.rect, { x: 0.6, y, w: 5.9, h: 1.62, fill: { color: b.bg }, line: { color: b.bd, width: 1 } });
+              s.addText(b.t, { x: 0.8, y: y + 0.14, w: 5.5, h: 0.34, fontFace: FONT, fontSize: 12.2, bold: true, color: TEXT });
+              s.addText(b.d, { x: 0.8, y: y + 0.5, w: 5.5, h: 1.0, fontFace: FONT, fontSize: 10.5, color: MUTED });
+            });
+            if (imgMcpCases) s.addImage({ data: imgMcpCases, x: 6.75, y: 1.6, w: 5.95, h: 3.3 });
+            s.addText('原圖保留：Onshape FeatureScript MCP 實戰案例展示——包含鍊輪齒盤生成器、參數曲面、儲槽系統、結構框架、客製散熱片與熱交換器（來源：Onshape）', { x: 6.75, y: 5.05, w: 5.95, h: 0.8, fontFace: FONT, fontSize: 9.8, color: MUTED });
+            addFooter(s, 6, '來源翻譯：Onshape《FeatureScript MCP Server》應用案例');
+            s.addNotes(slides[5].dataset.notes);
+          }
+
+          // Slide 7: SimScale AI (1/2) + simscale_hero.png
+          {
+            const s = pptx.addSlide();
+            addHeader(s, 'AI 雲端模擬閉環（1 / 2）：Onshape × SimScale 打破驗證鴻溝', '譯自 Onshape 專文《From Prompt to Proven》：消除等待 CAE 專家排程數週的瓶頸，在變更成本最低時即完成驗證');
+            if (imgSim) s.addImage({ data: imgSim, x: 0.6, y: 1.65, w: 6.0, h: 3.38 });
+            s.addText('原圖保留：從提示詞建立 Onshape 參數化 3D 模型，直接進入 SimScale AI 代理執行多物理模擬與最佳化迴圈（來源：Onshape × SimScale）', { x: 0.6, y: 5.15, w: 6.0, h: 0.7, fontFace: FONT, fontSize: 9.5, color: MUTED });
+            s.addShape(pptx.ShapeType.rect, { x: 6.85, y: 1.65, w: 5.85, h: 1.75, fill: { color: LIGHT_BG } });
+            s.addText('傳統設計與分析脫節的代價', { x: 7.05, y: 1.8, w: 5.45, h: 0.34, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+            s.addText('傳統流程受限於 CAE 專家排程、授權與幾何前處理，驗證常需等待數週；期間設計仍持續推進，發現問題時修模成本已飆升。', { x: 7.05, y: 2.18, w: 5.45, h: 1.1, fontFace: FONT, fontSize: 11, color: MUTED });
+            s.addShape(pptx.ShapeType.rect, { x: 6.85, y: 3.6, w: 5.85, h: 3.1, fill: { color: CYAN_BG }, line: { color: CYAN, width: 1 } });
+            s.addText('Onshape ＋ SimScale 四大雲端整合特點', { x: 7.05, y: 3.76, w: 5.45, h: 0.34, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+            s.addText('• 參數關聯性（Associativity）：幾何修改後，模擬設定自動延續。\n• 單一代理跨雙工具：SimScale AI Agent 內嵌於 Onshape 側邊欄並與 SimScale 即時同步對話。\n• 綁定版本與分支：每筆分析精準關聯至 Onshape 已存檔 Version。\n• 開放 API 自動化：雙平台皆開放 API，支援全自動 Headless 運算。', { x: 7.05, y: 4.18, w: 5.45, h: 2.4, fontFace: FONT, fontSize: 11, color: MUTED });
+            addFooter(s, 7, '來源翻譯：Onshape Blog《From Prompt to Proven》(Dan Kane, 2026)');
+            s.addNotes(slides[6].dataset.notes);
+          }
+
+          // Slide 8: SimScale AI (2/2)
+          {
+            const s = pptx.addSlide();
+            addHeader(s, 'AI 雲端模擬閉環（2 / 2）：從提示詞到驗證的端到端四步驟', '支援 CFD、FEA、熱傳與電磁分析；AI 自動化前處理與批次最佳化，人類工程師掌握預算核准與最終決策');
+            const steps = [
+              { m: 'Step 1｜設計空間定義', t: 'MCP 產出組態參數', d: '透過 FeatureScript MCP 建立原生參數特徵，將關鍵尺寸、數量與間隙暴露為 Configurations，成為最佳化設計空間。', bg: ACCENT_BG, bd: ACCENT, mc: ACCENT },
+              { m: 'Step 2｜AI 自動前處理', t: '物理場、網格與預算核准', d: '對 SimScale AI Agent 下達目標與限制；AI 自動建議物理場、修復幾何、劃分網格與設定邊界，算力消費前請人核准預算。', bg: CYAN_BG, bd: CYAN, mc: '0284C7' },
+              { m: 'Step 3｜批次迭代優化', t: '跨幾何與工況批次掃描', d: 'AI 分批執行模擬並依結果決定下一輪參數（可同時變動 CAD 幾何與材料／工況）；工程師隨時可介入覆寫條件。', bg: GREEN_BG, bd: GREEN, mc: GREEN },
+              { m: 'Step 4｜結果回寫追溯', t: 'PDF 報告綁定版本歷史', d: '將最佳組態套回模型，匯入自動生成的 PDF 報告並建立 Version；接著開新 Branch 進行下輪多目標研究。', bg: LIGHT_BG, bd: '94A3B8', mc: ACCENT }
+            ];
+            steps.forEach((st, i) => {
+              const x = 0.6 + i * 3.08;
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.6, w: 2.86, h: 3.35, fill: { color: st.bg }, line: { color: st.bd, width: 1 } });
+              s.addText(st.m, { x: x + 0.16, y: 1.75, w: 2.54, h: 0.32, fontFace: FONT, fontSize: 10, bold: true, color: st.mc });
+              s.addText(st.t, { x: x + 0.16, y: 2.12, w: 2.54, h: 0.42, fontFace: FONT, fontSize: 12.2, bold: true, color: TEXT });
+              s.addText(st.d, { x: x + 0.16, y: 2.6, w: 2.54, h: 2.2, fontFace: FONT, fontSize: 10.4, color: MUTED });
+            });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.25, w: 12.1, h: 1.4, fill: { color: DARK } });
+            s.addText('原文實測案例啟示（多目標熱傳優化）', { x: 0.85, y: 5.42, w: 11.6, h: 0.34, fontFace: FONT, fontSize: 13, bold: true, color: WHITE });
+            s.addText('官方展示以參數化模型同時調整幾何與工況，AI 先執行首輪探索，再追加溫度約束二次最佳化；整條「設計配置 → 模擬批次 → 決策報告」皆完整留存於 Onshape 與 SimScale 雙邊軌跡中。', { x: 0.85, y: 5.8, w: 11.6, h: 0.72, fontFace: FONT, fontSize: 11.2, color: 'E0F2FE' });
+            addFooter(s, 8, '來源翻譯：Onshape Blog《From Prompt to Proven》');
+            s.addNotes(slides[7].dataset.notes);
+          }
+
+          // Slide 9: Bicycle R&D Mapping
+          {
+            const s = pptx.addSlide();
+            addHeader(s, '自行車研發實務對應：雲端 AI 路線如何轉化為研發戰力', '將 Onshape 內建 PDM、FeatureScript MCP 與 SimScale AI 直接對接自行車設計、驗證與量產痛點');
+            const rows = [
+              [
+                { text: 'Onshape 技術模組', options: { bold: true, fill: DARK, color: WHITE } },
+                { text: '自行車研發與製造具體應用場景', options: { bold: true, fill: DARK, color: WHITE } },
+                { text: '預期研發與業務效益', options: { bold: true, fill: ACCENT, color: WHITE } }
+              ],
+              ['內建雲端 PDM 與組態表', '統一管理 XS 至 XL 多尺寸車架組態、E-Bike 電池倉與多塗裝配置；外部碳纖／鋁合金模具廠透過瀏覽器權限即時審圖。', '消除跨廠同步延遲與 VPN 卡頓，零檔案外寄降低 IP 外洩風險，終結 10%+ 重建遺失工時。'],
+              ['FeatureScript MCP\n(企業專屬 CAD 工具列)', '以自然語言快速打造自行車專屬特徵：UDH 勾爪介面、五通規格、頭管內走線孔、鍊輪齒盤生成器、彎管清單表與車架剛性快速樑求解器。', '將資深工程師經驗程式碼化並全公司重用，大幅縮短年度改款（Model Year）重複建模工時。'],
+              ['SimScale Engineering\nAI Agent 雲端模擬', '設計初期即在 Onshape 內啟動 AI 批次模擬：車架 ISO 4210 疲勞／剛性 FEA 前測、空力車架／前叉 CFD 風阻優化、E-Bike 電池散熱分析。', '將設計到驗證迴圈由數週壓縮至數小時，在開昂貴碳纖／液壓成型模具前提前收斂最佳幾何。']
+            ];
+            s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [2.6, 5.0, 4.5], fontFace: FONT, fontSize: 10.8, color: TEXT, border: { type: 'solid', color: 'CBD5E1', pt: 0.75 }, margin: [6, 8, 6, 8], valign: 'middle' });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.55, w: 12.1, h: 1.15, fill: { color: ACCENT_BG }, line: { color: ACCENT, width: 1 } });
+            s.addText('實務導入提醒（對應底層切換評估）', { x: 0.85, y: 5.7, w: 11.6, h: 0.32, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+            s.addText('導入前仍須以實際高階空力碳纖車架之 Class-A 自由曲面與複雜補土／分模面進行 PoC 實測，確認曲面品質滿足品牌標準，並規劃新舊車款並行過渡機制。', { x: 0.85, y: 6.06, w: 11.6, h: 0.55, fontFace: FONT, fontSize: 11, color: MUTED });
+            addFooter(s, 9);
+            s.addNotes(slides[8].dataset.notes);
+          }
+
+          // Slide 10: Governance
+          {
+            const s = pptx.addSlide();
+            addHeader(s, '企業治理架構：雲端資安、AI 控管與既有系統銜接', '在擁抱雲端原生與 AI 代理加速研發的同時，維持嚴格的智財保護、工程決定性與 ERP／PLM 數位主線');
+            const cols = [
+              { t: '雲端資安與智財保護', d: '• 資料集中於雲端加密資料庫，本機不留離散 CAD 實體檔。\n• 細緻角色權限控管（檢視、批註、匯出、發行），完整留存稽核軌跡。\n• 支援企業級合規與嚴格存取治理標準。', bg: ACCENT_BG, bd: ACCENT },
+              { t: 'AI 工程治理三大防線', d: '• 程式碼透明可審計：MCP 產出為標準 FeatureScript 原始碼，非黑箱網格。\n• 人類最終核准制：正式發行仍須主管電子簽核。\n• 算力成本可控：SimScale AI 運算前主動請求算力預算核准。', bg: GREEN_BG, bd: GREEN },
+              { t: 'PLM / ERP 生態銜接', d: '• 原廠支援 Arena PLM Connection 與 Windchill PLM Connection（Beta）。\n• 開放 REST API 將結構化 BOM 與發行版本同步至既有 ERP。\n• 2026 新版 MBD 支援 STEP AP242 與 3D GD&T 標註。', bg: CYAN_BG, bd: CYAN }
+            ];
+            cols.forEach((c, i) => {
+              const x = 0.6 + i * 4.15;
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.65, w: 3.85, h: 4.9, fill: { color: c.bg }, line: { color: c.bd, width: 1.2 } });
+              s.addText(c.t, { x: x + 0.22, y: 1.88, w: 3.4, h: 0.42, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
+              s.addText(c.d, { x: x + 0.22, y: 2.42, w: 3.4, h: 3.9, fontFace: FONT, fontSize: 11.2, color: MUTED });
+            });
+            addFooter(s, 10);
+            s.addNotes(slides[9].dataset.notes);
+          }
+
+          // Slide 11: 6-Month Roadmap
+          {
+            const s = pptx.addSlide();
+            addHeader(s, '分階段落地藍圖：6 個月雲端與 AI 研發演進路線', '善用官方試用資源低風險驗證，循序推進「雲端 PDM 底座 → MCP 建模自動化 → AI 模擬閉環」');
+            const stages = [
+              { m: 'Stage 1｜第 1 至 2 個月', t: '雲端 CAD＋內建 PDM 試點', d: '申請 Onshape Discovery Program（合格專業人員最高 6 個月免費試用）建立種子小組；選定 1 款新車架或周邊模組，驗證組態表、分支合併、Release 審批與外部模具廠瀏覽器協作。', bg: GREEN_BG, bd: GREEN, mc: GREEN },
+              { m: 'Stage 2｜第 3 至 4 個月', t: 'FeatureScript MCP 工具化', d: '串接 FeatureScript MCP Server 與企業 AI 助手（Claude／Gemini／ChatGPT），挑選 3 至 5 項高重複自行車特徵（勾爪介面、五通、走線孔、齒盤）建立公司專屬標準工具列並納管版控。', bg: ACCENT_BG, bd: ACCENT, mc: ACCENT },
+              { m: 'Stage 3｜第 5 至 6 個月', t: 'SimScale AI 閉環與 ERP 串接', d: '啟用 SimScale 整合（新用戶透過 Discovery 方案可享 3 個月專業版），針對車架剛性／空力／E-Bike 散熱建立 AI 批次前測模板；同步規劃 ERP BOM 介面與全團隊轉訓。', bg: CYAN_BG, bd: CYAN, mc: '0284C7' }
+            ];
+            stages.forEach((st, i) => {
+              const x = 0.6 + i * 4.15;
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.6, w: 3.85, h: 3.4, fill: { color: st.bg }, line: { color: st.bd, width: 1.2 } });
+              s.addText(st.m, { x: x + 0.2, y: 1.78, w: 3.45, h: 0.34, fontFace: FONT, fontSize: 10.5, bold: true, color: st.mc });
+              s.addText(st.t, { x: x + 0.2, y: 2.18, w: 3.45, h: 0.42, fontFace: FONT, fontSize: 13.5, bold: true, color: TEXT });
+              s.addText(st.d, { x: x + 0.2, y: 2.68, w: 3.45, h: 2.15, fontFace: FONT, fontSize: 11, color: MUTED });
+            });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 5.28, w: 12.15, h: 1.35, fill: { color: DARK } });
+            s.addText('與現有 NX 環境的平順共存原則', { x: 0.85, y: 5.44, w: 11.6, h: 0.34, fontFace: FONT, fontSize: 13, bold: true, color: WHITE });
+            s.addText('不強求一次性切換所有舊車款；建議採「全新獨立專案優先跑完整 Onshape 雲端 AI 路線、既有量產舊車款按需匯入 .prt 參考」之雙軌過渡策略，將研發風險降至最低。', { x: 0.85, y: 5.82, w: 11.6, h: 0.68, fontFace: FONT, fontSize: 11.2, color: 'E0F2FE' });
+            addFooter(s, 11);
+            s.addNotes(slides[10].dataset.notes);
+          }
+
+          // Slide 12: PoC Checklist & References
+          {
+            const s = pptx.addSlide();
+            addHeader(s, '3 週雲端技術路線 PoC 驗證清單與官方參考來源', '以三項具體實測任務驗證雲端 PDM、FeatureScript MCP 與 SimScale AI 的真實工程價值');
+            const tasks = [
+              { t: '實測任務 1｜內建 PDM', d: '以 1 組多尺寸車架組立執行多人同時編輯、Branching & Merging 幾何比較、Release 發行審批與外部模具廠免傳檔檢視，並測試碳纖高階曲面精度。', bg: GREEN_BG, bd: GREEN },
+              { t: '實測任務 2｜FeatureScript MCP', d: '連結 AI 助手透過 MCP Server，以自然語言從零生成 1 個自行車專屬參數特徵（如標準勾爪或鍊輪齒盤），驗證生成速度、重建穩定度與重用性。', bg: ACCENT_BG, bd: ACCENT },
+              { t: '實測任務 3｜SimScale AI 模擬', d: '於 Onshape 側邊欄啟動 SimScale AI Agent，針對單一車架節點或 E-Bike 電池外殼執行參數化批次最佳化模擬，驗證報告自動回寫與版本追溯。', bg: CYAN_BG, bd: CYAN }
+            ];
+            tasks.forEach((tk, i) => {
+              const x = 0.6 + i * 4.15;
+              s.addShape(pptx.ShapeType.rect, { x, y: 1.6, w: 3.85, h: 2.75, fill: { color: tk.bg }, line: { color: tk.bd, width: 1 } });
+              s.addText(tk.t, { x: x + 0.2, y: 1.78, w: 3.45, h: 0.36, fontFace: FONT, fontSize: 12.8, bold: true, color: TEXT });
+              s.addText(tk.d, { x: x + 0.2, y: 2.22, w: 3.45, h: 1.95, fontFace: FONT, fontSize: 11, color: MUTED });
+            });
+            s.addShape(pptx.ShapeType.rect, { x: 0.6, y: 4.65, w: 12.15, h: 2.05, fill: { color: LIGHT_BG } });
+            s.addText('官方原始參考資料（本報告翻譯與圖片來源）', { x: 0.85, y: 4.82, w: 11.6, h: 0.34, fontFace: FONT, fontSize: 12.5, bold: true, color: TEXT });
+            s.addText('• What is PDM? (Onshape Blog, 2025/04)：https://www.onshape.com/en/blog/what-is-pdm\n• From Prompt to Proven: AI-Driven Design and Simulation with Onshape & SimScale (2026/11)：https://www.onshape.com/en/blog/ai-driven-design-simulation-cloud-native-cad-simscale\n• Onshape FeatureScript MCP Server | AI Text-to-Code-to-CAD：https://www.onshape.com/en/features/featurescript-mcp', { x: 0.85, y: 5.22, w: 11.6, h: 1.35, fontFace: FONT, fontSize: 10.5, color: MUTED });
+            addFooter(s, 12, 'Onshape 雲端原生研發技術路線報告｜Q & A');
+            s.addNotes(slides[11].dataset.notes);
+          }
+
+          await pptx.writeFile({ fileName: 'Onshape雲端原生研發技術路線報告_PDM_MCP_AI模擬.pptx' });
+          showToast('已成功下載 12 頁含圖可編輯 PPTX 簡報（可直接匯入 PowerPoint 或 Google Slides）');
+        } catch (err) {
+          console.error(err);
+          showToast('匯出 PPTX 時發生錯誤，請改用「匯出 PDF」或重新整理後再試');
+        }
+      });
+
+      updateView();
+    })();
+  </script>
+</body>
+</html>
