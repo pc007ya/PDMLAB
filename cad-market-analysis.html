@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2020–2026 全球 CAD 市佔率、CAGR 與各軟體強項分析 | PDMLAB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-topbar: #004a87;
+      --accent: #0070c0;
+      --accent-hover: #005799;
+      --accent-soft: #eff6ff;
+      --green: #00b050;
+      --green-soft: #f0fdf4;
+      --lime: #92d050;
+      --cyan: #00b0f0;
+      --cyan-soft: #ecfeff;
+      --amber: #b45309;
+      --amber-soft: #fef9c3;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border: #cbd5e1;
+      --font-sans: "Noto Sans TC", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.68;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 60px;
+      background: var(--bg-topbar);
+      color: #ffffff;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--cyan);
+      display: inline-block;
+    }
+
+    .nav-link {
+      color: #e0f2fe;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      white-space: nowrap;
+      transition: background-color 160ms ease-out;
+    }
+
+    .nav-link:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .nav-link.active {
+      background: #ffffff;
+      color: var(--bg-topbar);
+      font-weight: 700;
+      border-color: #ffffff;
+    }
+
+    .btn-pdf {
+      background: var(--cyan);
+      color: #0f172a;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-pdf:hover { background: #38bdf8; }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: 26px auto 64px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Header Card */
+    .report-header {
+      background: var(--bg-surface);
+      border-radius: 12px;
+      border-top: 6px solid var(--accent);
+      padding: 34px 40px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .report-header h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+    }
+
+    .report-sub {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 82ch;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .kpi-card {
+      background: var(--accent-soft);
+      border-top: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 18px;
+    }
+
+    .kpi-card.is-green {
+      background: var(--green-soft);
+      border-top-color: var(--green);
+    }
+
+    .kpi-card.is-cyan {
+      background: var(--cyan-soft);
+      border-top-color: var(--cyan);
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .kpi-card.is-green .kpi-value { color: var(--green); }
+    .kpi-card.is-cyan .kpi-value { color: #0284c7; }
+
+    .kpi-label {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .kpi-source {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--bg-surface);
+      border-radius: 12px;
+      padding: 30px 36px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: var(--accent);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+
+    .card-lead {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: -8px;
+    }
+
+    /* Charts Layout */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .chart-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    .chart-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Segmented Filter for Software Table */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      background: var(--bg-page);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+
+    .filter-tabs button {
+      background: transparent;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .filter-tabs button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.data-table th {
+      text-align: left;
+      padding: 11px 12px;
+      background: var(--bg-topbar);
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    table.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+    table.data-table tbody tr.hidden-row { display: none; }
+
+    .tier-label {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tier-high { background: #dbeafe; color: #1d4ed8; }
+    .tier-mid { background: #dcfce7; color: #15803d; }
+    .tier-cloud { background: #e0f2fe; color: #0369a1; }
+    .tier-id { background: #fef9c3; color: #92400e; }
+
+    /* Two-column Insights */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .panel {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel.is-green { background: var(--green-soft); border-left-color: var(--green); }
+    .panel.is-cyan { background: var(--cyan-soft); border-left-color: var(--cyan); }
+    .panel.is-dark { background: var(--bg-topbar); color: #ffffff; border-left-color: var(--cyan); }
+    .panel.is-dark p, .panel.is-dark li { color: #e0f2fe; }
+
+    .panel h3 { font-size: 1.02rem; font-weight: 700; color: inherit; }
+    .panel p, .panel li { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.58; }
+
+    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .clean-list li { position: relative; padding-left: 15px; }
+    .clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 9px;
+      width: 6px; height: 6px;
+      border-radius: 1px;
+      background: var(--accent);
+    }
+    .panel.is-green .clean-list li::before { background: var(--green); }
+    .panel.is-cyan .clean-list li::before { background: var(--cyan); }
+
+    .sources-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .sources-list a { color: var(--accent); text-decoration: none; }
+    .sources-list a:hover { text-decoration: underline; }
+
+    @media (max-width: 920px) {
+      .topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .kpi-grid, .charts-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .report-header, .card { padding: 22px 18px; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      html, body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .topbar, .filter-tabs { display: none !important; }
+      .container { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+      .report-header, .card { box-shadow: none !important; break-inside: avoid; }
+      .charts-grid { grid-template-columns: 1fr 1fr; }
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        PDMLAB
+      </a>
+      <a class="nav-link" href="index.html">PDM 方案總評簡報</a>
+      <a class="nav-link" href="onshape-roadmap.html">Onshape 雲端技術路線</a>
+      <a class="nav-link" href="trek-case-study.html">Trek 自行車案例（中英）</a>
+      <a class="nav-link active" href="cad-market-analysis.html">2020–2026 CAD 市佔與 CAGR</a>
+    </div>
+    <button type="button" class="btn-pdf" onclick="window.print()">列印 / 匯出 PDF</button>
+  </header>
+
+  <main class="container">
+    <!-- Header & Executive KPIs -->
+    <section class="report-header">
+      <h1>2020–2026 全球 CAD 市佔率、CAGR 與各主流軟體強項分析</h1>
+      <p class="report-sub">彙整國際調研機構與四大 CAD／PLM 原廠 2025–2026 公開財報數據，解析 3D CAD 市場成長動能、雲端原生加速趨勢，以及 Siemens NX、CATIA、SOLIDWORKS、Creo、Onshape 與 Fusion 在機械製造與自行車研發之核心優勢。</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">$10.3B → $13.2B</div>
+          <div class="kpi-label">2020–2026 全球 3D CAD 規模</div>
+          <div class="kpi-source">2020–2026 CAGR 達 6.8%（Facts &amp; Factors）；2025 市場規模約 $12.41B–$13.18B（FBI / MMR）</div>
+        </div>
+        <div class="kpi-card is-cyan">
+          <div class="kpi-value">10.5% CAGR</div>
+          <div class="kpi-label">雲端 CAD 領跑市場成長</div>
+          <div class="kpi-source">雲端 CAD 2024 達 $3.9B，2025–2033 CAGR 10.5%（DataHorizzon）；雲端原生階級為 3D CAD 成長最快區塊（Mordor）</div>
+        </div>
+        <div class="kpi-card is-green">
+          <div class="kpi-value">&gt; 65%</div>
+          <div class="kpi-label">四大龍頭高度集中掌握</div>
+          <div class="kpi-source">Autodesk、Dassault、Siemens 與 PTC 主導全球 CAD 與 PLM 生態（Jon Peddie Research）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">+22.8% YoY</div>
+          <div class="kpi-label">PTC 2025 營收增速居四大廠之冠</div>
+          <div class="kpi-source">FY2025 CAD 營收 $992.9M（+19%，Creo＋Onshape 雙引擎），PLM 營收 $1.639B（+23%）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="card">
+      <h2>市場成長曲線（2020–2026）與四大龍頭動能對比</h2>
+      <p class="card-lead">傳統地端 3D CAD 仍佔 2024 年整體營收約 78%（Mordor Intelligence），但訂閱制（SaaS）、雲端原生 CAD 與 AI 代理功能正成為 2025–2026 年最主要的結構性成長引擎。</p>
+
+      <div class="charts-grid">
+        <div class="chart-box">
+          <div class="chart-title">2020–2026 全球 3D CAD 市場規模走勢（USD Billion，CAGR 6.8%）</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="marketSizeChart" aria-label="2020至2026全球3D CAD市場規模圖表"></canvas>
+          </div>
+          <div class="chart-note">資料依據：2020 年 $10.3B 與 2026 年 $13.2B（CAGR 6.8%，Facts &amp; Factors）；2024 年 $11.73B 與 2025 年 $12.41B（Fortune Business Insights 2026/10 報告）；2021–2023 為依 CAGR 推估之平滑趨勢值。</div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">2025 四大 CAD / PLM 廠商年成長率（YoY %）對比</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="vendorGrowthChart" aria-label="2025四大廠商年成長率圖表"></canvas>
+          </div>
+          <div class="chart-note">資料依據：Apps Run The World（2026/12 報告，全球 PLM 與工程軟體 2025 規模 $32.3B，YoY +9.3%）。Autodesk 市佔約 16.5%（整體 CAD 約 19%）、Dassault 約 16%、Siemens 數位工業軟體 ARR 達 €5.3B（雲端 ARR 近 50%）、PTC FY2026 總營收 $2.73B。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vendor Financial & Strategic Snapshot -->
+    <section class="card">
+      <h2>四大平台巨頭 2025–2026 市佔地位與最新 AI／雲端佈局</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">軟體集團</th>
+              <th style="width: 18%;">代表 CAD / PDM 產品</th>
+              <th style="width: 24%;">2025–2026 公開市佔與營收實績</th>
+              <th style="width: 40%;">2025–2026 關鍵技術與併購動向</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Autodesk</strong><br/>（美國）</td>
+              <td>AutoCAD、Inventor、Fusion、Vault</td>
+              <td>整體 CAD 市佔約 19%（PLM/工程軟體 16.5% 居首）；FY2026 總營收 $7.206B（+18%），AutoCAD 系列 $1.787B（+14%）。</td>
+              <td>2025 年 9 月發表神經網路 CAD 基礎模型（Neural CAD）導入 Fusion 與 Forma；以雲端連線 Fusion 搶攻中小製造與 CNC 一體化市場。</td>
+            </tr>
+            <tr>
+              <td><strong>Dassault Systèmes</strong><br/>（法國）</td>
+              <td>CATIA、SOLIDWORKS、ENOVIA、SW PDM</td>
+              <td>整體 CAD 市佔約 16%（MCAD 裝機量居冠）；2025 年成長 +4.9%，Q4 經常性訂閱佔比達 76%（訂閱年增 11%）。</td>
+              <td>持續推動 SOLIDWORKS 與 CATIA 轉向 3DEXPERIENCE 雲端平台；2026 年 2 月發表 AI 虛擬助理並攜手 NVIDIA 佈局工業 AI。</td>
+            </tr>
+            <tr>
+              <td><strong>Siemens Digital Industries</strong><br/>（德國）</td>
+              <td>NX (Designcenter NX)、Solid Edge、Teamcenter</td>
+              <td>2025 年成長 +7.2%，數位工業軟體 ARR 達 €5.3B（平均年增 13%），不含併購之雲端 ARR 佔比近 50%。</td>
+              <td>2025 年 3 月完成併購 Altair 強化 CAE 模擬；2025/10 推出內建 Design Copilot AI 之 Solid Edge 2026；2026/06 推出 Intelligence Center X 並將 NX 整合為 Designcenter。</td>
+            </tr>
+            <tr>
+              <td><strong>PTC</strong><br/>（美國）</td>
+              <td>Creo、Onshape、Windchill、Arena PLM</td>
+              <td>2025 年 YoY 成長 +22.8%（四大廠最快）；FY2025 CAD 營收 $992.9M（+19%）、PLM $1.639B（+23%）；FY2026 總營收 $2.73B。</td>
+              <td>2025/11 剝離 IoT 業務全力聚焦 CAD／PLM／ALM／SLM；2026 年推出 Onshape 雲端原生 MBD、Onshape Labs、FeatureScript MCP 與 SimScale AI 代理整合。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Software Strengths Comparison Matrix -->
+    <section class="card">
+      <div class="filter-bar">
+        <div>
+          <h2 style="border-bottom: none; padding-bottom: 0;">各主流 CAD 軟體核心強項、短板與自行車研發適配度</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="篩選軟體定位">
+          <button type="button" class="active" data-filter="all">全部軟體 (7)</button>
+          <button type="button" data-filter="high">高階企業級</button>
+          <button type="button" data-filter="mid">主流中階</button>
+          <button type="button" data-filter="cloud">雲端原生 / 連線</button>
+          <button type="button" data-filter="id">外觀 ID 曲面</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="softwareTable">
+          <thead>
+            <tr>
+              <th style="width: 15%;">軟體名稱</th>
+              <th style="width: 11%;">市場分級</th>
+              <th style="width: 28%;">核心技術強項</th>
+              <th style="width: 22%;">主要限制與成本考量</th>
+              <th style="width: 24%;">自行車產業實務定位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-tier="high">
+              <td><strong>Siemens NX</strong><br/>(Designcenter NX)</td>
+              <td><span class="tier-label tier-high">高階企業級</span></td>
+              <td>大型複雜組立極穩、Class-A 自由曲面與同步建模（Synchronous Technology）、一體化高階 CAM／CAE 與 Mold Wizard 模具設計；與原廠 Teamcenter 整合最深。</td>
+              <td>軟體授權、工作站硬體與導入維護成本高；操作介面專業門檻較高。</td>
+              <td><strong>碳纖車架、避震連桿與精密模具主力</strong>；極適合高階車架廠搭配 Teamcenter 或 Windchill WGM。</td>
+            </tr>
+            <tr data-tier="high">
+              <td><strong>Dassault CATIA</strong></td>
+              <td><span class="tier-label tier-high">高階企業級</span></td>
+              <td>頂級 A 級曲面造型（ICEM Surf）、業界最成熟的複合材料（碳纖維疊層 Composites）模組與超大型系統工程（MBSE）。</td>
+              <td>授權與 3DEXPERIENCE 導入門檻最高，台灣中小協力廠普及度低於 NX 與 SW。</td>
+              <td>多見於跨國頂級車廠或碳纖航太級供應商之高階複材與空力外觀開發。</td>
+            </tr>
+            <tr data-tier="mid">
+              <td><strong>SOLIDWORKS</strong></td>
+              <td><span class="tier-label tier-mid">主流中階</span></td>
+              <td>全球中階 MCAD 裝機量最大、工程師最易招募、介面直覺、2D 出圖／鈑金／焊件成熟，外掛生態豐富。</td>
+              <td>大型複雜組立與複雜曲面穩定度遜於 NX／Creo；依賴 Windows 地端檔案鎖定，跨國協作需額外架設伺服器與 VPN。</td>
+              <td><strong>成車零配件廠與中小供應鏈最普及</strong>；但若主力為 NX，其自家 SW PDM 不支援原生連結 NX。</td>
+            </tr>
+            <tr data-tier="high">
+              <td><strong>PTC Creo</strong></td>
+              <td><span class="tier-label tier-high">高階企業級</span></td>
+              <td>嚴謹參數化架構與超大型族表（Family Table）極為穩定、內建即時模擬（Creo Simulation Live）與創成式設計，與 Windchill 原生無縫銜接。</td>
+              <td>曲面造型直覺度與生態介面學習曲線略陡於 SOLIDWORKS。</td>
+              <td>適合強調多尺寸參數族表（XS–XL）與嚴格 Windchill PLM 流程控管的機械與車架廠。</td>
+            </tr>
+            <tr data-tier="cloud">
+              <td><strong>PTC Onshape</strong></td>
+              <td><span class="tier-label tier-cloud">雲端原生 SaaS</span></td>
+              <td>唯一純雲端 CAD＋內建無鎖檔 PDM（Branching &amp; Merging）、零伺服器／免安裝、每 3 週自動更新、FeatureScript MCP（AI 寫碼建模）與 SimScale AI 模擬；支援雲端 MBD。</td>
+              <td>純雲端架構須符合企業資安政策；由 NX 切換時舊檔不保留特徵樹，高階空力曲面須實測驗證。</td>
+              <td><strong>雲端敏捷轉型首選</strong>；全球大廠 Trek 已承諾 2026 年式全線採用，內走線設計由 1 天縮至 30 分鐘內。</td>
+            </tr>
+            <tr data-tier="cloud">
+              <td><strong>Autodesk Fusion / Inventor</strong></td>
+              <td><span class="tier-label tier-cloud">雲端連線 / 中階</span></td>
+              <td>Fusion 整合雲端 CAD＋CNC CAM＋ECAD（PCB）＋模擬於單一高性價比訂閱；Inventor 則擅長自動化機械與產線設備設計。</td>
+              <td>Fusion 複雜自由曲面與大型企業級 PLM／變更治理深度較弱，不適合大型多廠區嚴格 ECN。</td>
+              <td>適合自行車 CNC 加工件（龍頭、曲柄、花鼓）、E-Bike 機構與 PCB 整合快速打樣團隊。</td>
+            </tr>
+            <tr data-tier="id">
+              <td><strong>Rhino / Alias</strong></td>
+              <td><span class="tier-label tier-id">外觀 ID 曲面</span></td>
+              <td>極致自由的 NURBS 曲面塑形（Grasshopper 參數化造型），讓工業設計師快速探索前衛車架線條與空力美學。</td>
+              <td>非參數化工程 CAD，缺乏工程 BOM、公差出圖與 PDM／ECN 量產治理能力。</td>
+              <td><strong>前端 ID 造型專用</strong>，造型定案後須匯入 NX、Creo、SW 或 Onshape 進行結構工程與開模。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Strategic Takeaways for Bicycle R&D -->
+    <section class="card">
+      <h2>市場趨勢對自行車研發選型的三大啟示</h2>
+      <div class="grid-3">
+        <div class="panel">
+          <h3>1. 混合雲與 SaaS 已成不可逆主流</h3>
+          <p>即使地端 CAD 仍佔存量 78%，但 Siemens 雲端 ARR 已近 50%、Dassault 訂閱佔比達 76%、雲端 CAD CAGR 高達 10.5%。無論選用 Teamcenter X／Windchill+（混合雲）或 Onshape（純雲端），都應避免再重金投資封閉式老舊地端架構。</p>
+        </div>
+        <div class="panel is-green">
+          <h3>2. 高階曲面保留 NX vs. 敏捷協作看 Onshape</h3>
+          <p>市場數據印證我們的雙路徑評估完全符合產業現況：NX 在精密模具與複雜曲面仍具深厚護城河（路徑 A）；而 Onshape 憑藉內建 PDM、FeatureScript MCP 與 Trek 全線實證，成為成長最快的次世代雲端挑戰者（路徑 B）。</p>
+        </div>
+        <div class="panel is-cyan">
+          <h3>3. AI 正從「輔助畫圖」走向「設計驗證閉環」</h3>
+          <p>2025–2026 四大廠全面押注 AI：Siemens 併購 Altair 推 Design Copilot、Autodesk 推 Neural CAD、Dassault 結盟 NVIDIA、PTC 推 FeatureScript MCP 與 SimScale AI。建立結構化 PDM 資料底座，才是未來導入 AI 研發的前提。</p>
+        </div>
+      </div>
+
+      <div class="panel is-dark">
+        <h3>主要參考資料來源（已查核）</h3>
+        <ul class="sources-list" style="color: #e0f2fe;">
+          <li>• Facts &amp; Factors — 3D CAD Market Global Analysis Report (2020 $10.3B → 2026 $13.2B, CAGR 6.8%)</li>
+          <li>• Fortune Business Insights (2026/10) — 3D CAD Software Market (2024 $11.73B, 2025 $12.41B) &amp; CAD/PLM Market (2026 $19.11B, CAGR 7.60%)</li>
+          <li>• Mordor Intelligence (2026/09) — 3D CAD Software Market Trends (On-prem 78.0%, Mid-range 49.0%, Cloud-native CAD CAGR 7.37%)</li>
+          <li>• DataHorizzon Research (2025/11) — Cloud-Based CAD Software Market (2024 $3.9B, 2025–2033 CAGR 10.5%)</li>
+          <li>• Apps Run The World (2026/12) &amp; Dataintelo (2026/09 verified) — Top 10 PLM &amp; Engineering Software Vendors 2025 Market Share &amp; FY2025/FY2026 Vendor Financials</li>
+          <li>• Jon Peddie Research — Worldwide CAD Report (Top vendors &gt;65% market concentration)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      /* Interactive Table Filter */
+      const filterBtns = Array.from(document.querySelectorAll('.filter-tabs button'));
+      const rows = Array.from(document.querySelectorAll('#softwareTable tbody tr'));
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          rows.forEach((tr) => {
+            const match = f === 'all' || tr.dataset.tier === f;
+            tr.classList.toggle('hidden-row', !match);
+          });
+        });
+      });
+
+      /* Initialize Chart.js Charts once loaded */
+      function initCharts() {
+        if (typeof window.Chart === 'undefined') {
+          setTimeout(initCharts, 100);
+          return;
+        }
+
+        const fontFamily = '"Noto Sans TC", "Space Grotesk", sans-serif';
+
+        // Chart 1: 2020-2026 Global 3D CAD Market Size (USD Billion)
+        new window.Chart(document.getElementById('marketSizeChart'), {
+          type: 'bar',
+          data: {
+            labels: ['2020', '2021*', '2022*', '2023*', '2024', '2025', '2026'],
+            datasets: [
+              {
+                label: '全球 3D CAD 市場規模（USD Billion）',
+                data: [10.30, 10.65, 11.00, 11.36, 11.73, 12.41, 13.20],
+                backgroundColor: [
+                  '#93c5fd', '#93c5fd', '#93c5fd', '#60a5fa',
+                  '#0070c0', '#0070c0', '#004a87'
+                ],
+                borderRadius: 6,
+                maxBarThickness: 42
+              },
+              {
+                label: '成長趨勢線（CAGR ~6.8%）',
+                type: 'line',
+                data: [10.30, 10.65, 11.00, 11.36, 11.73, 12.41, 13.20],
+                borderColor: '#00b050',
+                backgroundColor: '#00b050',
+                borderWidth: 2.5,
+                tension: 0.25,
+                pointRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { font: { family: fontFamily, size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}B`
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: 8,
+                max: 14.5,
+                ticks: {
+                  font: { family: fontFamily, size: 11 },
+                  callback: (v) => `$${v}B`
+                },
+                grid: { color: '#e2e8f0' }
+              },
+              x: {
+                ticks: { font: { family: fontFamily, size: 11 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+
+        // Chart 2: 2025 Top 4 CAD/PLM Vendors YoY Growth (%)
+        new window.Chart(document.getElementById('vendorGrowthChart'), {
+          type: 'bar',
+          data: {
+            labels: ['PTC (Creo / Onshape)', 'Autodesk (AutoCAD / Fusion)', '市場平均 (PLM & 工程軟體)', 'Siemens DI (NX / Solid Edge)', 'Dassault (CATIA / SW)'],
+            datasets: [
+              {
+                label: '2025 年成長率 YoY (%)',
+                data: [22.8, 17.2, 9.3, 7.2, 4.9],
+                backgroundColor: ['#00b0f0', '#0070c0', '#94a3b8', '#00b050', '#004a87'],
+                borderRadius: 6,
+                maxBarThickness: 32
+              }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `2025 YoY 成長：+${ctx.parsed.x}%`
+                }
+              }
+            },
+            scales: {
+              x: {
+                min: 0,
+                max: 26,
+                ticks: {
+                  font: { family: fontFamily, size: 11 },
+                  callback: (v) => `+${v}%`
+                },
+                grid: { color: '#e2e8f0' }
+              },
+              y: {
+                ticks: { font: { family: fontFamily, size: 11 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      initCharts();
+    })();
+  </script>
+</body>
+</html>
