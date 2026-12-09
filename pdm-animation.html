@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDM 工程價值動畫（110秒）：3D 特徵步驟 × 單一零件版本管控 | PDMLAB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-topbar: #004a87;
+      --accent: #0070c0;
+      --accent-hover: #005799;
+      --accent-soft: #eff6ff;
+      --green: #00b050;
+      --green-soft: #f0fdf4;
+      --lime: #92d050;
+      --cyan: #00b0f0;
+      --cyan-soft: #ecfeff;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border: #cbd5e1;
+      --font-sans: "Noto Sans TC", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 60px;
+      background: var(--bg-topbar);
+      color: #ffffff;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--cyan);
+      display: inline-block;
+    }
+
+    .nav-link {
+      color: #e0f2fe;
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      white-space: nowrap;
+      transition: background-color 160ms ease-out;
+    }
+
+    .nav-link:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .nav-link.active {
+      background: #ffffff;
+      color: var(--bg-topbar);
+      font-weight: 700;
+      border-color: #ffffff;
+    }
+
+    .btn-embed-copy {
+      background: var(--cyan);
+      color: #0f172a;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 150ms ease;
+    }
+
+    .btn-embed-copy:hover { filter: brightness(1.06); }
+
+    /* Main Page Shell */
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .page-kicker {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .page-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--bg-topbar);
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Player Card */
+    .player-card {
+      background: #0f172a;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22);
+      border: 1px solid #cbd5e1;
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #ffffff;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #stageSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Subtitle Overlay inside 16:9 Stage */
+    .subtitle-overlay {
+      position: absolute;
+      left: 3.5%;
+      right: 3.5%;
+      bottom: 3%;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
+      color: #f8fafc;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border-left: 4px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+    }
+
+    .subtitle-text {
+      font-size: clamp(0.76rem, 1.32vw, 1.02rem);
+      font-weight: 500;
+      line-height: 1.48;
+      letter-spacing: 0.01em;
+    }
+
+    .subtitle-tag {
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: clamp(0.68rem, 0.95vw, 0.78rem);
+      font-weight: 700;
+      color: #0f172a;
+      background: var(--cyan);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Big Center Play Overlay (only shown if paused at t=0 or ended) */
+    .center-play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.22);
+      border: none;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+
+    .center-play-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .center-play-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(0, 74, 135, 0.94);
+      border: 3px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 160ms ease;
+    }
+
+    .center-play-btn:hover .center-play-circle { transform: scale(1.07); }
+
+    /* Player Control Bar */
+    .control-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timeline-track {
+      position: relative;
+      flex: 1;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .timeline-rail {
+      position: relative;
+      width: 100%;
+      height: 7px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timeline-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--accent));
+      border-radius: 999px;
+    }
+
+    .timeline-markers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.38);
+    }
+
+    .timeline-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--cyan);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .time-readout {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f8fafc;
+      min-width: 96px;
+      text-align: right;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .controls-left, .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      background: #1e293b;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .ctrl-btn:hover { background: #334155; border-color: #475569; }
+    .ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .ctrl-btn.primary:hover { background: var(--accent-hover); }
+    .ctrl-btn.active { background: var(--cyan); color: #0f172a; border-color: var(--cyan); }
+
+    .scene-pill-current {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Chapter Grid below Player */
+    .chapters-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .chapter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+      font-family: var(--font-sans);
+    }
+
+    .chapter-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 112, 192, 0.12);
+    }
+
+    .chapter-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(0, 112, 192, 0.22);
+    }
+
+    .chapter-time {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .chapter-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .chapter-desc {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Embed Info Panel */
+    .embed-panel {
+      margin-top: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .embed-panel h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--bg-topbar);
+      margin-bottom: 4px;
+    }
+
+    .embed-panel p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .embed-code-box {
+      flex: 1;
+      min-width: 280px;
+      background: #0f172a;
+      color: #e0f2fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    /* Embed Mode (?embed=1) */
+    body.embed-mode {
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    body.embed-mode .topbar,
+    body.embed-mode .page-header,
+    body.embed-mode .chapters-grid,
+    body.embed-mode .embed-panel {
+      display: none !important;
+    }
+
+    body.embed-mode .page-shell {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    body.embed-mode .player-card {
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+    }
+
+    @media (max-width: 1024px) {
+      .chapters-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { height: auto; padding: 10px 14px; }
+      .chapters-grid { grid-template-columns: repeat(2, 1fr); }
+      .subtitle-overlay { padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>PDMLAB</a>
+      <a class="nav-link" href="index.html">PDM 提案簡報</a>
+      <a class="nav-link" href="onshape-roadmap.html">Onshape 技術路線</a>
+      <a class="nav-link" href="trek-case-study.html">Trek 自行車案例</a>
+      <a class="nav-link" href="cad-market-analysis.html">CAD 市佔與 CAGR</a>
+      <a class="nav-link active" href="pdm-animation.html">PDM 價值動畫</a>
+    </div>
+    <button id="copyEmbedTop" class="btn-embed-copy" type="button">複製 iframe 鑲嵌碼</button>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-header">
+      <div>
+        <div class="page-kicker">Interactive Engineering Explainer · 110 Seconds</div>
+        <h1 class="page-title">為什麼研發需要 PDM？3D 建模步驟 × 單一零件版本管控 × 工程價值</h1>
+      </div>
+      <div class="page-meta">
+        <span class="meta-pill">片長 01:50（110 秒）</span>
+        <span class="meta-pill">16:9 響應式向量動畫</span>
+        <span class="meta-pill">支援 iframe 鑲嵌播放</span>
+      </div>
+    </section>
+
+    <section class="player-card" aria-label="PDM 工程價值動畫播放器">
+      <div class="stage-wrap" id="stageWrap">
+        <svg id="stageSvg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PDM 工程價值 110 秒說明動畫">
+          <defs>
+            <!-- Subtle CAD Blueprint Grid -->
+            <pattern id="cadGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="0.9" />
+            </pattern>
+            <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#004a87" />
+              <stop offset="100%" stop-color="#0070c0" />
+            </linearGradient>
+            <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#cbd5e1" />
+              <stop offset="50%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#64748b" />
+            </linearGradient>
+            <linearGradient id="metalTop" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e2e8f0" />
+              <stop offset="100%" stop-color="#cbd5e1" />
+            </linearGradient>
+            <linearGradient id="blueMetal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0070c0" />
+            </linearGradient>
+            <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22c55e" />
+              <stop offset="100%" stop-color="#00b050" />
+            </linearGradient>
+            <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+              <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10" />
+            </filter>
+            <filter id="glowCyan" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0070c0" />
+            </marker>
+            <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+            </marker>
+            <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#00b050" />
+            </marker>
+          </defs>
+
+          <!-- Static Base Background -->
+          <rect width="1280" height="720" fill="#f8fafc" />
+          <rect width="1280" height="720" fill="url(#cadGrid)" opacity="0.72" />
+
+          <!-- Persistent Top Stage Header Bar -->
+          <rect x="0" y="0" width="1280" height="66" fill="#004a87" />
+          <rect x="0" y="66" width="1280" height="4" fill="#00b0f0" />
+          <rect x="36" y="21" width="14" height="24" rx="3" fill="#00b0f0" />
+          <text x="62" y="41" fill="#ffffff" font-family="Space Grotesk, Noto Sans TC, sans-serif" font-size="20" font-weight="700" letter-spacing="0.5">PDMLAB</text>
+          <text id="hdrSceneBadge" x="180" y="40" fill="#bae6fd" font-family="Noto Sans TC, sans-serif" font-size="16" font-weight="700">SCENE 01 / 06</text>
+          <text id="hdrSceneTitle" x="320" y="41" fill="#ffffff" font-family="Noto Sans TC, sans-serif" font-size="21" font-weight="900">沒有 PDM 的研發日常：檔案散落與版本災難</text>
+          <text id="hdrTimer" x="1244" y="41" text-anchor="end" fill="#e0f2fe" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">00:00 / 01:50</text>
+
+          <!-- ========================================================= -->
+          <!-- SCENE 1: 0s - 15s | NAS/Email Chaos & Wrong Drawing Risk  -->
+          <!-- ========================================================= -->
+          <g id="scene1" opacity="1">
+            <!-- Left Panel: Shared NAS Folder Chaos -->
+            <g filter="url(#cardShadow)">
+              <rect x="48" y="102" width="460" height="475" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect x="48" y="102" width="460" height="48" rx="14" fill="#1e293b" />
+              <rect x="48" y="136" width="460" height="14" fill="#1e293b" />
+              <circle cx="74" cy="126" r="6" fill="#ef4444" />
+              <circle cx="94" cy="126" r="6" fill="#f59e0b" />
+              <circle cx="114" cy="126" r="6" fill="#22c55e" />
+              <text x="136" y="132" fill="#f8fafc" font-size="16" font-weight="700">\\NAS-SERVER\研發共用資料夾\車架案_2026\</text>
+            </g>
+
+            <!-- Chaotic File Rows -->
+            <g id="s1Files">
+              <g id="s1f1" transform="translate(70,168)">
+                <rect width="416" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <rect x="12" y="11" width="24" height="24" rx="4" fill="#0070c0" />
+                <text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3D</text>
+                <text x="48" y="29" fill="#0f172a" font-size="15" font-weight="700">Dropout_v2_final.prt</text>
+                <text x="402" y="28" text-anchor="end" fill="#64748b" font-size="12">04/02 14:10</text>
+              </g>
+              <g id="s1f2" transform="translate(70,224)">
+                <rect width="416" height="46" rx="8" fill="#fffbeb" stroke="#f59e0b" />
+                <rect x="12" y="11" width="24" height="24" rx="4" fill="#d97706" />
+                <text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3D</text>
+                <text x="48" y="29" fill="#0f172a" font-size="15" font-weight="700">Dropout_v2_final_NEW.prt</text>
+                <text x="402" y="28" text-anchor="end" fill="#b45309" font-size="12">04/05 09:42</text>
+              </g>
+              <g id="s1f3" transform="translate(70,280)">
+                <rect width="416" height="46" rx="8" fill="#fef2f2" stroke="#ef4444" />
+                <rect x="12" y="11" width="24" height="24" rx="4" fill="#dc2626" />
+                <text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3D</text>
+                <text x="48" y="29" fill="#991b1b" font-size="15" font-weight="700">Dropout_改孔位_確定版_別刪.prt</text>
+                <text x="402" y="28" text-anchor="end" fill="#dc2626" font-size="12">04/07 18:55</text>
+              </g>
+              <g id="s1f4" transform="translate(70,336)">
+                <rect width="416" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <rect x="12" y="11" width="24" height="24" rx="4" fill="#64748b" />
+                <text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">PDF</text>
+                <text x="48" y="29" fill="#0f172a" font-size="15" font-weight="700">Dropout_給工廠_0405.pdf</text>
+                <text x="402" y="28" text-anchor="end" fill="#64748b" font-size="12">舊版未收回</text>
+              </g>
+              <g id="s1f5" transform="translate(70,392)">
+                <rect width="416" height="46" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="5 3" />
+                <rect x="12" y="11" width="24" height="24" rx="4" fill="#dc2626" />
+                <text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">!</text>
+                <text x="48" y="29" fill="#991b1b" font-size="15" font-weight="700">Dropout_最終最終版_Alex.prt</text>
+                <text x="402" y="28" text-anchor="end" fill="#dc2626" font-size="12">互相覆蓋!</text>
+              </g>
+            </g>
+
+            <!-- Conflict Alert Banner inside NAS -->
+            <g id="s1Conflict" opacity="0">
+              <rect x="70" y="458" width="416" height="96" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+              <text x="90" y="489" fill="#b91c1c" font-size="17" font-weight="900">▲ 檔案命名 ≠ 版本控制</text>
+              <text x="90" y="516" fill="#7f1d1d" font-size="14">兩位工程師同時開啟修改，後存檔直接覆蓋前人成果；</text>
+              <text x="90" y="538" fill="#7f1d1d" font-size="14">沒人敢確定哪一個才是已簽核的正確製造圖面。</text>
+            </g>
+
+            <!-- Center Animated Email / Chat Packet -->
+            <g id="s1Arrows">
+              <path d="M 516 250 C 590 250, 610 195, 710 195" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrowRed)" />
+              <path d="M 516 355 C 595 355, 615 390, 710 390" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrowRed)" />
+              <!-- Moving Email Envelope -->
+              <g id="s1Packet1" transform="translate(560,210)">
+                <rect x="-34" y="-18" width="68" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                <path d="M -32 -16 L 0 4 L 32 -16" fill="none" stroke="#d97706" stroke-width="2" />
+                <text x="0" y="34" text-anchor="middle" fill="#b45309" font-size="13" font-weight="700">Email 附件</text>
+              </g>
+              <g id="s1Packet2" transform="translate(560,368)">
+                <rect x="-42" y="-18" width="84" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                <text x="0" y="5" text-anchor="middle" fill="#b91c1c" font-size="13" font-weight="900">舊版 PDF</text>
+              </g>
+            </g>
+
+            <!-- Right Panel: Downstream Consequences -->
+            <g filter="url(#cardShadow)">
+              <!-- Engineer Collision Card -->
+              <rect x="724" y="102" width="508" height="196" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="752" y="138" fill="#004a87" font-size="18" font-weight="900">研發內部：25% 工時耗損在找圖與重工</text>
+              <g transform="translate(752,158)">
+                <rect width="214" height="114" rx="10" fill="#eff6ff" stroke="#93c5fd" />
+                <text x="16" y="30" fill="#004a87" font-size="15" font-weight="700">工程師 A（本機）</text>
+                <text x="16" y="56" fill="#334155" font-size="13">修改了後勾爪孔距</text>
+                <text x="16" y="78" fill="#334155" font-size="13">忘記通知組裝工程師</text>
+                <text x="16" y="100" fill="#dc2626" font-size="13" font-weight="700">→ 存成 _final_NEW</text>
+              </g>
+              <g transform="translate(990,158)">
+                <rect width="214" height="114" rx="10" fill="#fffbeb" stroke="#fcd34d" />
+                <text x="16" y="30" fill="#92400e" font-size="15" font-weight="700">工程師 B（接手）</text>
+                <text x="16" y="56" fill="#334155" font-size="13">抓到 3 天前的檔案</text>
+                <text x="16" y="78" fill="#334155" font-size="13">花 2 小時比對差異</text>
+                <text x="16" y="100" fill="#b45309" font-size="13" font-weight="700">→ 還是不小心覆蓋</text>
+              </g>
+
+              <!-- Factory Scrap Card -->
+              <rect x="724" y="324" width="508" height="253" rx="14" fill="#ffffff" stroke="#fca5a5" stroke-width="2" />
+              <text x="752" y="362" fill="#b91c1c" font-size="18" font-weight="900">製造端 / 供應商：拿到舊版圖直接加工</text>
+              <text x="752" y="394" fill="#475569" font-size="14">採購從上週 Email 轉寄 PDF 給加工廠，</text>
+              <text x="752" y="418" fill="#475569" font-size="14">CNC 依舊孔徑 Ø12mm 批量銑削 500 件，試組裝才發現干涉。</text>
+
+              <!-- Impact Metric Boxes -->
+              <g transform="translate(752,444)">
+                <rect width="142" height="104" rx="10" fill="#fef2f2" stroke="#fecaca" />
+                <text x="71" y="42" text-anchor="middle" fill="#dc2626" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700">500件</text>
+                <text x="71" y="68" text-anchor="middle" fill="#7f1d1d" font-size="13" font-weight="700">錯版報廢重工</text>
+                <text x="71" y="88" text-anchor="middle" fill="#991b1b" font-size="12">模具 / 治具修改</text>
+              </g>
+              <g transform="translate(908,444)">
+                <rect width="142" height="104" rx="10" fill="#fef2f2" stroke="#fecaca" />
+                <text x="71" y="42" text-anchor="middle" fill="#dc2626" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700">+3週</text>
+                <text x="71" y="68" text-anchor="middle" fill="#7f1d1d" font-size="13" font-weight="700">量產時程延誤</text>
+                <text x="71" y="88" text-anchor="middle" fill="#991b1b" font-size="12">錯過上市窗口</text>
+              </g>
+              <g transform="translate(1064,444)">
+                <rect width="140" height="104" rx="10" fill="#fef2f2" stroke="#fecaca" />
+                <text x="70" y="42" text-anchor="middle" fill="#dc2626" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700">難追溯</text>
+                <text x="70" y="68" text-anchor="middle" fill="#7f1d1d" font-size="13" font-weight="700">權責不清</text>
+                <text x="70" y="88" text-anchor="middle" fill="#991b1b" font-size="12">無簽核歷程</text>
+              </g>
+
+              <!-- Stamp Overlay -->
+              <g id="s1Stamp" transform="translate(1132,354) rotate(-10)" opacity="0">
+                <rect x="-78" y="-22" width="156" height="44" rx="8" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="3" />
+                <text x="0" y="7" text-anchor="middle" fill="#dc2626" font-size="19" font-weight="900" letter-spacing="1.5">錯版流出 !</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- SCENE 2: 15s - 36s | 3D Modeling Steps & Feature Tree     -->
+          <!-- ========================================================= -->
+          <g id="scene2" opacity="0">
+            <!-- Left Panel: Parametric Feature Tree -->
+            <g filter="url(#cardShadow)">
+              <rect x="48" y="98" width="415" height="486" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect x="48" y="98" width="415" height="48" rx="14" fill="#004a87" />
+              <rect x="48" y="132" width="415" height="14" fill="#004a87" />
+              <text x="70" y="129" fill="#ffffff" font-size="16" font-weight="700">CAD 特徵樹 (Feature Tree)</text>
+              <text x="444" y="129" text-anchor="end" fill="#7dd3fc" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">P-1003.prt</text>
+            </g>
+
+            <!-- Feature Tree Vertical Spine -->
+            <line x1="88" y1="175" x2="88" y2="515" stroke="#cbd5e1" stroke-width="2.5" />
+            <line id="s2TreeProgress" x1="88" y1="175" x2="88" y2="175" stroke="#0070c0" stroke-width="3.5" />
+
+            <!-- 6 Feature Nodes -->
+            <g id="s2Step1" transform="translate(70,162)">
+              <rect x="34" y="0" width="340" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" class="step-box" />
+              <circle cx="18" cy="24" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" class="step-dot" />
+              <text x="18" y="28" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" class="step-num">1</text>
+              <text x="50" y="22" fill="#0f172a" font-size="14" font-weight="700">基準面與定位草圖 (Datum &amp; Sketch)</text>
+              <text x="50" y="40" fill="#64748b" font-size="12">定義軸心原點與車架鎖點幾何基準</text>
+            </g>
+
+            <g id="s2Step2" transform="translate(70,220)">
+              <rect x="34" y="0" width="340" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" class="step-box" />
+              <circle cx="18" cy="24" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" class="step-dot" />
+              <text x="18" y="28" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" class="step-num">2</text>
+              <text x="50" y="22" fill="#0f172a" font-size="14" font-weight="700">主體拉伸 (Extrude 厚度 8.0mm)</text>
+              <text x="50" y="40" fill="#64748b" font-size="12">建立後勾爪鍛造毛坯外型實體</text>
+            </g>
+
+            <g id="s2Step3" transform="translate(70,278)">
+              <rect x="34" y="0" width="340" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" class="step-box" />
+              <circle cx="18" cy="24" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" class="step-dot" />
+              <text x="18" y="28" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" class="step-num">3</text>
+              <text x="50" y="22" fill="#0f172a" font-size="14" font-weight="700" id="s2Step3Label">貫穿軸孔 (Thru-Axle Hole Ø12mm)</text>
+              <text x="50" y="40" fill="#64748b" font-size="12" id="s2Step3Sub">關鍵配合孔，關聯所有下游定位特徵</text>
+            </g>
+
+            <g id="s2Step4" transform="translate(70,336)">
+              <rect x="34" y="0" width="340" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" class="step-box" />
+              <circle cx="18" cy="24" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" class="step-dot" />
+              <text x="18" y="28" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" class="step-num">4</text>
+              <text x="50" y="22" fill="#0f172a" font-size="14" font-weight="700">輕量化減重凹槽 (CNC Pocket)</text>
+              <text x="50" y="40" fill="#64748b" font-size="12">壁厚參數自動鎖定與軸孔保持 4mm 安全距</text>
+            </g>
+
+            <g id="s2Step5" transform="translate(70,394)">
+              <rect x="34" y="0" width="340" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" class="step-box" />
+              <circle cx="18" cy="24" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" class="step-dot" />
+              <text x="18" y="28" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" class="step-num">5</text>
+              <text x="50" y="22" fill="#0f172a" font-size="14" font-weight="700">應力圓角 (Fillet R3.0mm)</text>
+              <text x="50" y="40" fill="#64748b" font-size="12">放於主要特徵之後，避免幾何拓撲破面</text>
+            </g>
+
+            <g id="s2Step6" transform="translate(70,452)">
+              <rect x="34" y="0" width="340" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" class="step-box" />
+              <circle cx="18" cy="24" r="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" class="step-dot" />
+              <text x="18" y="28" text-anchor="middle" fill="#475569" font-size="11" font-weight="700" class="step-num">6</text>
+              <text x="50" y="22" fill="#0f172a" font-size="14" font-weight="700">變速吊耳螺牙與倒角 (M10×1.0)</text>
+              <text x="50" y="40" fill="#64748b" font-size="12">最後加入細部工藝特徵，方便工程圖出圖</text>
+            </g>
+
+            <!-- Parametric Wave Indicator -->
+            <g id="s2WaveBadge" opacity="0" transform="translate(70,516)">
+              <rect width="374" height="52" rx="9" fill="#eff6ff" stroke="#0070c0" stroke-width="2" />
+              <text x="16" y="23" fill="#004a87" font-size="14" font-weight="900">✓ 設計變更驗證：Step 3 孔徑 Ø12 → Ø14mm</text>
+              <text x="16" y="43" fill="#0070c0" font-size="13" font-weight="700">下游凹槽、圓角、螺牙自動重算更新，0 錯誤！</text>
+            </g>
+
+            <!-- Right Panel: 3D CAD Viewport showing Rear Dropout Construction -->
+            <g filter="url(#cardShadow)">
+              <rect x="492" y="98" width="740" height="358" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect x="492" y="98" width="740" height="40" rx="14" fill="#f1f5f9" />
+              <rect x="492" y="124" width="740" height="14" fill="#f1f5f9" />
+              <text x="514" y="124" fill="#334155" font-size="14" font-weight="700">3D 視埠預覽 · 自行車後勾爪（Rear Dropout）參數建構</text>
+              <text id="s2ViewportTag" x="1210" y="124" text-anchor="end" fill="#0070c0" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">STEP 1 / 6</text>
+            </g>
+
+            <!-- Isometric Rear Dropout Part (centered around 860, 290) -->
+            <g id="s2PartGroup" transform="translate(560,152)">
+              <!-- Axis triad bottom-left of viewport -->
+              <g transform="translate(22,255)">
+                <line x1="0" y1="0" x2="36" y2="0" stroke="#ef4444" stroke-width="2" />
+                <line x1="0" y1="0" x2="0" y2="-36" stroke="#22c55e" stroke-width="2" />
+                <line x1="0" y1="0" x2="-22" y2="18" stroke="#3b82f6" stroke-width="2" />
+                <text x="40" y="4" fill="#ef4444" font-size="11" font-weight="700">X</text>
+                <text x="-4" y="-42" fill="#22c55e" font-size="11" font-weight="700">Y</text>
+                <text x="-34" y="25" fill="#3b82f6" font-size="11" font-weight="700">Z</text>
+              </g>
+
+              <!-- Step 1: Datum & Sketch wireframe -->
+              <g id="partSketch" opacity="0">
+                <line x1="60" y1="150" x2="540" y2="150" stroke="#00b0f0" stroke-width="1.5" stroke-dasharray="8 5" />
+                <line x1="210" y1="30" x2="210" y2="270" stroke="#00b0f0" stroke-width="1.5" stroke-dasharray="8 5" />
+                <path d="M 130 95 L 395 65 Q 455 60 475 115 L 495 190 Q 500 225 460 232 L 350 232 Q 315 232 295 205 L 175 215 Q 110 218 105 155 Q 102 105 130 95 Z"
+                      fill="rgba(0,176,240,0.08)" stroke="#0070c0" stroke-width="2.2" stroke-dasharray="6 4" />
+                <circle cx="210" cy="150" r="5" fill="#0070c0" />
+                <text x="224" y="142" fill="#0070c0" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Origin (0,0,0)</text>
+              </g>
+
+              <!-- Step 2: 3D Extruded Solid Body -->
+              <g id="partSolid" opacity="0">
+                <!-- Extruded Side Depth (22px offset) -->
+                <path d="M 148 111 L 413 81 Q 473 76 493 131 L 513 206 Q 518 241 478 248 L 368 248 Q 333 248 313 221 L 193 231 Q 128 234 123 171 Q 120 121 148 111 Z"
+                      fill="#64748b" stroke="#475569" stroke-width="2" />
+                <!-- Top Face -->
+                <path d="M 130 95 L 395 65 Q 455 60 475 115 L 495 190 Q 500 225 460 232 L 350 232 Q 315 232 295 205 L 175 215 Q 110 218 105 155 Q 102 105 130 95 Z"
+                      fill="url(#metalTop)" stroke="#334155" stroke-width="2.2" />
+              </g>
+
+              <!-- Step 3: Main Thru-Axle Hole (radius animates 26 -> 34 on ECN) -->
+              <g id="partHole" opacity="0">
+                <circle id="partHoleBack" cx="216" cy="156" r="26" fill="#475569" />
+                <circle id="partHoleFront" cx="210" cy="150" r="26" fill="#f8fafc" stroke="#004a87" stroke-width="3" />
+                <!-- Dimension Callout -->
+                <line x1="210" y1="150" x2="210" y2="52" stroke="#0070c0" stroke-width="1.5" />
+                <rect id="partHoleBadge" x="150" y="24" width="120" height="28" rx="6" fill="#0070c0" />
+                <text id="partHoleText" x="210" y="43" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Ø 12.0 mm</text>
+              </g>
+
+              <!-- Step 4: Lightweight Pocket -->
+              <g id="partPocket" opacity="0">
+                <path id="partPocketShape" d="M 275 114 L 385 100 Q 418 98 424 128 L 430 162 Q 432 180 408 182 L 298 186 Q 272 184 270 158 Z"
+                      fill="#94a3b8" stroke="#475569" stroke-width="2" />
+                <path id="partPocketInner" d="M 284 122 L 385 109 Q 410 107 416 132 L 420 158 Q 422 172 403 174 L 302 177 Q 282 175 280 154 Z"
+                      fill="#cbd5e1" opacity="0.65" />
+                <text x="352" y="151" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">減重凹槽</text>
+              </g>
+
+              <!-- Step 5: Stress-Relief Fillets -->
+              <g id="partFillet" opacity="0">
+                <path d="M 275 114 L 385 100 Q 418 98 424 128 L 430 162 Q 432 180 408 182 L 298 186 Q 272 184 270 158 Z"
+                      fill="none" stroke="#00b0f0" stroke-width="4" filter="url(#glowCyan)" />
+                <path d="M 130 95 L 395 65 Q 455 60 475 115 L 495 190 Q 500 225 460 232 L 350 232 Q 315 232 295 205 L 175 215 Q 110 218 105 155 Q 102 105 130 95 Z"
+                      fill="none" stroke="#00b0f0" stroke-width="3" opacity="0.7" />
+                <rect x="442" y="42" width="116" height="28" rx="6" fill="#ecfeff" stroke="#00b0f0" stroke-width="1.5" />
+                <text x="500" y="61" text-anchor="middle" fill="#004a87" font-size="13" font-weight="700">圓角 R3.0 應力優化</text>
+              </g>
+
+              <!-- Step 6: Derailleur Hanger Thread & Mount Holes -->
+              <g id="partThread" opacity="0">
+                <circle cx="456" cy="198" r="14" fill="#f8fafc" stroke="#004a87" stroke-width="2.5" />
+                <circle cx="456" cy="198" r="18" fill="none" stroke="#0070c0" stroke-width="1.5" stroke-dasharray="4 3" />
+                <circle cx="145" cy="128" r="7" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+                <circle cx="148" cy="182" r="7" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+                <rect x="488" y="184" width="116" height="28" rx="6" fill="#004a87" />
+                <text x="546" y="203" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">M10×1.0 螺牙</text>
+              </g>
+            </g>
+
+            <!-- Bottom Comparison Strip: Good Feature Tree vs Bad Dump Solid -->
+            <g filter="url(#cardShadow)">
+              <rect x="492" y="472" width="360" height="112" rx="12" fill="#f0fdf4" stroke="#00b050" stroke-width="1.8" />
+              <text x="514" y="502" fill="#166534" font-size="16" font-weight="900">✓ 規範建模步驟（設計意圖清晰）</text>
+              <text x="514" y="528" fill="#14532d" font-size="13.5">• 修改關鍵尺寸，下游特徵自動聯動不破面</text>
+              <text x="514" y="551" fill="#14532d" font-size="13.5">• 同事或新人接手，5 分鐘看懂特徵邏輯</text>
+              <text x="514" y="572" fill="#166534" font-size="12.5" font-weight="700">→ 配合 PDM 才具備長期可維護性</text>
+
+              <rect x="872" y="472" width="360" height="112" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+              <text x="894" y="502" fill="#991b1b" font-size="16" font-weight="900">✕ 混亂步驟 / 無歷程死體</text>
+              <text x="894" y="528" fill="#7f1d1d" font-size="13.5">• 圓角打太早、父子參照錯亂，一改就全紅</text>
+              <text x="894" y="551" fill="#7f1d1d" font-size="13.5">• 原繪圖者離職後沒人敢改，被迫砍掉重畫</text>
+              <text x="894" y="572" fill="#b91c1c" font-size="12.5" font-weight="700">→ 企業知識資產無法沉澱</text>
+            </g>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- SCENE 3: 36s - 58s | Server Single-Part Versioning & Ind. -->
+          <!-- ========================================================= -->
+          <g id="scene3" opacity="0">
+            <!-- Top Center: PDM Server Vault -->
+            <g filter="url(#cardShadow)">
+              <rect x="44" y="96" width="760" height="310" rx="14" fill="#ffffff" stroke="#0070c0" stroke-width="2" />
+              <rect x="44" y="96" width="760" height="46" rx="14" fill="url(#navyGrad)" />
+              <rect x="44" y="128" width="760" height="14" fill="url(#navyGrad)" />
+              <text x="68" y="126" fill="#ffffff" font-size="17" font-weight="900">PDM 中央資料庫伺服器（Vault）· 單一零件獨立物件管理</text>
+              <text x="782" y="126" text-anchor="end" fill="#7dd3fc" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">SINGLE SOURCE OF TRUTH</text>
+            </g>
+
+            <!-- 4 Independent Part Objects inside Vault -->
+            <!-- Part 1: Head Tube -->
+            <g id="s3Part1" transform="translate(66,162)">
+              <rect width="168" height="222" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect x="12" y="12" width="144" height="28" rx="6" fill="#e2e8f0" />
+              <text x="84" y="31" text-anchor="middle" fill="#0f172a" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">P-1001</text>
+              <text x="84" y="64" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">頭管 Head Tube</text>
+              <!-- Mini cylinder icon -->
+              <rect x="64" y="78" width="40" height="54" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="1.5" />
+              <ellipse cx="84" cy="84" rx="20" ry="6" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" />
+              <rect x="26" y="148" width="116" height="26" rx="13" fill="#f0fdf4" stroke="#00b050" />
+              <text x="84" y="166" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">Rev A.2 · 已發行</text>
+              <text x="84" y="200" text-anchor="middle" fill="#64748b" font-size="12">獨立運作 · 不受影響</text>
+            </g>
+
+            <!-- Part 2: Down Tube -->
+            <g id="s3Part2" transform="translate(248,162)">
+              <rect width="168" height="222" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect x="12" y="12" width="144" height="28" rx="6" fill="#e2e8f0" />
+              <text x="84" y="31" text-anchor="middle" fill="#0f172a" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">P-1002</text>
+              <text x="84" y="64" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">下管 Down Tube</text>
+              <!-- Mini angled tube -->
+              <path d="M 46 122 L 112 84 L 124 102 L 58 140 Z" fill="#94a3b8" stroke="#475569" stroke-width="1.5" />
+              <rect x="26" y="148" width="116" height="26" rx="13" fill="#f0fdf4" stroke="#00b050" />
+              <text x="84" y="166" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">Rev A.1 · 已發行</text>
+              <text x="84" y="200" text-anchor="middle" fill="#64748b" font-size="12">獨立運作 · 不受影響</text>
+            </g>
+
+            <!-- Part 3: Rear Dropout (ACTIVE FOCUS PART!) -->
+            <g id="s3Part3" transform="translate(430,162)">
+              <rect id="s3Part3Bg" width="176" height="222" rx="10" fill="#eff6ff" stroke="#0070c0" stroke-width="2.5" />
+              <rect x="12" y="12" width="152" height="28" rx="6" fill="#0070c0" />
+              <text x="88" y="31" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">P-1003（獨立管控）</text>
+              <text x="88" y="64" text-anchor="middle" fill="#004a87" font-size="15" font-weight="900">後勾爪 Dropout</text>
+              <!-- Mini dropout icon -->
+              <path d="M 52 92 L 116 84 L 128 118 L 96 124 L 62 122 Z" fill="url(#blueMetal)" stroke="#004a87" stroke-width="1.5" />
+              <circle cx="72" cy="106" r="8" fill="#ffffff" stroke="#004a87" stroke-width="2" />
+              <!-- Lock / Status Pill -->
+              <rect id="s3Part3Pill" x="18" y="146" width="140" height="28" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+              <text id="s3Part3Status" x="88" y="165" text-anchor="middle" fill="#b45309" font-size="12.5" font-weight="900">🔒 簽出鎖定 (Eng A)</text>
+              <text id="s3Part3Ver" x="88" y="202" text-anchor="middle" fill="#004a87" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">A.1 → A.2 → A.3</text>
+            </g>
+
+            <!-- Part 4: BB Shell -->
+            <g id="s3Part4" transform="translate(620,162)">
+              <rect width="164" height="222" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect x="12" y="12" width="140" height="28" rx="6" fill="#e2e8f0" />
+              <text x="82" y="31" text-anchor="middle" fill="#0f172a" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">P-1004</text>
+              <text x="82" y="64" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">五通殼 BB Shell</text>
+              <circle cx="82" cy="108" r="24" fill="#94a3b8" stroke="#475569" stroke-width="1.5" />
+              <circle cx="82" cy="108" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5" />
+              <rect x="24" y="148" width="116" height="26" rx="13" fill="#f0fdf4" stroke="#00b050" />
+              <text x="82" y="166" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">Rev B.1 · 已發行</text>
+              <text x="82" y="200" text-anchor="middle" fill="#64748b" font-size="12">獨立運作 · 不受影響</text>
+            </g>
+
+            <!-- Bottom Left: Version Iteration History Timeline for P-1003 -->
+            <g filter="url(#cardShadow)">
+              <rect x="44" y="426" width="760" height="162" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="68" y="458" fill="#004a87" font-size="16" font-weight="900">P-1003 單一零件小版迭代紀錄（Iteration History）— 每次簽入皆留存可回溯快照</text>
+
+              <!-- Iteration Connector Line -->
+              <line x1="140" y1="518" x2="680" y2="518" stroke="#cbd5e1" stroke-width="4" />
+              <line id="s3IterLine" x1="140" y1="518" x2="140" y2="518" stroke="#0070c0" stroke-width="4" />
+
+              <!-- A.1 -->
+              <g id="s3Ver1" transform="translate(140,518)">
+                <circle r="24" fill="#0070c0" />
+                <text y="5" text-anchor="middle" fill="#fff" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">A.1</text>
+                <text y="44" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">初版建構</text>
+              </g>
+
+              <!-- A.2 -->
+              <g id="s3Ver2" transform="translate(360,518)" opacity="0.3">
+                <circle r="24" fill="#0070c0" />
+                <text y="5" text-anchor="middle" fill="#fff" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">A.2</text>
+                <text y="44" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">軸孔改 Ø14mm</text>
+              </g>
+
+              <!-- A.3 -->
+              <g id="s3Ver3" transform="translate(580,518)" opacity="0.3">
+                <circle r="24" fill="#00b050" />
+                <text y="5" text-anchor="middle" fill="#fff" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">A.3</text>
+                <text y="44" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">簽入完成 · 待審</text>
+              </g>
+
+              <!-- Rollback badge -->
+              <g id="s3Rollback" transform="translate(656,488)" opacity="0">
+                <rect width="128" height="58" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+                <text x="64" y="25" text-anchor="middle" fill="#004a87" font-size="13" font-weight="900">↺ 隨時回溯</text>
+                <text x="64" y="45" text-anchor="middle" fill="#475569" font-size="11.5">免另存 _v2_final</text>
+              </g>
+            </g>
+
+            <!-- Right Column: Check-Out Lock + Where-Used Assemblies -->
+            <g filter="url(#cardShadow)">
+              <!-- Engineers Card -->
+              <rect x="830" y="96" width="406" height="214" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="854" y="130" fill="#004a87" font-size="16" font-weight="900">簽出 / 簽入（Check-Out / Check-In）</text>
+
+              <g transform="translate(854,148)">
+                <rect width="358" height="64" rx="10" fill="#eff6ff" stroke="#0070c0" stroke-width="1.5" />
+                <text x="16" y="26" fill="#004a87" font-size="14.5" font-weight="900">工程師 A（寫入鎖定 P-1003）</text>
+                <text id="s3EngAText" x="16" y="48" fill="#334155" font-size="13">僅鎖定單一零件修改，不影響其他人改車架其他部位</text>
+              </g>
+
+              <g transform="translate(854,226)">
+                <rect width="358" height="64" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="16" y="26" fill="#475569" font-size="14.5" font-weight="900">工程師 B（唯讀檢視）</text>
+                <text id="s3EngBText" x="16" y="48" fill="#64748b" font-size="13">可開啟組裝體參考最新穩定版，系統自動防止覆蓋</text>
+              </g>
+
+              <!-- Where-Used Card -->
+              <rect x="830" y="330" width="406" height="258" rx="14" fill="#ffffff" stroke="#00b0f0" stroke-width="2" />
+              <text x="854" y="364" fill="#004a87" font-size="16" font-weight="900">Where-Used 反查與多組裝體共用</text>
+              <text x="854" y="388" fill="#475569" font-size="13">P-1003 僅存一份主檔，多款車架以「參照」引用：</text>
+
+              <g id="s3WU1" transform="translate(854,406)">
+                <rect width="358" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="700">🚲 公路車架 ASM-Road-2026</text>
+                <text id="s3WU1Tag" x="342" y="29" text-anchor="end" fill="#64748b" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700">引用 A.1</text>
+              </g>
+              <g id="s3WU2" transform="translate(854,464)">
+                <rect width="358" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="700">🚲 礫石車架 ASM-Gravel-2026</text>
+                <text id="s3WU2Tag" x="342" y="29" text-anchor="end" fill="#64748b" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700">引用 A.1</text>
+              </g>
+              <g id="s3WU3" transform="translate(854,522)">
+                <rect width="358" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <text x="16" y="29" fill="#0f172a" font-size="14" font-weight="700">🔧 焊接校驗治具 JIG-Dropout</text>
+                <text id="s3WU3Tag" x="342" y="29" text-anchor="end" fill="#64748b" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700">引用 A.1</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- SCENE 4: 58s - 76s | Lifecycle & E-Sign Release Workflow  -->
+          <!-- ========================================================= -->
+          <g id="scene4" opacity="0">
+            <!-- Top Lifecycle Pipeline Card -->
+            <g filter="url(#cardShadow)">
+              <rect x="48" y="102" width="1184" height="226" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="76" y="140" fill="#004a87" font-size="18" font-weight="900">受控生命週期狀態機（Lifecycle State Machine）— 未經簽核無法流出</text>
+
+              <!-- Pipeline Track -->
+              <line x1="175" y1="224" x2="1095" y2="224" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round" />
+              <line id="s4PipeFill" x1="175" y1="224" x2="175" y2="224" stroke="#0070c0" stroke-width="8" stroke-linecap="round" />
+
+              <!-- Node 1: WIP -->
+              <g id="s4Node1" transform="translate(175,224)">
+                <rect x="-94" y="-44" width="188" height="88" rx="12" fill="#eff6ff" stroke="#0070c0" stroke-width="2.5" />
+                <text y="-10" text-anchor="middle" fill="#004a87" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">WIP 設計中</text>
+                <text y="16" text-anchor="middle" fill="#0070c0" font-size="13.5" font-weight="700">P-1003 Rev A.3</text>
+                <text y="34" text-anchor="middle" fill="#64748b" font-size="11.5">僅研發人員可編輯</text>
+              </g>
+
+              <!-- Node 2: In Review -->
+              <g id="s4Node2" transform="translate(480,224)" opacity="0.45">
+                <rect x="-102" y="-44" width="204" height="88" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+                <text y="-10" text-anchor="middle" fill="#92400e" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">In Review 審查中</text>
+                <text y="16" text-anchor="middle" fill="#b45309" font-size="13.5" font-weight="700">電子簽核流程啟動</text>
+                <text y="34" text-anchor="middle" fill="#78350f" font-size="11.5">檔案暫時凍結防偷改</text>
+              </g>
+
+              <!-- Node 3: Released -->
+              <g id="s4Node3" transform="translate(795,224)" opacity="0.45">
+                <rect x="-102" y="-44" width="204" height="88" rx="12" fill="#f0fdf4" stroke="#00b050" stroke-width="2.5" />
+                <text y="-10" text-anchor="middle" fill="#166534" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">Released 正式發行</text>
+                <text y="16" text-anchor="middle" fill="#00b050" font-size="14" font-weight="900">自動升大版 → Rev B</text>
+                <text y="34" text-anchor="middle" fill="#166534" font-size="11.5">永久唯讀 · 工廠可採購</text>
+              </g>
+
+              <!-- Node 4: Obsolete -->
+              <g id="s4Node4" transform="translate(1095,224)" opacity="0.45">
+                <rect x="-92" y="-44" width="184" height="88" rx="12" fill="#fef2f2" stroke="#94a3b8" stroke-width="2" />
+                <text y="-10" text-anchor="middle" fill="#64748b" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700">Obsolete 作廢</text>
+                <text y="16" text-anchor="middle" fill="#dc2626" font-size="13.5" font-weight="700">舊版 Rev A 自動失效</text>
+                <text y="34" text-anchor="middle" fill="#64748b" font-size="11.5">留存稽核紀錄</text>
+              </g>
+            </g>
+
+            <!-- Bottom Left: E-Signature Checklist -->
+            <g filter="url(#cardShadow)">
+              <rect x="48" y="352" width="560" height="236" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="74" y="388" fill="#004a87" font-size="17" font-weight="900">線上圖面審查與電子簽核（取代紙本跑單）</text>
+
+              <g id="s4Sign1" transform="translate(74,408)">
+                <rect width="508" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <circle cx="24" cy="23" r="12" fill="#cbd5e1" class="sign-dot" />
+                <text x="24" y="28" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">✓</text>
+                <text x="48" y="28" fill="#0f172a" font-size="14.5" font-weight="700">1. 機構主管審查：公差標註與特徵步驟檢查</text>
+                <text x="492" y="28" text-anchor="end" fill="#64748b" font-size="12.5" class="sign-tag">待簽核</text>
+              </g>
+
+              <g id="s4Sign2" transform="translate(74,464)">
+                <rect width="508" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <circle cx="24" cy="23" r="12" fill="#cbd5e1" class="sign-dot" />
+                <text x="24" y="28" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">✓</text>
+                <text x="48" y="28" fill="#0f172a" font-size="14.5" font-weight="700">2. 製程 / DFM 審查：CNC 刀具半徑與夾持確認</text>
+                <text x="492" y="28" text-anchor="end" fill="#64748b" font-size="12.5" class="sign-tag">待簽核</text>
+              </g>
+
+              <g id="s4Sign3" transform="translate(74,520)">
+                <rect width="508" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+                <circle cx="24" cy="23" r="12" fill="#cbd5e1" class="sign-dot" />
+                <text x="24" y="28" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">✓</text>
+                <text x="48" y="28" fill="#0f172a" font-size="14.5" font-weight="700">3. 研發經理核准：正式發行 Rev B 並生效</text>
+                <text x="492" y="28" text-anchor="end" fill="#64748b" font-size="12.5" class="sign-tag">待簽核</text>
+              </g>
+            </g>
+
+            <!-- Bottom Right: Automated Watermarked PDF & STEP Output -->
+            <g filter="url(#cardShadow)">
+              <rect x="632" y="352" width="600" height="236" rx="14" fill="#ffffff" stroke="#00b050" stroke-width="2" />
+              <text x="658" y="388" fill="#166534" font-size="17" font-weight="900">伺服器自動轉檔與浮水印保護（Zero Manual Export）</text>
+
+              <!-- Blueprint Sheet Preview -->
+              <g id="s4Blueprint" transform="translate(658,408)" opacity="0.35">
+                <rect width="320" height="160" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.8" />
+                <!-- Technical drawing outline -->
+                <rect x="14" y="14" width="292" height="132" fill="none" stroke="#94a3b8" stroke-width="1" />
+                <path d="M 54 62 L 156 50 L 176 96 L 130 104 L 68 102 Z" fill="none" stroke="#0f172a" stroke-width="2" />
+                <circle cx="84" cy="80" r="14" fill="none" stroke="#0070c0" stroke-width="1.8" />
+                <line x1="84" y1="60" x2="84" y2="100" stroke="#0070c0" stroke-width="1" stroke-dasharray="3 2" />
+                <text x="195" y="68" fill="#334155" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">Ø14.0 ±0.02</text>
+                <text x="195" y="88" fill="#334155" font-family="Space Grotesk, sans-serif" font-size="11">AL6061-T6</text>
+                <!-- Title block -->
+                <rect x="176" y="112" width="130" height="34" fill="#e2e8f0" stroke="#64748b" />
+                <text x="184" y="128" fill="#0f172a" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">P-1003 | REV B</text>
+                <text x="184" y="141" fill="#475569" font-size="9.5">2026-12-08 SIGNED</text>
+
+                <!-- Diagonal Watermark Stamp -->
+                <g id="s4Watermark" transform="translate(160,82) rotate(-18)" opacity="0">
+                  <rect x="-112" y="-22" width="224" height="44" rx="6" fill="rgba(0,176,80,0.14)" stroke="#00b050" stroke-width="3" />
+                  <text x="0" y="7" text-anchor="middle" fill="#00b050" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5">RELEASED · REV B</text>
+                </g>
+              </g>
+
+              <!-- Auto Generated Output Badges -->
+              <g id="s4Outputs" transform="translate(998,408)" opacity="0.35">
+                <rect width="208" height="46" rx="8" fill="#f0fdf4" stroke="#00b050" />
+                <text x="16" y="28" fill="#166534" font-size="14" font-weight="900">📄 2D 受控 PDF + 浮水印</text>
+
+                <rect y="57" width="208" height="46" rx="8" fill="#eff6ff" stroke="#0070c0" />
+                <text x="16" y="85" fill="#004a87" font-size="14" font-weight="900">🧊 3D 標準 STEP / JT</text>
+
+                <rect y="114" width="208" height="46" rx="8" fill="#ecfeff" stroke="#00b0f0" />
+                <text x="16" y="142" fill="#0369a1" font-size="14" font-weight="900">📋 eBOM 自動更新同步</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- SCENE 5: 76s - 93s | SSOT & ECR/ECO Ripple Distribution   -->
+          <!-- ========================================================= -->
+          <g id="scene5" opacity="0">
+            <!-- Center Hub: PDM SSOT Vault -->
+            <g filter="url(#cardShadow)">
+              <circle cx="640" cy="340" r="118" fill="url(#navyGrad)" />
+              <circle id="s5Pulse1" cx="640" cy="340" r="126" fill="none" stroke="#00b0f0" stroke-width="3" opacity="0.6" />
+              <circle id="s5Pulse2" cx="640" cy="340" r="142" fill="none" stroke="#00b0f0" stroke-width="2" opacity="0.3" />
+              <text x="640" y="314" text-anchor="middle" fill="#7dd3fc" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">SINGLE SOURCE OF TRUTH</text>
+              <text x="640" y="346" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900">PDM 單一資料源</text>
+              <rect x="572" y="366" width="136" height="30" rx="15" fill="#00b050" />
+              <text x="640" y="386" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">P-1003 · REV B</text>
+            </g>
+
+            <!-- 4 Radiating Lines & Moving Data Pulses -->
+            <g stroke="#0070c0" stroke-width="3" fill="none">
+              <path d="M 526 290 L 388 210" marker-end="url(#arrowBlue)" />
+              <path d="M 754 290 L 892 210" marker-end="url(#arrowBlue)" />
+              <path d="M 526 390 L 388 470" marker-end="url(#arrowBlue)" />
+              <path d="M 754 390 L 892 470" marker-end="url(#arrowBlue)" />
+            </g>
+
+            <!-- Animated Data Dots on the 4 Paths -->
+            <circle id="s5Dot1" cx="526" cy="290" r="8" fill="#00b0f0" filter="url(#glowCyan)" />
+            <circle id="s5Dot2" cx="754" cy="290" r="8" fill="#00b0f0" filter="url(#glowCyan)" />
+            <circle id="s5Dot3" cx="526" cy="390" r="8" fill="#00b0f0" filter="url(#glowCyan)" />
+            <circle id="s5Dot4" cx="754" cy="390" r="8" fill="#00b0f0" filter="url(#glowCyan)" />
+
+            <!-- Top-Left: Purchasing / Suppliers -->
+            <g id="s5Dept1" filter="url(#cardShadow)" transform="translate(56,112)">
+              <rect width="322" height="168" rx="14" fill="#ffffff" stroke="#0070c0" stroke-width="2" />
+              <rect width="322" height="40" rx="14" fill="#eff6ff" />
+              <text x="20" y="26" fill="#004a87" font-size="16" font-weight="900">📦 採購與外部供應商</text>
+              <text x="20" y="68" fill="#334155" font-size="14">• 權限控管：僅見已發行 Rev B 圖面</text>
+              <text x="20" y="94" fill="#334155" font-size="14">• 舊版 Rev A 自動隱藏並標記失效</text>
+              <rect x="20" y="114" width="282" height="36" rx="8" fill="#f0fdf4" stroke="#00b050" />
+              <text x="161" y="137" text-anchor="middle" fill="#166534" font-size="13.5" font-weight="700">✓ 杜絕叫錯料、發錯包</text>
+            </g>
+
+            <!-- Top-Right: Manufacturing / CNC -->
+            <g id="s5Dept2" filter="url(#cardShadow)" transform="translate(902,112)">
+              <rect width="322" height="168" rx="14" fill="#ffffff" stroke="#0070c0" stroke-width="2" />
+              <rect width="322" height="40" rx="14" fill="#eff6ff" />
+              <text x="20" y="26" fill="#004a87" font-size="16" font-weight="900">🏭 廠內製造與海外組裝廠</text>
+              <text x="20" y="68" fill="#334155" font-size="14">• 全球同步存取同一版次 STEP / PDF</text>
+              <text x="20" y="94" fill="#334155" font-size="14">• 現場掃碼核對版次，不再靠口頭確認</text>
+              <rect x="20" y="114" width="282" height="36" rx="8" fill="#f0fdf4" stroke="#00b050" />
+              <text x="161" y="137" text-anchor="middle" fill="#166534" font-size="13.5" font-weight="700">✓ 0 錯版加工與模具報廢</text>
+            </g>
+
+            <!-- Bottom-Left: QC / Inspection -->
+            <g id="s5Dept3" filter="url(#cardShadow)" transform="translate(56,410)">
+              <rect width="322" height="168" rx="14" fill="#ffffff" stroke="#0070c0" stroke-width="2" />
+              <rect width="322" height="40" rx="14" fill="#eff6ff" />
+              <text x="20" y="26" fill="#004a87" font-size="16" font-weight="900">🔍 品保 QC 與進料檢驗</text>
+              <text x="20" y="68" fill="#334155" font-size="14">• 依同版次公差與圖面執行量測</text>
+              <text x="20" y="94" fill="#334155" font-size="14">• 客訴或異常可 10 秒追溯簽核人與版次</text>
+              <rect x="20" y="114" width="282" height="36" rx="8" fill="#f0fdf4" stroke="#00b050" />
+              <text x="161" y="137" text-anchor="middle" fill="#166534" font-size="13.5" font-weight="700">✓ 符合 ISO 品質稽核要求</text>
+            </g>
+
+            <!-- Bottom-Right: PM & R&D ECO Notification -->
+            <g id="s5Dept4" filter="url(#cardShadow)" transform="translate(902,410)">
+              <rect width="322" height="168" rx="14" fill="#ffffff" stroke="#0070c0" stroke-width="2" />
+              <rect width="322" height="40" rx="14" fill="#eff6ff" />
+              <text x="20" y="26" fill="#004a87" font-size="16" font-weight="900">📣 PM 與跨部門 ECO 變更通知</text>
+              <text x="20" y="68" fill="#334155" font-size="14">• 自動列出所有受影響車款與治具清單</text>
+              <text x="20" y="94" fill="#334155" font-size="14">• ECR/ECO 變更生效即時推播通知</text>
+              <rect x="20" y="114" width="282" height="36" rx="8" fill="#f0fdf4" stroke="#00b050" />
+              <text x="161" y="137" text-anchor="middle" fill="#166534" font-size="13.5" font-weight="700">✓ 設變週期大幅縮短</text>
+            </g>
+
+            <!-- Top Status Pill -->
+            <g id="s5Banner" transform="translate(450,96)" opacity="0">
+              <rect width="380" height="40" rx="20" fill="#004a87" />
+              <text x="190" y="25" text-anchor="middle" fill="#ffffff" font-size="14.5" font-weight="700">ECO-2026-041 已生效 · 4 大部門同步更新</text>
+            </g>
+          </g>
+
+          <!-- ========================================================= -->
+          <!-- SCENE 6: 93s - 110s | Engineering Value KPIs & Closing    -->
+          <!-- ========================================================= -->
+          <g id="scene6" opacity="0">
+            <!-- Section Headline -->
+            <text x="640" y="134" text-anchor="middle" fill="#004a87" font-size="26" font-weight="900">PDM 對研發團隊的核心工程價值總結</text>
+            <text x="640" y="164" text-anchor="middle" fill="#475569" font-size="15.5">從「個人畫圖技巧」升級為「組織級可傳承的工程底盤」</text>
+
+            <!-- 4 KPI Cards -->
+            <g id="s6Card1" filter="url(#cardShadow)" transform="translate(56,196)" opacity="0">
+              <rect width="276" height="218" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect width="276" height="8" rx="4" fill="#0070c0" />
+              <text x="138" y="84" text-anchor="middle" fill="#0070c0" font-family="Space Grotesk, sans-serif" font-size="52" font-weight="700" id="s6Num1">0%</text>
+              <text x="138" y="122" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="900">回收非設計工時</text>
+              <text x="138" y="150" text-anchor="middle" fill="#475569" font-size="13">不再花時間找圖、比對版次</text>
+              <text x="138" y="172" text-anchor="middle" fill="#475569" font-size="13">與重工補救（PTC 產業數據）</text>
+              <text x="138" y="200" text-anchor="middle" fill="#0070c0" font-size="12" font-weight="700">專注創新與結構優化</text>
+            </g>
+
+            <g id="s6Card2" filter="url(#cardShadow)" transform="translate(352,196)" opacity="0">
+              <rect width="276" height="218" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect width="276" height="8" rx="4" fill="#00b050" />
+              <text x="138" y="84" text-anchor="middle" fill="#00b050" font-family="Space Grotesk, sans-serif" font-size="52" font-weight="700">0 次</text>
+              <text x="138" y="122" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="900">根除錯版品質事故</text>
+              <text x="138" y="150" text-anchor="middle" fill="#475569" font-size="13">簽核發行自動壓浮水印與作廢</text>
+              <text x="138" y="172" text-anchor="middle" fill="#475569" font-size="13">舊版，採購與工廠只拿正確圖</text>
+              <text x="138" y="200" text-anchor="middle" fill="#00b050" font-size="12" font-weight="700">守住模具與量產品質底線</text>
+            </g>
+
+            <g id="s6Card3" filter="url(#cardShadow)" transform="translate(648,196)" opacity="0">
+              <rect width="276" height="218" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect width="276" height="8" rx="4" fill="#00b0f0" />
+              <text x="138" y="84" text-anchor="middle" fill="#0070c0" font-family="Space Grotesk, sans-serif" font-size="52" font-weight="700" id="s6Num3">0%</text>
+              <text x="138" y="122" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="900">特徵與版次可追溯</text>
+              <text x="138" y="150" text-anchor="middle" fill="#475569" font-size="13">規範 3D 建模步驟＋單一零件</text>
+              <text x="138" y="172" text-anchor="middle" fill="#475569" font-size="13">獨立版本庫，新人接手秒懂</text>
+              <text x="138" y="200" text-anchor="middle" fill="#0070c0" font-size="12" font-weight="700">設計資產真正留在公司</text>
+            </g>
+
+            <g id="s6Card4" filter="url(#cardShadow)" transform="translate(944,196)" opacity="0">
+              <rect width="276" height="218" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect width="276" height="8" rx="4" fill="#004a87" />
+              <text x="138" y="84" text-anchor="middle" fill="#004a87" font-size="40" font-weight="900">全球同步</text>
+              <text x="138" y="122" text-anchor="middle" fill="#0f172a" font-size="17" font-weight="900">跨據點即時協作</text>
+              <text x="138" y="150" text-anchor="middle" fill="#475569" font-size="13">台灣研發 × 海外製造基地</text>
+              <text x="138" y="172" text-anchor="middle" fill="#475569" font-size="13">Where-Used 反查與 ECO 連動</text>
+              <text x="138" y="200" text-anchor="middle" fill="#004a87" font-size="12" font-weight="700">加速新車款上市時程</text>
+            </g>
+
+            <!-- Closing Synthesis Banner -->
+            <g id="s6Closing" filter="url(#cardShadow)" transform="translate(56,442)" opacity="0">
+              <rect width="1164" height="134" rx="14" fill="url(#navyGrad)" />
+              <rect x="0" y="0" width="10" height="134" rx="4" fill="#00b0f0" />
+              <text x="44" y="48" fill="#7dd3fc" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" letter-spacing="1">ENGINEERING CONCLUSION · 導入 PDM 的本質</text>
+              <text x="44" y="86" fill="#ffffff" font-size="24" font-weight="900">規範 3D 畫圖步驟 × 伺服器單一零件獨立版控 ＝ 零錯版、可傳承的研發競爭力</text>
+              <text x="44" y="114" fill="#e0f2fe" font-size="14.5">讓每一份 3D 模型不只是個人電腦裡的檔案，而是全公司可信賴、可複用、可追溯的工程資產。</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Timed Subtitle / Narration Overlay -->
+        <div class="subtitle-overlay" id="subtitleBox">
+          <span class="subtitle-text" id="subtitleText">在沒有 PDM 的環境裡，工程師靠資料夾與檔名管理版本，卻常陷入 _final_NEW 的混亂。</span>
+          <span class="subtitle-tag" id="subtitleTag">01 痛點</span>
+        </div>
+
+        <!-- Center Play/Replay Overlay -->
+        <button id="centerPlayBtn" class="center-play-btn" type="button" aria-label="播放或重播動畫">
+          <span class="center-play-circle">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#ffffff">
+              <polygon points="7,4 20,12 7,20" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Control Bar -->
+      <div class="control-bar">
+        <div class="scrubber-row">
+          <div class="timeline-track" id="timelineTrack" role="slider" aria-label="動畫時間軸" aria-valuemin="0" aria-valuemax="110" aria-valuenow="0" tabindex="0">
+            <div class="timeline-rail">
+              <div class="timeline-fill" id="timelineFill"></div>
+              <div class="timeline-markers" id="timelineMarkers"></div>
+            </div>
+            <div class="timeline-thumb" id="timelineThumb"></div>
+          </div>
+          <div class="time-readout" id="timeReadout">00:00 / 01:50</div>
+        </div>
+
+        <div class="controls-row">
+          <div class="controls-left">
+            <button id="btnPlayPause" class="ctrl-btn primary" type="button">⏸ 暫停</button>
+            <button id="btnReplay" class="ctrl-btn" type="button">↺ 重播</button>
+            <button id="btnSpeed" class="ctrl-btn" type="button" title="切換播放倍速">1.0x</button>
+            <button id="btnVoice" class="ctrl-btn" type="button" title="切換瀏覽器中文語音旁白">🔇 語音關</button>
+          </div>
+          <div class="controls-right">
+            <span class="scene-pill-current" id="scenePill">章節 1/6：檔案散落與版本災難</span>
+            <button id="btnFullscreen" class="ctrl-btn" type="button">⛶ 全螢幕</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Chapter Storyboard Strip -->
+    <section class="chapters-grid" id="chaptersGrid" aria-label="動畫章節跳轉"></section>
+
+    <!-- Embed Code Helper Panel -->
+    <section class="embed-panel">
+      <div>
+        <h3>iframe 鑲嵌模式（可直接嵌入簡報、Notion、公司內網）</h3>
+        <p>加上 <code>?embed=1</code> 會隱藏頂部導覽列與外框，只保留 16:9 動畫舞台與播放器控制列。</p>
+      </div>
+      <div class="embed-code-box" id="embedCodeBox"></div>
+      <button id="copyEmbedBottom" class="btn-embed-copy" type="button">複製鑲嵌碼</button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const DURATION = 110; // Total length: 110 seconds (within 100-120s)
+
+      const SCENES = [
+        { id: 1, start: 0,  end: 15, tag: "01 痛點", title: "沒有 PDM 的研發日常：檔案散落與版本災難", short: "檔案散落與版本災難", desc: "NAS 命名混亂、互相覆蓋與錯版流出風險" },
+        { id: 2, start: 15, end: 36, tag: "02 建模步驟", title: "3D 畫圖步驟（特徵樹）的重要性：可維護的參數基因", short: "3D 畫圖步驟與特徵樹", desc: "基準→拉伸→孔位→凹槽→圓角→螺牙的參數連動" },
+        { id: 3, start: 36, end: 58, tag: "03 單一零件", title: "伺服器單一零件版本管控與獨立性（Check-Out & Where-Used）", short: "單一零件版控與獨立性", desc: "單件簽出鎖定、A.1→A.3 迭代與多車款共用反查" },
+        { id: 4, start: 58, end: 76, tag: "04 簽核發行", title: "生命週期狀態機與受控發行（WIP → Released）", short: "生命週期與簽核發行", desc: "電子簽核升版 Rev B，自動產出浮水印 PDF 與 STEP" },
+        { id: 5, start: 76, end: 93, tag: "05 跨部門同步", title: "單一資料源（SSOT）與 ECR/ECO 跨部門連動", short: "SSOT 與跨部門連動", desc: "採購、工廠、品保、PM 即時同步最新受控圖面" },
+        { id: 6, start: 93, end: 110, tag: "06 工程價值", title: "PDM 對研發團隊的四大工程價值總結", short: "PDM 四大工程價值", desc: "回收 25% 非設計工時、零錯版、知識傳承與全球同步" }
+      ];
+
+      const CAPTIONS = [
+        { t: 0,   text: "在沒有 PDM 的環境裡，研發檔案散落本機與 NAS，檔名加上 _final_NEW 卻依然無法保證版次正確。" },
+        { t: 7,   text: "兩位工程師同時修改容易互相覆蓋；一旦舊版 PDF 透過 Email 流到工廠，就會造成整批錯版加工與報廢。" },
+        { t: 15,  text: "導入 PDM 之前，首先必須建立正確的 3D 建模觀念：規範的特徵樹（Feature Tree）順序，是零件的參數基因。" },
+        { t: 22,  text: "依序建立基準草圖、主體拉伸、關鍵軸孔、輕量凹槽，最後才加應力圓角與螺牙，能確保幾何拓撲穩定。" },
+        { t: 29,  text: "當需求變更將軸孔從 Ø12 改為 Ø14mm 時，下游凹槽與圓角會自動安全重算，讓接手工程師 5 分鐘就能維護。" },
+        { t: 36,  text: "接著進入 PDM 伺服器核心：每個 3D 零件都是獨立受控的資料庫物件，不會因為改一個小零件就鎖住整台車架。" },
+        { t: 44,  text: "工程師 A 簽出（Check-Out）後勾爪 P-1003 時，系統只鎖定這顆零件；其他零件維持獨立運作，同事則以唯讀檢視防覆蓋。" },
+        { t: 51,  text: "每次簽入自動累積 A.1→A.2→A.3 歷史快照可隨時回溯，並透過 Where-Used 反查，同步更新所有引用此零件的車款與治具。" },
+        { t: 58,  text: "設計完成後，零件進入受控生命週期：從 WIP 設計中提交至 In Review 審查中，檔案隨即凍結防止審核期間被偷改。" },
+        { t: 65,  text: "機構主管、製程 DFM 與研發經理完成線上電子簽核後，系統自動將小版升為正式發行大版 Rev B，並將舊版 Rev A 作廢。" },
+        { t: 71,  text: "伺服器同步自動轉出帶浮水印的 2D PDF、3D STEP 與最新 eBOM，徹底免除人工手動轉檔出錯的風險。" },
+        { t: 76,  text: "發行後的 Rev B 成為全公司唯一資料源（SSOT），採購、製造工廠、品保 QC 與 PM 立即同步取得正確圖面。" },
+        { t: 85,  text: "透過 ECR/ECO 變更連動，系統自動盤點受影響車款並即時通知跨部門，終結口頭通知與多版本並存的混亂。" },
+        { t: 93,  text: "總結 PDM 的工程價值：回收高達 25% 找圖與重工時間、根除錯版品質事故，並讓 3D 設計意圖與版次 100% 可追溯。" },
+        { t: 102, text: "規範 3D 畫圖步驟加上伺服器單一零件版控，正是打造可傳承、零錯版、全球同步研發底盤的關鍵一步。" }
+      ];
+
+      // URL params
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed = params.get("embed") === "1";
+      const startParam = parseFloat(params.get("t"));
+      const autoplayParam = params.get("autoplay");
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (isEmbed) document.body.classList.add("embed-mode");
+
+      // Elements
+      const el = (id) => document.getElementById(id);
+      const hdrSceneBadge = el("hdrSceneBadge");
+      const hdrSceneTitle = el("hdrSceneTitle");
+      const hdrTimer = el("hdrTimer");
+      const subtitleText = el("subtitleText");
+      const subtitleTag = el("subtitleTag");
+      const timelineTrack = el("timelineTrack");
+      const timelineFill = el("timelineFill");
+      const timelineThumb = el("timelineThumb");
+      const timelineMarkers = el("timelineMarkers");
+      const timeReadout = el("timeReadout");
+      const btnPlayPause = el("btnPlayPause");
+      const btnReplay = el("btnReplay");
+      const btnSpeed = el("btnSpeed");
+      const btnVoice = el("btnVoice");
+      const btnFullscreen = el("btnFullscreen");
+      const centerPlayBtn = el("centerPlayBtn");
+      const scenePill = el("scenePill");
+      const chaptersGrid = el("chaptersGrid");
+      const embedCodeBox = el("embedCodeBox");
+
+      // Playback state
+      let currentTime = Number.isFinite(startParam) ? Math.max(0, Math.min(DURATION, startParam)) : 0;
+      let playing = autoplayParam === "0" ? false : true;
+      const speeds = [0.75, 1, 1.25, 1.5];
+      let speedIdx = 1;
+      let voiceEnabled = false;
+      let lastCaptionIdx = -1;
+      let lastFrameMs = null;
+      let isDragging = false;
+
+      // Helpers
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * clamp01(t);
+      const easeOut = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+      const easeInOut = (t) => {
+        const x = clamp01(t);
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      };
+      const fmtTime = (sec) => {
+        const s = Math.floor(Math.max(0, sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      };
+
+      // Build timeline markers & chapter cards
+      SCENES.forEach((sc, idx) => {
+        if (idx > 0) {
+          const mk = document.createElement("div");
+          mk.className = "timeline-marker";
+          mk.style.left = ((sc.start / DURATION) * 100) + "%";
+          timelineMarkers.appendChild(mk);
+        }
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "chapter-card";
+        card.dataset.scene = sc.id;
+        card.innerHTML =
+          '<div class="chapter-time">' + fmtTime(sc.start) + ' – ' + fmtTime(sc.end) + '</div>' +
+          '<div class="chapter-title">' + sc.id + '. ' + sc.short + '</div>' +
+          '<div class="chapter-desc">' + sc.desc + '</div>';
+        card.addEventListener("click", () => {
+          seekTo(sc.start + 0.05);
+          if (!playing) setPlaying(true);
+        });
+        chaptersGrid.appendChild(card);
+      });
+
+      // Embed snippet setup
+      const embedUrl = "https://pc007ya.github.io/PDMLAB/pdm-animation.html?embed=1";
+      const embedSnippet = '<iframe src="' + embedUrl + '" width="100%" style="aspect-ratio:16/9;border:0;border-radius:12px;" allowfullscreen loading="lazy"></iframe>';
+      embedCodeBox.textContent = embedSnippet;
+
+      function copyEmbed(btn) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(embedSnippet).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = "✓ 已複製鑲嵌碼";
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+          });
+        }
+      }
+      el("copyEmbedTop").addEventListener("click", function () { copyEmbed(this); });
+      el("copyEmbedBottom").addEventListener("click", function () { copyEmbed(this); });
+
+      // Optional browser TTS narration
+      function speakCaption(text) {
+        if (!voiceEnabled || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "zh-TW";
+          u.rate = speeds[speedIdx] * 1.05;
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+
+      // Deterministic Render Engine
+      function render(t) {
+        // Determine active scene
+        let scene = SCENES[SCENES.length - 1];
+        for (let i = 0; i < SCENES.length; i++) {
+          if (t >= SCENES[i].start && t < SCENES[i].end) {
+            scene = SCENES[i];
+            break;
+          }
+        }
+
+        // Update Header & Controls
+        hdrSceneBadge.textContent = "SCENE 0" + scene.id + " / 06";
+        hdrSceneTitle.textContent = scene.title;
+        const timeStr = fmtTime(t) + " / " + fmtTime(DURATION);
+        hdrTimer.textContent = timeStr;
+        timeReadout.textContent = timeStr;
+        scenePill.textContent = "章節 " + scene.id + "/6：" + scene.short;
+        subtitleTag.textContent = scene.tag;
+
+        const pct = (t / DURATION) * 100;
+        timelineFill.style.width = pct + "%";
+        timelineThumb.style.left = pct + "%";
+        timelineTrack.setAttribute("aria-valuenow", String(Math.round(t)));
+
+        // Active chapter highlight
+        const cards = chaptersGrid.querySelectorAll(".chapter-card");
+        cards.forEach((c) => {
+          c.classList.toggle("active", Number(c.dataset.scene) === scene.id);
+        });
+
+        // Update Caption
+        let capIdx = 0;
+        for (let i = 0; i < CAPTIONS.length; i++) {
+          if (t >= CAPTIONS[i].t) capIdx = i;
+        }
+        if (capIdx !== lastCaptionIdx) {
+          lastCaptionIdx = capIdx;
+          subtitleText.textContent = CAPTIONS[capIdx].text;
+          if (playing && voiceEnabled) speakCaption(CAPTIONS[capIdx].text);
+        }
+
+        // Cross-fade scene groups
+        SCENES.forEach((sc) => {
+          const g = el("scene" + sc.id);
+          const fadeIn = clamp01((t - sc.start) / 0.55);
+          const fadeOut = sc.id === SCENES.length ? 1 : clamp01((sc.end - t) / 0.45);
+          const vis = (t >= sc.start - 0.1 && t <= sc.end + 0.1) ? Math.min(fadeIn, fadeOut) : 0;
+          g.setAttribute("opacity", vis.toFixed(3));
+          g.style.display = vis > 0.005 ? "inline" : "none";
+        });
+
+        // --- SCENE 1 (0 - 15s) ---
+        if (t < 15.2) {
+          const lt = t;
+          // Stagger file rows
+          for (let i = 1; i <= 5; i++) {
+            const p = easeOut((lt - (i - 1) * 0.7) / 0.7);
+            const yBase = 168 + (i - 1) * 56;
+            const shake = (i === 5 && lt > 4.5 && !reducedMotion) ? Math.sin(lt * 18) * 2.5 : 0;
+            el("s1f" + i).setAttribute("opacity", p.toFixed(3));
+            el("s1f" + i).setAttribute("transform", "translate(" + (70 - (1 - p) * 24 + shake).toFixed(1) + "," + yBase + ")");
+          }
+          // Conflict banner
+          el("s1Conflict").setAttribute("opacity", easeOut((lt - 4.8) / 0.8).toFixed(3));
+          // Moving email packets
+          const p1 = (lt % 3.2) / 3.2;
+          el("s1Packet1").setAttribute("transform", "translate(" + lerp(540, 675, easeInOut(p1)).toFixed(1) + "," + lerp(246, 198, easeInOut(p1)).toFixed(1) + ")");
+          const p2 = ((lt + 1.4) % 3.2) / 3.2;
+          el("s1Packet2").setAttribute("transform", "translate(" + lerp(540, 675, easeInOut(p2)).toFixed(1) + "," + lerp(356, 390, easeInOut(p2)).toFixed(1) + ")");
+          // Wrong drawing stamp slams in at 8.5s
+          const sp = easeOut((lt - 8.5) / 0.45);
+          const scale = lerp(1.9, 1.0, sp);
+          el("s1Stamp").setAttribute("opacity", sp.toFixed(3));
+          el("s1Stamp").setAttribute("transform", "translate(1132,354) rotate(-10) scale(" + scale.toFixed(3) + ")");
+        }
+
+        // --- SCENE 2 (15 - 36s) ---
+        if (t >= 14.8 && t < 36.2) {
+          const lt = t - 15; // 0..21s
+          // Steps light up from 0s to 12s (every 2s)
+          const stepStart = [0.4, 2.4, 4.4, 6.4, 8.4, 10.4];
+          let activeSteps = 0;
+          for (let i = 0; i < 6; i++) {
+            const p = easeOut((lt - stepStart[i]) / 0.8);
+            if (p > 0.2) activeSteps = i + 1;
+            const g = el("s2Step" + (i + 1));
+            const box = g.querySelector(".step-box");
+            const dot = g.querySelector(".step-dot");
+            const num = g.querySelector(".step-num");
+            const isChanging = lt >= 13.0 && i >= 2;
+            const waveHighlight = isChanging && lt >= (13.0 + (i - 2) * 0.7) && lt < (14.4 + (i - 2) * 0.7);
+
+            if (waveHighlight) {
+              box.setAttribute("fill", "#ecfeff");
+              box.setAttribute("stroke", "#00b0f0");
+              box.setAttribute("stroke-width", "2.5");
+              dot.setAttribute("fill", "#00b0f0");
+              dot.setAttribute("stroke", "#0070c0");
+              num.setAttribute("fill", "#ffffff");
+            } else if (p > 0.5) {
+              box.setAttribute("fill", "#eff6ff");
+              box.setAttribute("stroke", "#0070c0");
+              box.setAttribute("stroke-width", "1.6");
+              dot.setAttribute("fill", "#0070c0");
+              dot.setAttribute("stroke", "#004a87");
+              num.setAttribute("fill", "#ffffff");
+            } else {
+              box.setAttribute("fill", "#f8fafc");
+              box.setAttribute("stroke", "#cbd5e1");
+              box.setAttribute("stroke-width", "1.5");
+              dot.setAttribute("fill", "#e2e8f0");
+              dot.setAttribute("stroke", "#94a3b8");
+              num.setAttribute("fill", "#475569");
+            }
+          }
+
+          // Vertical spine progress
+          const spineY = lerp(175, 480, clamp01(lt / 11.2));
+          el("s2TreeProgress").setAttribute("y2", spineY.toFixed(1));
+
+          // 3D Part progressive build
+          el("partSketch").setAttribute("opacity", easeOut((lt - 0.4) / 0.8).toFixed(3));
+          el("partSolid").setAttribute("opacity", easeOut((lt - 2.4) / 0.8).toFixed(3));
+          el("partHole").setAttribute("opacity", easeOut((lt - 4.4) / 0.8).toFixed(3));
+          el("partPocket").setAttribute("opacity", easeOut((lt - 6.4) / 0.8).toFixed(3));
+          el("partFillet").setAttribute("opacity", easeOut((lt - 8.4) / 0.8).toFixed(3));
+          el("partThread").setAttribute("opacity", easeOut((lt - 10.4) / 0.8).toFixed(3));
+
+          // Parametric Design Change Demo (lt 13.0s -> 21s): Hole Ø12 -> Ø14mm
+          const chP = easeInOut((lt - 13.0) / 1.6);
+          const holeR = lerp(26, 35, chP);
+          el("partHoleFront").setAttribute("r", holeR.toFixed(2));
+          el("partHoleBack").setAttribute("r", holeR.toFixed(2));
+          if (chP > 0.1) {
+            const mm = lerp(12.0, 14.0, chP).toFixed(1);
+            el("partHoleText").textContent = "Ø " + mm + " mm";
+            el("partHoleBadge").setAttribute("fill", "#00b050");
+            el("s2Step3Label").textContent = "貫穿軸孔 (Thru-Axle Hole Ø" + mm + "mm 變更!)";
+            el("s2Step3Sub").textContent = "參數更新自動驅動下游特徵安全重算";
+            el("s2ViewportTag").textContent = "PARAMETRIC UPDATE ✓";
+            el("s2ViewportTag").setAttribute("fill", "#00b050");
+          } else {
+            el("partHoleText").textContent = "Ø 12.0 mm";
+            el("partHoleBadge").setAttribute("fill", "#0070c0");
+            el("s2Step3Label").textContent = "貫穿軸孔 (Thru-Axle Hole Ø12mm)";
+            el("s2Step3Sub").textContent = "關鍵配合孔，關聯所有下游定位特徵";
+            el("s2ViewportTag").textContent = "STEP " + Math.max(1, activeSteps) + " / 6";
+            el("s2ViewportTag").setAttribute("fill", "#0070c0");
+          }
+
+          // Pocket shifts slightly right to maintain 4mm wall safety clearance as hole grows
+          const shiftX = lerp(0, 10, chP);
+          el("partPocket").setAttribute("transform", "translate(" + shiftX.toFixed(1) + ",0)");
+          el("s2WaveBadge").setAttribute("opacity", easeOut((lt - 13.6) / 0.8).toFixed(3));
+        }
+
+        // --- SCENE 3 (36 - 58s) ---
+        if (t >= 35.8 && t < 58.2) {
+          const lt = t - 36; // 0..22s
+          // Phase 1 (0-6s): Check-Out Lock on P-1003 only
+          // Phase 2 (6-14s): Iterations A.1 -> A.2 -> A.3
+          // Phase 3 (14-22s): Check-In & Where-Used update across 3 assemblies
+          const checkedIn = lt >= 14.5;
+
+          if (checkedIn) {
+            el("s3Part3Bg").setAttribute("fill", "#f0fdf4");
+            el("s3Part3Bg").setAttribute("stroke", "#00b050");
+            el("s3Part3Pill").setAttribute("fill", "#f0fdf4");
+            el("s3Part3Pill").setAttribute("stroke", "#00b050");
+            el("s3Part3Status").textContent = "✓ 已簽入 (Rev A.3)";
+            el("s3Part3Status").setAttribute("fill", "#166534");
+            el("s3EngAText").textContent = "完成簽入釋放鎖定，伺服器寫入全新版次 A.3";
+            el("s3EngBText").textContent = "立即取得最新 A.3 幾何，無需手動互傳檔案";
+          } else {
+            el("s3Part3Bg").setAttribute("fill", "#eff6ff");
+            el("s3Part3Bg").setAttribute("stroke", "#0070c0");
+            el("s3Part3Pill").setAttribute("fill", "#fffbeb");
+            el("s3Part3Pill").setAttribute("stroke", "#d97706");
+            el("s3Part3Status").textContent = "🔒 簽出鎖定 (Eng A)";
+            el("s3Part3Status").setAttribute("fill", "#b45309");
+            el("s3EngAText").textContent = "僅鎖定單一零件修改，不影響其他人改車架其他部位";
+            el("s3EngBText").textContent = "可開啟組裝體參考最新穩定版，系統自動防止覆蓋";
+          }
+
+          // Iteration timeline progress
+          const iterP = easeInOut((lt - 5.0) / 9.0);
+          el("s3IterLine").setAttribute("x2", lerp(140, 580, iterP).toFixed(1));
+          el("s3Ver2").setAttribute("opacity", lerp(0.28, 1, easeOut((lt - 7.5) / 0.8)).toFixed(3));
+          el("s3Ver3").setAttribute("opacity", lerp(0.28, 1, easeOut((lt - 12.2) / 0.8)).toFixed(3));
+          el("s3Rollback").setAttribute("opacity", easeOut((lt - 13.0) / 0.8).toFixed(3));
+
+          // Where-Used cascade update after Check-In (15s - 19s)
+          const wuTimes = [15.2, 16.4, 17.6];
+          wuTimes.forEach((wt, idx) => {
+            const idNum = idx + 1;
+            const g = el("s3WU" + idNum);
+            const rect = g.querySelector("rect");
+            const tag = el("s3WU" + idNum + "Tag");
+            if (lt >= wt) {
+              rect.setAttribute("fill", "#f0fdf4");
+              rect.setAttribute("stroke", "#00b050");
+              tag.textContent = "✓ 自動更新 A.3";
+              tag.setAttribute("fill", "#166534");
+            } else {
+              rect.setAttribute("fill", "#f8fafc");
+              rect.setAttribute("stroke", "#cbd5e1");
+              tag.textContent = "引用 A.1";
+              tag.setAttribute("fill", "#64748b");
+            }
+          });
+        }
+
+        // --- SCENE 4 (58 - 76s) ---
+        if (t >= 57.8 && t < 76.2) {
+          const lt = t - 58; // 0..18s
+          // Pipe progresses across 4 nodes
+          const pipeP = easeInOut(lt / 13.5);
+          el("s4PipeFill").setAttribute("x2", lerp(175, 1095, pipeP).toFixed(1));
+          el("s4Node2").setAttribute("opacity", lerp(0.4, 1, easeOut((lt - 2.2) / 0.8)).toFixed(3));
+          el("s4Node3").setAttribute("opacity", lerp(0.4, 1, easeOut((lt - 9.2) / 0.8)).toFixed(3));
+          el("s4Node4").setAttribute("opacity", lerp(0.4, 1, easeOut((lt - 11.8) / 0.8)).toFixed(3));
+
+          // 3 E-Signatures check off sequentially
+          const signTimes = [4.0, 6.2, 8.6];
+          signTimes.forEach((st, idx) => {
+            const g = el("s4Sign" + (idx + 1));
+            const rect = g.querySelector("rect");
+            const dot = g.querySelector(".sign-dot");
+            const tag = g.querySelector(".sign-tag");
+            if (lt >= st) {
+              rect.setAttribute("fill", "#f0fdf4");
+              rect.setAttribute("stroke", "#00b050");
+              dot.setAttribute("fill", "#00b050");
+              tag.textContent = "✓ 已電子簽核";
+              tag.setAttribute("fill", "#166534");
+            } else {
+              rect.setAttribute("fill", "#f8fafc");
+              rect.setAttribute("stroke", "#cbd5e1");
+              dot.setAttribute("fill", "#cbd5e1");
+              tag.textContent = "待簽核";
+              tag.setAttribute("fill", "#64748b");
+            }
+          });
+
+          // Watermark & auto-generated PDF/STEP activate after release (lt >= 10s)
+          const relP = easeOut((lt - 10.0) / 1.0);
+          el("s4Blueprint").setAttribute("opacity", lerp(0.35, 1, relP).toFixed(3));
+          el("s4Outputs").setAttribute("opacity", lerp(0.35, 1, easeOut((lt - 11.2) / 1.0)).toFixed(3));
+          const wmP = easeOut((lt - 10.8) / 0.55);
+          const wmScale = lerp(1.6, 1.0, wmP);
+          el("s4Watermark").setAttribute("opacity", wmP.toFixed(3));
+          el("s4Watermark").setAttribute("transform", "translate(160,82) rotate(-18) scale(" + wmScale.toFixed(3) + ")");
+        }
+
+        // --- SCENE 5 (76 - 93s) ---
+        if (t >= 75.8 && t < 93.2) {
+          const lt = t - 76; // 0..17s
+          // Hub radar pulse
+          const pulse = reducedMotion ? 0.5 : (lt % 2.4) / 2.4;
+          el("s5Pulse1").setAttribute("r", lerp(120, 156, pulse).toFixed(1));
+          el("s5Pulse1").setAttribute("opacity", lerp(0.75, 0, pulse).toFixed(3));
+          const pulse2 = reducedMotion ? 0.2 : ((lt + 1.2) % 2.4) / 2.4;
+          el("s5Pulse2").setAttribute("r", lerp(120, 168, pulse2).toFixed(1));
+          el("s5Pulse2").setAttribute("opacity", lerp(0.5, 0, pulse2).toFixed(3));
+
+          // 4 Travelling Data Dots
+          const dp = (lt % 2.2) / 2.2;
+          const e = easeInOut(dp);
+          el("s5Dot1").setAttribute("cx", lerp(526, 388, e).toFixed(1));
+          el("s5Dot1").setAttribute("cy", lerp(290, 210, e).toFixed(1));
+          el("s5Dot2").setAttribute("cx", lerp(754, 892, e).toFixed(1));
+          el("s5Dot2").setAttribute("cy", lerp(290, 210, e).toFixed(1));
+          el("s5Dot3").setAttribute("cx", lerp(526, 388, e).toFixed(1));
+          el("s5Dot3").setAttribute("cy", lerp(390, 470, e).toFixed(1));
+          el("s5Dot4").setAttribute("cx", lerp(754, 892, e).toFixed(1));
+          el("s5Dot4").setAttribute("cy", lerp(390, 470, e).toFixed(1));
+
+          // Department cards stagger in
+          const dStarts = [0.6, 2.0, 3.4, 4.8];
+          dStarts.forEach((ds, idx) => {
+            el("s5Dept" + (idx + 1)).setAttribute("opacity", easeOut((lt - ds) / 0.8).toFixed(3));
+          });
+          el("s5Banner").setAttribute("opacity", easeOut((lt - 6.0) / 0.8).toFixed(3));
+        }
+
+        // --- SCENE 6 (93 - 110s) ---
+        if (t >= 92.8) {
+          const lt = t - 93; // 0..17s
+          const cStarts = [0.5, 2.0, 3.5, 5.0];
+          const cXs = [56, 352, 648, 944];
+          cStarts.forEach((cs, idx) => {
+            const p = easeOut((lt - cs) / 0.9);
+            const card = el("s6Card" + (idx + 1));
+            card.setAttribute("opacity", p.toFixed(3));
+            card.setAttribute("transform", "translate(" + cXs[idx] + "," + lerp(224, 196, p).toFixed(1) + ")");
+          });
+
+          // Animated counters
+          const n1 = Math.round(lerp(0, 25, easeOut((lt - 0.7) / 1.4)));
+          el("s6Num1").textContent = n1 + "%";
+          const n3 = Math.round(lerp(0, 100, easeOut((lt - 3.7) / 1.4)));
+          el("s6Num3").textContent = n3 + "%";
+
+          // Closing banner
+          const cp = easeOut((lt - 7.0) / 1.0);
+          el("s6Closing").setAttribute("opacity", cp.toFixed(3));
+          el("s6Closing").setAttribute("transform", "translate(56," + lerp(468, 442, cp).toFixed(1) + ")");
+        }
+      }
+
+      function setPlaying(next) {
+        playing = next;
+        if (playing && currentTime >= DURATION - 0.05) {
+          currentTime = 0;
+          lastCaptionIdx = -1;
+        }
+        btnPlayPause.textContent = playing ? "⏸ 暫停" : "▶ 播放";
+        centerPlayBtn.classList.toggle("visible", !playing && currentTime >= DURATION - 0.1);
+        if (!playing && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        lastFrameMs = null;
+      }
+
+      function seekTo(sec) {
+        currentTime = Math.max(0, Math.min(DURATION, sec));
+        lastCaptionIdx = -1;
+        render(currentTime);
+      }
+
+      // Main animation loop
+      function tick(nowMs) {
+        if (playing && !isDragging) {
+          if (lastFrameMs !== null) {
+            const dt = Math.min(0.1, (nowMs - lastFrameMs) / 1000) * speeds[speedIdx];
+            currentTime += dt;
+            if (currentTime >= DURATION) {
+              currentTime = DURATION;
+              render(currentTime);
+              setPlaying(false);
+            } else {
+              render(currentTime);
+            }
+          }
+          lastFrameMs = nowMs;
+        } else {
+          lastFrameMs = null;
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Control listeners
+      btnPlayPause.addEventListener("click", () => setPlaying(!playing));
+      centerPlayBtn.addEventListener("click", () => setPlaying(true));
+      btnReplay.addEventListener("click", () => {
+        seekTo(0);
+        setPlaying(true);
+      });
+      btnSpeed.addEventListener("click", () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        btnSpeed.textContent = speeds[speedIdx].toFixed(2).replace(/\.00$/, ".0") + "x";
+      });
+      btnVoice.addEventListener("click", () => {
+        voiceEnabled = !voiceEnabled;
+        btnVoice.classList.toggle("active", voiceEnabled);
+        btnVoice.textContent = voiceEnabled ? "🔊 語音開" : "🔇 語音關";
+        if (voiceEnabled && playing) {
+          speakCaption(subtitleText.textContent);
+        } else if (!voiceEnabled && "speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+      });
+      btnFullscreen.addEventListener("click", () => {
+        const target = el("stageWrap").parentElement;
+        if (!document.fullscreenElement) {
+          if (target.requestFullscreen) target.requestFullscreen();
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen();
+        }
+      });
+
+      // Scrubber drag/click
+      function scrubFromEvent(e) {
+        const rect = timelineTrack.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const ratio = clamp01((clientX - rect.left) / rect.width);
+        seekTo(ratio * DURATION);
+      }
+      timelineTrack.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        scrubFromEvent(e);
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (isDragging) scrubFromEvent(e);
+      });
+      window.addEventListener("mouseup", () => { isDragging = false; });
+      timelineTrack.addEventListener("touchstart", (e) => {
+        isDragging = true;
+        scrubFromEvent(e);
+      }, { passive: true });
+      window.addEventListener("touchmove", (e) => {
+        if (isDragging) scrubFromEvent(e);
+      }, { passive: true });
+      window.addEventListener("touchend", () => { isDragging = false; });
+
+      // Keyboard shortcuts (Space: play/pause, Left/Right: +-5s)
+      window.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          setPlaying(!playing);
+        } else if (e.code === "ArrowRight") {
+          e.preventDefault();
+          seekTo(currentTime + 5);
+        } else if (e.code === "ArrowLeft") {
+          e.preventDefault();
+          seekTo(currentTime - 5);
+        }
+      });
+
+      // Initial render & loop start
+      setPlaying(playing);
+      render(currentTime);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
